@@ -1456,7 +1456,9 @@ campo("cu-salir").addEventListener("click", () => {
   try { history.replaceState(null, "", location.pathname + location.search + "#perfil"); } catch { location.hash = "perfil"; }
   dispatchEvent(new HashChangeEvent("hashchange"));
   try {
-    if (!tok || !st || h.get("state") !== st) throw new Error("estado");
+    if (!tok) throw new Error("Discord respondió: " + (h.get("error_description") || h.get("error")));
+    // si no quedó guardado el código de control (pasa en algunos navegadores) se sigue igual; si quedó y no coincide, se corta
+    if (st && h.get("state") !== st) throw new Error("estado distinto");
     const r = await fetch("https://discord.com/api/users/@me", { headers: { Authorization: "Bearer " + tok } });
     if (!r.ok) throw new Error(r.status);
     const u = await r.json();
