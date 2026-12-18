@@ -1168,6 +1168,7 @@ const colorDe = u => `hsl(${[...u].reduce((h, ch) => (h * 31 + ch.charCodeAt(0))
 
 // BÚSQUEDA: todas las copias de todas las cartas. Filtra por idol, grupo, era, evento, rareza y número de copia.
 function pintarBusqueda() {
+  pedirCopias();
   const [idol, grupo, era, evento, rareza, copia, orden] = bFiltros.map(f => f.value.trim().toLowerCase());
   const lista = copias.filter(({ i, n }) => {
     const c = catalogo[i];
@@ -1216,18 +1217,20 @@ function datosCarta(ref) {
   const [origen, n] = ref.split(":");
   if (origen === "cop") { // una copia de la Búsqueda: muestra su número, su dueño y si es NFT
     const cp = copias[+n], c = catalogo[cp.i];
-    return { nombre: c[0], grupo: c[1], era: c[2], rareza: c[3], copia: cp.n, a: c[5], b: c[6], img: c[7], evento: c[4], nft: cp.nft, tuya: cp.dueno === "usuario", dueno: cp.dueno, clave: claveCat(c) + "|" + cp.n };
+    return { nombre: c[0], grupo: c[1], era: c[2], rareza: c[3], copia: cp.n, a: c[5], b: c[6], img: c[7], evento: c[4], nft: cp.nft, tuya: cp.dueno === "usuario" || !!cp.tuya, dueno: cp.dueno, clave: claveCat(c) + "|" + cp.n, meta: cp.meta, base: c[8] };
   }
   if (origen === "inv") {
     const c = inventario[+n];
-    return { nombre: c[0], grupo: c[1], era: c[2], rareza: c[3], copia: c[4], a: c[5], b: c[6], img: c[7], evento: c[8] || "", nft: !!c[9], tuya: true, clave: claveInv(c) };
+    return { nombre: c[0], grupo: c[1], era: c[2], rareza: c[3], copia: c[4], a: c[5], b: c[6], img: c[7], evento: c[8] || "", nft: !!c[9], tuya: true, clave: claveInv(c), meta: c[10], base: c[10] && c[10].id };
   }
   const c = catalogo[+n];
   const mia = inventario.find(x => claveInv(x) === claveCat(c));
-  return { nombre: c[0], grupo: c[1], era: c[2], rareza: c[3], copia: mia && mia[4], a: c[5], b: c[6], img: c[7], evento: c[4], tuya: !!mia, nft: !!(mia && mia[9]), clave: claveCat(c) };
+  return { nombre: c[0], grupo: c[1], era: c[2], rareza: c[3], copia: mia && mia[4], a: c[5], b: c[6], img: c[7], evento: c[4], tuya: !!mia, nft: !!(mia && mia[9]), clave: claveCat(c), meta: mia && mia[10], base: c[8] };
 }
 // ID de maqueta, siempre el mismo para la misma carta (ej. COM3.4f2a)
 function idCarta(d) {
+  if (d.meta && d.meta.codigo) return d.meta.codigo; // código real del bot
+  if (d.base) return d.base + ".";
   let h = 0;
   for (const ch of d.clave) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
   const sigla = (d.grupo.replace(/[^a-z0-9]/gi, "").slice(0, 2) + d.nombre[0] + d.rareza).toUpperCase();
@@ -1235,6 +1238,8 @@ function idCarta(d) {
 }
 // datos de cada copia (de ejemplo, siempre los mismos para la misma copia). CAMBIÁ ESTO por los datos reales del bot.
 function datosCopia(d) {
+  if (d.meta) return { dueno: d.dueno || DEMO.dueno, nivel: 1, venta: !!d.meta.enVenta, bloq: false, // datos reales del bot
+    obtenida: d.meta.obtenida ? new Date(d.meta.obtenida).toLocaleDateString("es-AR", { day: "2-digit", month: "2-digit", year: "numeric" }) : "—" };
   let h = 7;
   for (const ch of d.clave + "#" + d.copia) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
   const dia = String(1 + h % 28).padStart(2, "0"), mes = String(1 + (h >>> 5) % 12).padStart(2, "0"), anio = 2023 + (h >>> 9) % 4;
@@ -1439,6 +1444,7 @@ campo("cu-salir").addEventListener("click", () => {
   try { localStorage.removeItem("discord"); } catch {}
   pintarSesion();
   abrirCuenta(false);
+  cargarYo();
 });
 // al volver de Discord la dirección trae #access_token=...: se lee, se borra de la barra y se piden tus datos a Discord
 (async () => {
@@ -1454,7 +1460,7 @@ campo("cu-salir").addEventListener("click", () => {
     const r = await fetch("https://discord.com/api/users/@me", { headers: { Authorization: "Bearer " + tok } });
     if (!r.ok) throw new Error(r.status);
     const u = await r.json();
-    localStorage.setItem("discord", JSON.stringify({ id: u.id, usuario: u.username, nombre: u.global_name || u.username, avatar: u.avatar,
+    localStorage.setItem("discord", JSON.stringify({ tok, id: u.id, usuario: u.username, nombre: u.global_name || u.username, avatar: u.avatar,
       vence: Date.now() + (+h.get("expires_in") || 604800) * 1000 }));
   } catch (err) {
     console.warn("Login con Discord:", err);
@@ -1462,8 +1468,95 @@ campo("cu-salir").addEventListener("click", () => {
     campo("cu-aviso").textContent = tr("u_login_error");
   }
   pintarSesion();
+  cargarYo(); // trae tus cartas reales del bot
 })();
 pintarSesion();
+// ===== DATOS REALES DEL BOT =====
+// La página le pide los datos a la API de Martin (que corre junto al bot en Cybrancee) a través del puente de Cloudflare.
+// Si la API no responde, quedan los datos de ejemplo de arriba.
+var API = "https://martin-api.julirome2008.workers.dev";
+var modoReal = false;
+var copiasPedidas = new Set();
+var indiceCat = new Map(); // id de la carta (ej. LSYUUN1) → posición en el catálogo
+function coloresDe(t) {
+  let h = 7;
+  for (const ch of t) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  return [`hsl(${h % 360} 85% 72%)`, `hsl(${(h >>> 9) % 360} 70% 28%)`];
+}
+function imgApi(u) { try { return u ? API + new URL(u).pathname : ""; } catch { return ""; } }
+async function api(ruta, conLogin) {
+  const s = sesionDiscord();
+  const r = await fetch(API + ruta, { headers: conLogin && s && s.tok ? { Authorization: "Bearer " + s.tok } : {} });
+  if (!r.ok) throw new Error(ruta + " " + r.status);
+  return r.json();
+}
+function repintarTodo() { pintar(); pintarRecientes(); pintarIdx(1); pintarBusqueda(); }
+// tu inventario, tus monedas y tus tinkets (hace falta haber iniciado sesión con Discord)
+async function cargarYo() {
+  if (!modoReal) return;
+  const s = sesionDiscord();
+  let datos = null;
+  if (s && s.tok) { try { datos = await api("/api/yo", true); } catch (e) { console.warn("API /api/yo:", e); } }
+  inventario.length = 0;
+  for (const c of (datos && datos.cartas) || []) {
+    const [a, b] = coloresDe(c.id);
+    inventario.push([c.idol, c.grupo, c.era, c.rareza, c.copia, a, b, imgApi(c.img), c.evento, c.nft, c]);
+  }
+  DEMO.dueno = s ? s.usuario : "usuario";
+  DEMO.monedas = datos ? datos.coins : 0;
+  DEMO.tickets = datos ? datos.tinkets : 0;
+  // en la Búsqueda empiezan tus copias; las de los demás se piden al filtrar (ver pedirCopias)
+  copias.length = 0;
+  copiasPedidas.clear();
+  for (const m of inventario) {
+    const i = indiceCat.get(m[10].id);
+    if (i !== undefined) copias.push({ i, n: m[4], dueno: DEMO.dueno, tuya: true, nft: !!m[9], meta: m[10] });
+  }
+  repintarTodo();
+}
+// Búsqueda: cuando el filtro deja 24 cartas o menos, trae del bot todas sus copias con sus dueños
+function pedirCopias() {
+  const s = sesionDiscord();
+  if (!modoReal || !s || !s.tok) return;
+  const [idol, grupo, era, evento, rareza] = bFiltros.map(f => f.value.trim().toLowerCase());
+  if (!idol && !grupo && !era && !evento && !rareza) return;
+  const cartasVistas = [];
+  for (let i = 0; i < catalogo.length && cartasVistas.length <= 24; i++) {
+    const c = catalogo[i];
+    if (coincide(c[0], idol) && coincide(c[1], grupo) && coincide(c[2], era) && coincide(c[4], evento) && (!rareza || c[3] == rareza)) cartasVistas.push(i);
+  }
+  const nuevas = cartasVistas.length > 24 ? [] : cartasVistas.filter(i => !copiasPedidas.has(catalogo[i][8]));
+  if (!nuevas.length) return;
+  for (const i of nuevas) copiasPedidas.add(catalogo[i][8]);
+  Promise.all(nuevas.map(i => api("/api/copias/" + encodeURIComponent(catalogo[i][8]), true).then(lista => {
+    for (const x of lista) if (x.duenoId !== s.id) copias.push({ i, n: x.copia, dueno: x.dueno || "?", nft: x.nft, meta: x });
+  }).catch(e => { copiasPedidas.delete(catalogo[i][8]); console.warn("API copias:", e); }))).then(() => pintarBusqueda());
+}
+// todas las cartas del juego (el Índice) y la pared de cartas de inicio
+(async () => {
+  try {
+    const lista = await api("/api/catalogo");
+    catalogo.length = 0;
+    indiceCat.clear();
+    for (const c of lista) {
+      const [a, b] = coloresDe(c.id);
+      indiceCat.set(c.id, catalogo.length);
+      catalogo.push([c.idol, c.grupo, c.era, c.rareza, c.evento, a, b, imgApi(c.img), c.id]);
+    }
+    modoReal = true;
+    const top = catalogo.filter(c => c[3] === 3);
+    const pool = top.length ? top : catalogo;
+    if (pool.length) for (const d of document.querySelectorAll("#muro .carta")) {
+      const c = pool[Math.floor(Math.random() * pool.length)];
+      d.classList.add("con-img");
+      d.textContent = "";
+      d.style.backgroundImage = `url("${c[7]}")`;
+    }
+    await cargarYo();
+  } catch (e) {
+    console.warn("No se pudo conectar con la API de Martin, quedan los datos de ejemplo:", e);
+  }
+})();
 campo("idioma").addEventListener("change", e => cambiarIdioma(e.target.value));
 // celu: al bajar la barra se va para el costado y queda solo el ☰; al subir vuelve
 const movil = matchMedia("(max-width:800px)");
