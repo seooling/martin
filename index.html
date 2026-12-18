@@ -145,14 +145,14 @@ h2{font-weight:700;letter-spacing:-.01em}
 .fila{display:flex;align-items:center;flex-wrap:wrap;column-gap:6px}
 .fila .rareza i{width:13px;height:13px}
 /* Index (checklist): progreso, tengo / falta, paginación */
-.progreso{background:var(--panel);border:1px solid var(--l13);border-radius:20px;padding:16px 20px;margin-bottom:18px}
-.progreso-top{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
-.progreso h3{font-size:15px;color:var(--gris);font-weight:700}
-.progreso-top strong{font-size:28px;color:var(--lima-txt)}
-.progreso-top span{font-size:14px;color:var(--gris)}
+.progreso{background:var(--panel);border:1px solid var(--l13);border-radius:22px;padding:22px 26px;margin-bottom:18px}
+.progreso-top{display:flex;align-items:baseline;gap:4px 12px;flex-wrap:wrap}
+.progreso h3{flex-basis:100%;margin:0 0 2px;font-size:19px;color:var(--blanco);font-weight:700}
+.progreso-top strong{font-size:40px;line-height:1.1;font-weight:700;color:var(--blanco)}
+.progreso-top span{font-size:17px;font-weight:700;color:var(--gris)}
 .barra{height:12px;border-radius:99px;background:var(--noche);border:1px solid var(--l12);overflow:hidden;margin:10px 0 8px}
 .barra i{display:block;height:100%;background:var(--lima);transform-origin:left;transform:scaleX(0);transition:transform .5s ease}
-.progreso p{font-size:12px;color:var(--gris);min-height:1.5em}
+.progreso p{font-size:14px;color:var(--gris3);min-height:1.5em;margin:0}
 .tile.falta .carta{filter:grayscale(1) brightness(.7)}
 .tile.falta .carta::after{display:none}
 .tile.falta .fila{opacity:.65}
@@ -542,6 +542,8 @@ nav a.campana:active{transform:none}
 .dueno{align-self:stretch;display:flex;align-items:center;gap:6px;min-width:0;margin-top:4px;font-size:12px;font-weight:600;color:var(--gris3)}
 .dueno i{flex:none;display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--c);color:#111;font-style:normal;font-size:10px;font-weight:800}
 .dueno span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dueno[data-quien]:not([data-quien=""]){cursor:pointer}
+.dueno[data-quien]:not([data-quien=""]):hover span{color:var(--lima-txt);text-decoration:underline;text-underline-offset:2px}
 dd .dueno{display:inline-flex;margin:0;color:inherit}
 dd .dueno span{text-decoration:underline;text-underline-offset:2px}
 .dueno b{flex:none;margin-left:2px;padding:1px 6px;border-radius:6px;background:#ff4d6d;color:#fff;font-size:10px;line-height:1.5}
@@ -931,7 +933,7 @@ html:not(.claro) .filtros>button:not(.toggle):not(#nft-agregar){background:#1c1d
     <small id="idx-msg" role="status"></small>
   </form>
   <section class="progreso" id="progreso" aria-labelledby="prog-titulo" hidden>
-    <div class="progreso-top"><h3 id="prog-titulo" data-i18n="prog">Progreso</h3><strong id="prog-num"></strong><span id="prog-pct"></span></div>
+    <div class="progreso-top"><h3 id="prog-titulo">Progreso</h3><strong id="prog-num"></strong><span id="prog-pct"></span></div>
     <div class="barra" id="prog-barra" role="progressbar" aria-labelledby="prog-titulo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="prog-fill"></i></div>
     <p id="prog-nota" role="status"></p>
   </section>
@@ -1124,11 +1126,11 @@ const TEXTOS = {
   p_fav:["Carta favorita","Favorite card"], p_fav_txt:["Todavía no eligió ninguna.","No card chosen yet."], p_sobre:["Sobre mí","About me"], p_sobre_txt:["Escribí algo acá ✿","Write something here ✿"], p_ultimas:["Últimas cartas","Latest cards"],
   i_title:["Inventario de usuario","usuario's inventory"], f_tipo:["Tipo","Type"], t_cartas:["Cartas","Cards"], t_items:["Items","Items"], t_customs:["Customs","Customs"], t_pack:["Pack","Pack"], t_sin_items:["No tenés items todavía.","You don't have any items yet."], f_filtros:["Filtros","Filters"], f_idol:["Idol","Idol"], f_grupo:["Grupo","Group"], f_era:["Era","Era"], f_evento:["Evento","Event"], f_rareza:["Rareza","Rarity"],
   f_copia:["Número de copia","Copy number"], f_orden:["Ordenar","Sort by"], f_todas:["Todas","All"], f_cualquiera:["Cualquiera","Any"],
-  o_new:["Más recientes","Newest"], o_old:["Más antiguas","Oldest"], o_rareza:["Rareza","Rarity"], o_copia:["Número de copia","Copy number"], o_idol:["Idol","Idol"],
+  o_new:["Más recientes","Newest"], o_old:["Más antiguas","Oldest"], o_rareza:["Rareza","Rarity"], o_copia:["Número de copia","Copy number"], o_elegir:["Elegí un orden","Choose an order"], o_idol:["Idol","Idol"],
   f_limpiar:["Limpiar filtros","Clear filters"], f_ocultar:["Ocultar completadas","Hide completed"], f_ocultar_t:["Mostrar solo las cartas que te faltan","Show only the cards you are missing"],
   x_de_y:["{a} de {b} cartas","{a} of {b} cards"], sin_res:["No hay cartas con esos filtros.","No cards match those filters."],
-  idx_title:["Index","Index"], idx_de:["Index de {q}","{q}'s index"], inv_otro_t:["Ver el inventario de otra persona","See someone else's inventory"], inv_viendo:["Estás viendo el inventario de {q}.","You're viewing {q}'s inventory."], idx_otro_t:["Ver la Index de otra persona","See someone else's Index"], idx_ph:["Usuario o ID de Discord","Discord username or ID"], idx_ver:["Ver","View"], idx_mia:["Volver a la mía","Back to mine"], idx_no:["No encontré a ese usuario.","Couldn't find that user."], idx_buscando:["Buscando…","Searching…"], idx_login:["Iniciá sesión para ver la Index de otra persona.","Log in to see someone else's Index."], idx_viendo:["Estás viendo lo que tiene {q}: lo gris es lo que le falta.","You're viewing what {q} owns: grey cards are the ones they're missing."], prog:["Progreso","Progress"], pag_aria:["Paginación del Index","Index pagination"], pag_first:["Primera página","First page"], pag_prev:["Página anterior","Previous page"], pag_next:["Página siguiente","Next page"], pag_last:["Última página","Last page"],
-  tengo:["✓ Tengo","✓ Owned"], falta:["Falta","Missing"], todas:["¡Las tenés todas! ✿","You have them all! ✿"], falta1:["Te falta 1 carta.","You are missing 1 card."], faltan:["Te faltan {n} cartas.","You are missing {n} cards."], ninguna:["¡No te falta ninguna!","You are not missing any!"],
+  idx_title:["Index","Index"], idx_de:["Index de {q}","{q}'s index"], inv_otro_t:["Ver el inventario de otra persona","See someone else's inventory"], inv_viendo:["Estás viendo el inventario de {q}.","You're viewing {q}'s inventory."], idx_otro_t:["Ver la Index de otra persona","See someone else's Index"], idx_ph:["Usuario o ID de Discord","Discord username or ID"], idx_ver:["Ver","View"], idx_mia:["Volver a la mía","Back to mine"], idx_no:["No encontré a ese usuario.","Couldn't find that user."], idx_buscando:["Buscando…","Searching…"], idx_login:["Iniciá sesión para ver la Index de otra persona.","Log in to see someone else's Index."], idx_viendo:["Estás viendo lo que tiene {q}: lo gris es lo que le falta.","You're viewing what {q} owns: grey cards are the ones they're missing."], prog:["Progreso","Progress"], prog_en:["Progreso en {q}","Progress in {q}"], pag_aria:["Paginación del Index","Index pagination"], pag_first:["Primera página","First page"], pag_prev:["Página anterior","Previous page"], pag_next:["Página siguiente","Next page"], pag_last:["Última página","Last page"],
+  tengo:["✓ Tengo","✓ Owned"], falta:["Falta","Missing"], todas:["¡Las tenés todas! ✿","You have them all! ✿"], falta1:["¡Te falta 1 carta para completar la colección!","You're 1 card away from completing the collection!"], faltan:["¡Te faltan {n} cartas para completar la colección!","You're {n} cards away from completing the collection!"], ninguna:["¡No te falta ninguna!","You are not missing any!"],
   a_title:["Apoyar","Support"], a_tabs_aria:["Qué querés ver","What do you want to see"], a_mem:["Membresías","Memberships"], a_gen:["Generates","Generates"], a_kofi:["Ver todo en Ko-fi","See everything on Ko-fi"],
   a_mes:["al mes","per month"], a_sumarme:["Sumarme","Join"], a_regalar_aria:["Regalar esta membresía","Gift this membership"], a_miembro:["miembro","member"], a_miembros:["miembros","members"],
   a_av_sumar:["Sumarte a {n}: todavía no está activo ✿","Join {n}: not active yet ✿"], a_av_regalo:["Regalar {n}: todavía no está activo ✿","Gift {n}: not active yet ✿"],
@@ -1266,6 +1268,12 @@ const inventario = [
 ];
 const campo = id => document.getElementById(id);
 const coincide = (valor, texto) => !texto || texto.split(",").some(t => t.trim() && valor.toLowerCase().includes(t.trim()));
+// para el idol: el nombre tiene que ser igual, así "Yuna" no trae también a "Yunah"
+// orden de siempre en toda la página: primero las eras de la A a la Z, después los eventos de la A a la Z, y dentro por idol
+// (c = [idol, grupo, era, …] y el evento en la posición ev)
+const ordenAbc = (x, y, ev) => (x[ev] ? 1 : 0) - (y[ev] ? 1 : 0) || (x[ev] || x[2] || "").localeCompare(y[ev] || y[2] || "", "es", { sensitivity: "base" }) ||
+  (x[0] || "").localeCompare(y[0] || "", "es", { sensitivity: "base" });
+const mismoIdol = (valor, texto) => !texto || texto.split(",").some(t => t.trim() && valor.toLowerCase() === t.trim().toLowerCase());
 // una carta: la imagen redondeada y abajo el nombre con la rareza al lado, más las líneas extra (copia, estado...)
 function arteCarta(r, a, b, img) {
   const d = document.createElement("div");
@@ -1365,8 +1373,9 @@ function pintar(irA) {
   if (tipo === "items") return pintarItems();
   const [idol, grupo, era, rareza, copia, orden, evento] = filtros.map(f => f.value.trim().toLowerCase());
   const fuente = otroInv ? otroInv.cartas : inventario;
-  const lista = fuente.filter(c => (tipo === "customs") === esCustomInv(c) && coincide(c[0], idol) && coincide(c[1], grupo) && coincide(c[2], era) && coincide(c[8] || "", evento) &&
+  const lista = fuente.filter(c => (tipo === "customs") === esCustomInv(c) && mismoIdol(c[0], idol) && coincide(c[1], grupo) && coincide(c[2], era) && coincide(c[8] || "", evento) &&
     (!rareza || c[3] == rareza) && (!copia || c[4] == copia));
+  if (orden === "abc") lista.sort((x, y) => ordenAbc(x, y, 8) || x[4] - y[4]);
   if (orden === "old") lista.reverse();
   if (orden === "rareza") lista.sort((a, b) => b[3] - a[3]);
   if (orden === "copia") lista.sort((a, b) => a[4] - b[4]);
@@ -1445,18 +1454,23 @@ function pintarIdx(irA) {
   const nfts = new Set(otraIdx ? [] : inventario.filter(c => c[9]).map(claveInv));
   if (otraIdx) { for (const c of catalogo) if (otraIdx.ids.has(String(c[8] ?? claveCat(c)))) mias.set(claveCat(c), 1); }
   else for (const c of inventario) mias.set(claveInv(c), (mias.get(claveInv(c)) || 0) + 1);
-  const coinciden = catalogo.filter(c => coincide(c[0], idol) && coincide(c[1], grupo) && coincide(c[2], era) &&
+  const coinciden = catalogo.filter(c => mismoIdol(c[0], idol) && coincide(c[1], grupo) && coincide(c[2], era) &&
     coincide(c[4], evento) && (!rareza || c[3] == rareza));
   // progreso: solo aparece cuando usás algún filtro, y cuenta lo que estás mirando (sin "Ocultar completadas")
   campo("progreso").hidden = !xFiltros.some(f => f.value.trim());
   const tengo = coinciden.filter(c => mias.has(claveCat(c))).length;
   const falta = coinciden.length - tengo;
   const pct = coinciden.length ? Math.floor(tengo / coinciden.length * 100) : 0;
-  campo("prog-num").textContent = `${tengo} / ${coinciden.length}`;
-  campo("prog-pct").textContent = `${pct}%`;
+  campo("prog-num").textContent = `${tengo.toLocaleString("es-AR")} / ${coinciden.length.toLocaleString("es-AR")}`;
+  // título: "Progreso en …" con lo que filtraste (grupo, era, evento o idol)
+  const enQue = [grupo, era, evento, idol].map((v, k) => v && (xFiltros[[1, 2, 3, 0][k]].value.trim())).filter(Boolean).join(" · ");
+  campo("prog-titulo").textContent = tr("prog_en", { q: enQue });
+  campo("prog-pct").textContent = `${pct} %`;
   campo("prog-fill").style.transform = `scaleX(${coinciden.length ? tengo / coinciden.length : 0})`;
   campo("prog-barra").setAttribute("aria-valuenow", pct);
   campo("prog-nota").textContent = !coinciden.length ? "" : !falta ? tr("todas") : falta === 1 ? tr("falta1") : tr("faltan", { n: falta });
+  // Index: por grupo (A-Z); dentro de cada grupo primero sus eras (A-Z) y después sus eventos (A-Z); y en cada una, por idol
+  coinciden.sort((x, y) => (x[1] || "").localeCompare(y[1] || "", "es", { sensitivity: "base" }) || ordenAbc(x, y, 4));
   const lista = ocultar.getAttribute("aria-pressed") === "true" ? coinciden.filter(c => !mias.has(claveCat(c))) : coinciden;
   const paginas = Math.max(1, Math.ceil(lista.length / PAGINA));
   pagina = Math.min(paginas, Math.max(1, irA ?? pagina));
@@ -1564,7 +1578,7 @@ function pintarBusquedaSrv() {
       const dueno = x.dueno || "?";
       const t = crearCarta({ nombre: x.idol, r: x.rareza, a, b, img: imgApi(x.img), nft: x.nft, ref: "srv:" + k,
         lineas: `<small>${x.evento || x.era}</small>` +
-          `<span class="dueno" title="${tr("s_dueno", { u: dueno })}"><i style="--c:${colorDe(dueno)}" aria-hidden="true">${dueno[0].toUpperCase()}</i><span>${dueno}</span>${x.nft ? `<b title="${tr("d_nft_t")}">NFT</b>` : ""}</span>` });
+          `<span class="dueno" role="link" tabindex="0" data-quien="${x.duenoId || ""}" title="${tr("s_dueno", { u: dueno })}">${iconoDueno(dueno, x.duenoAvatar)}<span>${dueno}</span>${x.nft ? `<b title="${tr("d_nft_t")}">NFT</b>` : ""}</span>` });
       t.insertAdjacentHTML("afterbegin", `<span class="copia-n">#${x.copia}</span>`);
       t.setAttribute("aria-label", `${tr("d_ver", { n: x.idol })}, #${x.copia}, ${tr("s_dueno", { u: dueno })}`);
       return t;
@@ -1586,7 +1600,7 @@ function pintarBusqueda(irA) {
   const [idol, grupo, era, evento, rareza, copia, orden] = bFiltros.map(f => f.value.trim().toLowerCase());
   const lista = copias.filter(({ i, n }) => {
     const c = catalogo[i];
-    return coincide(c[0], idol) && coincide(c[1], grupo) && coincide(c[2], era) && coincide(c[4], evento) &&
+    return mismoIdol(c[0], idol) && coincide(c[1], grupo) && coincide(c[2], era) && coincide(c[4], evento) &&
       (!rareza || c[3] == rareza) && (!copia || n == copia);
   });
   // ordenar: la fecha sale de "Obtenida" del detalle; si empatan, por número de copia
@@ -1597,11 +1611,12 @@ function pintarBusqueda(irA) {
   };
   const texto = (cp, k) => catalogo[cp.i][k] || catalogo[cp.i][4] || "";
   const cmp = {
+    abc: (x, y) => ordenAbc(catalogo[x.i], catalogo[y.i], 4),
     new: (x, y) => fecha(y) - fecha(x), old: (x, y) => fecha(x) - fecha(y),
     rareza: (x, y) => catalogo[y.i][3] - catalogo[x.i][3], era: (x, y) => texto(x, 2).localeCompare(texto(y, 2)),
     idol: (x, y) => texto(x, 0).localeCompare(texto(y, 0)), grupo: (x, y) => texto(x, 1).localeCompare(texto(y, 1))
   }[orden];
-  lista.sort((x, y) => (cmp ? cmp(x, y) : 0) || x.n - y.n);
+  lista.sort((x, y) => (cmp ? cmp(x, y) : 0) || x.n - y.n || ordenAbc(catalogo[x.i], catalogo[y.i], 4));
   const totalPag = Math.max(1, Math.ceil(lista.length / POR_PAGINA));
   pintarBusqueda.pag = Math.min(totalPag, pintarBusqueda.pag);
   campo("cartas-bus").replaceChildren(...lista.slice((pintarBusqueda.pag - 1) * POR_PAGINA, pintarBusqueda.pag * POR_PAGINA).map(cp => {
@@ -1609,7 +1624,7 @@ function pintarBusqueda(irA) {
     const [nombre, , era, r, evento, a, b, img] = catalogo[i];
     const t = crearCarta({ nombre, r, a, b, img, nft, ref: "cop:" + posCop.get(cp),
       lineas: `<small>${evento || era}</small>` +
-        `<span class="dueno" title="${tr("s_dueno", { u: dueno })}"><i style="--c:${colorDe(dueno)}" aria-hidden="true">${dueno[0].toUpperCase()}</i><span>${dueno}</span>${nft ? `<b title="${tr("d_nft_t")}">NFT</b>` : ""}</span>` });
+        `<span class="dueno" role="link" tabindex="0" data-quien="${(cp.meta && cp.meta.duenoId) || (enPrueba() ? dueno : "")}" title="${tr("s_dueno", { u: dueno })}">${iconoDueno(dueno, cp.meta && cp.meta.duenoAvatar)}<span>${dueno}</span>${nft ? `<b title="${tr("d_nft_t")}">NFT</b>` : ""}</span>` });
     t.insertAdjacentHTML("afterbegin", `<span class="copia-n">#${n}</span>`);
     t.setAttribute("aria-label", `${tr("d_ver", { n: nombre })}, #${n}, ${tr("s_dueno", { u: dueno })}`);
     return t;
@@ -1666,6 +1681,11 @@ function idCarta(d) {
   return `${sigla}.${h.toString(16).padStart(4, "0").slice(-4)}`;
 }
 // datos de cada copia (de ejemplo, siempre los mismos para la misma copia). CAMBIÁ ESTO por los datos reales del bot.
+// el circulito del dueño: su foto de Discord si la hay, si no la inicial con un color
+function iconoDueno(nombre, foto) {
+  const f = foto && /^https:\/\/cdn\.discordapp\.com\//.test(foto) ? `;background:url('${foto}') center/cover, var(--c);color:transparent` : "";
+  return `<i style="--c:${colorDe(nombre)}${f}" aria-hidden="true">${(nombre || "?")[0].toUpperCase()}</i>`;
+}
 function datosCopia(d) {
   if (d.meta) return { dueno: d.dueno || DEMO.dueno, nivel: 1, venta: !!d.meta.enVenta, bloq: false, // datos reales del bot
     obtenida: d.meta.obtenida ? new Date(d.meta.obtenida).toLocaleDateString("es-AR", { day: "2-digit", month: "2-digit", year: "numeric" }) : "—" };
@@ -1687,7 +1707,7 @@ function pintarDetalle() {
   if (d.tuya || d.dueno) {
     const x = datosCopia(d);
     filas.push([tr("d_obt"), x.obtenida],
-      [tr("d_dueno"), `<a href="#perfil" class="dueno"><i style="--c:${colorDe(x.dueno)}${d.tuya && sesionDiscord() ? `;background:${avatarDiscord(sesionDiscord()).replace(/"/g, "'")};background-size:cover;color:transparent` : ""}" aria-hidden="true">${x.dueno[0].toUpperCase()}</i><span>${x.dueno}</span></a>`],
+      [tr("d_dueno"), `<a ${!d.tuya && idDueno(d, vista[pos].dataset.ref) ? `href="#inventario" data-quien="${idDueno(d, vista[pos].dataset.ref)}"` : `href="#perfil"`} class="dueno">${d.tuya && sesionDiscord() ? `<i style="--c:${colorDe(x.dueno)};background:${avatarDiscord(sesionDiscord()).replace(/"/g, "'")};background-size:cover;color:transparent" aria-hidden="true">${x.dueno[0].toUpperCase()}</i>` : iconoDueno(x.dueno, (d.meta && d.meta.duenoAvatar) || (vista[pos].dataset.ref.startsWith("oinv:") && otroInv && otroInv.avatar))}<span>${x.dueno}</span></a>`],
       [tr("f_rareza"), d.rareza], [tr("d_venta"), tr(x.venta ? "d_si" : "d_no")]);
   }
   campo("det-datos").innerHTML = filas.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
@@ -1734,6 +1754,31 @@ addEventListener("keydown", e => {
 campo("det-prev").addEventListener("click", () => moverDetalle(-1));
 campo("det-next").addEventListener("click", () => moverDetalle(1));
 campo("det-cerrar").addEventListener("click", () => detalle.close());
+// el ID de Discord del dueño de una carta (para ir a su inventario)
+function idDueno(d, ref) {
+  if (d.meta && /^\d{15,21}$/.test(String(d.meta.duenoId || ""))) return String(d.meta.duenoId);
+  if (ref && ref.startsWith("oinv:") && otroInv && /^\d{15,21}$/.test(String(otroInv.id))) return String(otroInv.id);
+  return enPrueba() && d.dueno ? d.dueno : "";
+}
+// tocar a alguien (en el detalle o en la carta de la Búsqueda) te lleva a su inventario
+function irAlDueno(quien) {
+  if (!quien) return;
+  if (detalle.open) detalle.close();
+  location.hash = "inventario";
+  campo("inv-quien").value = quien;
+  verOtroInv(quien);
+  scrollTo({ top: 0, behavior: "smooth" });
+}
+document.addEventListener("click", e => {
+  const a = e.target.closest('.dueno[data-quien]:not([data-quien=""])');
+  if (!a) return;
+  e.preventDefault(); e.stopPropagation();
+  irAlDueno(a.dataset.quien);
+}, true);
+document.addEventListener("keydown", e => {
+  const a = e.target.closest && e.target.closest('span.dueno[data-quien]:not([data-quien=""])');
+  if (a && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); e.stopPropagation(); irAlDueno(a.dataset.quien); }
+}, true);
 detalle.addEventListener("click", e => { if (e.target.matches("#detalle, .det-cuerpo, .det-visor, .det-info") || e.target.closest("a")) detalle.close(); }); // tocar afuera (o el link del dueño) cierra
 for (const b of detalle.querySelectorAll(".det-acciones button")) {
   b.addEventListener("click", () => {
@@ -2117,7 +2162,7 @@ function pintarCcs(irA) {
   const todas = campo("ccs-faltan").getAttribute("aria-pressed") === "true";
   const lista = ccsTodas
     .filter(c => (todas || misCcs.has(c.id)) && coincide(c.idol || "", fi) && coincide(c.grupo || "", fg) && coincide(c.era || "", fe))
-    .sort((a, b) => (misCcs.has(b.id) - misCcs.has(a.id)) || a.grupo.localeCompare(b.grupo) || a.era.localeCompare(b.era));
+    .sort((a, b) => (misCcs.has(b.id) - misCcs.has(a.id)) || a.era.localeCompare(b.era, "es", { sensitivity: "base" }) || a.grupo.localeCompare(b.grupo));
   const POR = 18; // 6 filas de 3
   const paginas = Math.max(1, Math.ceil(lista.length / POR));
   const pag = Math.min(paginas, Math.max(1, pintarCcs.pag));
@@ -2132,6 +2177,9 @@ function pintarCcs(irA) {
   armarPaginas(campo("pag-ccs"), pag, paginas, pintarCcs);
 }
 for (const id of ["cIdol", "cGrupo", "cEra"]) campo(id).addEventListener("input", () => pintarCcs(1));
+// sugerencias mientras escribís (como en el inventario): salen de las CCs del bot
+var ccsFilas = [];
+sugerencias({ cIdol: 0, cGrupo: 1, cEra: 2 }, ccsFilas, () => pintarCcs(1));
 campo("cLimpiar").addEventListener("click", () => { for (const id of ["cIdol", "cGrupo", "cEra"]) campo(id).value = ""; pintarCcs(1); });
 campo("ccs-faltan").addEventListener("click", e => {
   const b = e.currentTarget;
@@ -2141,6 +2189,8 @@ campo("ccs-faltan").addEventListener("click", e => {
 // todas las CCs del bot (no hace falta sesión)
 api("/api/ccs").then(lista => {
   ccsTodas = (lista || []).map(c => ({ id: String(c.id), grupo: c.grupo || "", era: c.era || "", idol: c.idol || "", img: c.img || "" }));
+  ccsFilas.length = 0;
+  for (const c of ccsTodas) ccsFilas.push([c.idol, c.grupo, c.era]);
   if (enPrueba()) for (const c of ccsTodas) if (Math.random() < .5) misCcs.add(c.id);
   pintarCcs(1);
 }).catch(e => { console.warn("API /api/ccs:", e); pintarCcs(1); });
@@ -2185,7 +2235,7 @@ function pedirCopias() {
   const cartasVistas = [];
   for (let i = 0; i < catalogo.length && cartasVistas.length <= 24; i++) {
     const c = catalogo[i];
-    if (coincide(c[0], idol) && coincide(c[1], grupo) && coincide(c[2], era) && coincide(c[4], evento) && (!rareza || c[3] == rareza)) cartasVistas.push(i);
+    if (mismoIdol(c[0], idol) && coincide(c[1], grupo) && coincide(c[2], era) && coincide(c[4], evento) && (!rareza || c[3] == rareza)) cartasVistas.push(i);
   }
   const nuevas = cartasVistas.length > 24 ? [] : cartasVistas.filter(i => !copiasPedidas.has(catalogo[i][8]));
   if (!nuevas.length) return;
