@@ -1381,7 +1381,7 @@ campo("cu-notif").addEventListener("click", () => {
 // Rome: pegá acá el CLIENT ID de tu app (Developer Portal > OAuth2). Es público. NUNCA pongas acá el Client Secret ni el token del bot.
 const DISCORD_CLIENT_ID = "1470110318721237153";
 // La dirección exacta de tu página (tiene que estar igual en Developer Portal > OAuth2 > Redirects). Vacío = esta misma página.
-const DISCORD_REDIRECT_URI = "";
+const DISCORD_REDIRECT_URI = "https://seooling.github.io/martinbot/";
 const redirectDiscord = () => DISCORD_REDIRECT_URI || location.origin + location.pathname;
 function sesionDiscord() {
   try {
