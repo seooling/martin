@@ -139,6 +139,11 @@ h2{font-weight:700;letter-spacing:-.01em}
 .tile:hover{transform:translateY(-3px)} /* igual que en Búsqueda: sube apenas, sin girar */
 .tile .carta{margin:0;width:100%}
 .carta.con-img{border:0}
+.bus-aviso{grid-column:1/-1;margin:40px 0;text-align:center;color:var(--gris);font-weight:600}
+.muro .carta.vacia{border:0;background:color-mix(in srgb,var(--blanco) 9%,transparent);animation:vaciaLate 1.6s ease-in-out infinite}
+.muro .carta.llega{animation:llegaCarta .5s ease}
+@keyframes vaciaLate{50%{opacity:.55}}
+@keyframes llegaCarta{from{opacity:0}}
 .pie{display:flex;flex-direction:column;align-items:flex-start;gap:2px;font-weight:700;font-size:13px}
 .pie small{font-size:11px;color:var(--gris)}
 /* nombre y rareza en la misma línea */
@@ -1166,6 +1171,8 @@ function aplicarEstatico() {
   for (const el of document.querySelectorAll("[data-i18n-title]")) el.title = tr(el.dataset.i18nTitle);
 }
 // CAMBIÁ ESTO: cada carta es [nombre, color1, color2, imagen opcional]
+// en la página de verdad (GitHub) no se muestran cartas de ejemplo: solo las del bot
+var SIN_DEMO = /github\.io$/.test(location.hostname);
 const cartas = [
   ["Carta 1","#e4ff5c","#4d7a00",imgMartin],["Carta 2","#8fd3ff","#1d4a78"],["Carta 3","#ffffff","#5a6bb0"],
   ["Carta 4","#5c7cff","#0a1a80"],["Carta 5","#b6f23a","#1746ff"],["Carta 6","#ff7ad1","#4a1a8a"],
@@ -1177,6 +1184,7 @@ for (let c = 0; c < 3; c++) {
   col.className = "col";
   for (const [nombre, a, b, img] of cartas.slice(c * 3, c * 3 + 3)) {
     const d = document.createElement("div");
+    if (SIN_DEMO) { d.className = "carta vacia"; col.appendChild(d); continue; }
     d.className = "carta" + (img ? " con-img" : "");
     if (!img) d.textContent = nombre;
     d.style.setProperty("--a", a);
@@ -1373,7 +1381,7 @@ function pintar(irA) {
   if (tipo === "items") return pintarItems();
   const [idol, grupo, era, rareza, copia, orden, evento] = filtros.map(f => f.value.trim().toLowerCase());
   const fuente = otroInv ? otroInv.cartas : inventario;
-  const lista = fuente.filter(c => (tipo === "customs") === esCustomInv(c) && mismoIdol(c[0], idol) && coincide(c[1], grupo) && coincide(c[2], era) && coincide(c[8] || "", evento) &&
+  const lista = fuente.filter(c => (tipo === "customs") === esCustomInv(c) && !(tipo === "customs" && (!c[7] || /\/0B\//.test(c[7]))) && mismoIdol(c[0], idol) && coincide(c[1], grupo) && coincide(c[2], era) && coincide(c[8] || "", evento) &&
     (!rareza || c[3] == rareza) && (!copia || c[4] == copia));
   if (orden === "abc") lista.sort((x, y) => ordenAbc(x, y, 8) || x[4] - y[4]);
   if (orden === "old") lista.reverse();
@@ -1537,6 +1545,7 @@ function sugerencias(columnas, datos, alElegir) {
 }
 sugerencias({ fIdol: 0, fGrupo: 1, fEra: 2, fEvento: 8 }, inventario, pintar);
 sugerencias({ xIdol: 0, xGrupo: 1, xEra: 2, xEvento: 4 }, catalogo, () => pintarIdx(1));
+if (SIN_DEMO) { catalogo.length = 0; inventario.length = 0; }
 sugerencias({ bIdol: 0, bGrupo: 1, bEra: 2, bEvento: 4 }, catalogo, () => pintarBusqueda());
 
 // COPIAS para la búsqueda: { i: índice en el catálogo, n: número de copia, dueno, nft }.
@@ -1560,7 +1569,7 @@ const colorDe = u => `hsl(${[...u].reduce((h, ch) => (h * 31 + ch.charCodeAt(0))
 // BÚSQUEDA: todas las copias de todas las cartas. Filtra por idol, grupo, era, evento, rareza y número de copia.
 // Búsqueda con sesión iniciada: el bot busca en TODAS las copias de todos los jugadores y las manda de a 36
 var copiasSrv = [];
-function busquedaServidor() { const s = sesionDiscord(); return typeof modoReal !== "undefined" && modoReal && !enPrueba() && !!(s && s.tok); }
+function busquedaServidor() { return typeof modoReal !== "undefined" && modoReal && !enPrueba(); }
 function pintarBusquedaSrv() {
   const [idol, grupo, era, evento, rareza, copia, orden] = bFiltros.map(f => f.value.trim());
   const q = new URLSearchParams({ idol, grupo, era, evento, rareza, copia, orden, pag: pintarBusqueda.pag });
@@ -1595,6 +1604,10 @@ function pintarBusquedaSrv() {
 function pintarBusqueda(irA) {
   pintarBusqueda.pag = typeof irA === "number" ? irA : 1; // al cambiar un filtro vuelve a la página 1
   if (busquedaServidor()) return pintarBusquedaSrv();
+  if (SIN_DEMO && !enPrueba()) {
+    const en = idioma === "en";
+    if (!modoReal) { campo("cartas-bus").textContent = ""; campo("s-cuenta").textContent = en ? "Loading…" : "Cargando…"; return; }
+  }
   pedirCopias();
   const posCop = new Map(copias.map((x, k) => [x, k]));
   const [idol, grupo, era, evento, rareza, copia, orden] = bFiltros.map(f => f.value.trim().toLowerCase());
@@ -2009,7 +2022,7 @@ function pintarSesion() {
   };
   for (const caja of document.querySelectorAll(".inv-login")) {
     caja.hidden = !!s;
-    for (const el of caja.parentElement.querySelectorAll(":scope > .inv-titulo, :scope > .inv")) el.style.display = s ? "" : "none";
+    for (const el of caja.parentElement.querySelectorAll(":scope > .inv-titulo, :scope > .inv, :scope > .idx-otro")) el.style.display = s ? "" : "none";
     const [t, p] = textosLogin[caja.dataset.que];
     caja.querySelector(".il-t").textContent = t;
     caja.querySelector(".il-p").textContent = p;
@@ -2244,42 +2257,65 @@ function pedirCopias() {
     for (const x of lista) if (x.duenoId !== s.id) copias.push({ i, n: x.copia, dueno: x.dueno || "?", nft: x.nft, meta: x });
   }).catch(e => { copiasPedidas.delete(catalogo[i][8]); console.warn("API copias:", e); }))).then(() => pintarBusqueda());
 }
-// todas las cartas del juego (el Índice) y la pared de cartas de inicio
-(async () => {
-  try {
-    const lista = await api("/api/catalogo");
-    catalogo.length = 0;
-    indiceCat.clear();
-    for (const c of lista) {
-      // las customs (y Staff) no van en el Índice, la Búsqueda ni los filtros: solo aparecen en tu inventario
-      if (c.custom || String(c.grupo).toLowerCase() === "staff" || /custom/i.test([c.idol, c.grupo, c.era, c.evento].join(" "))) continue;
-      const [a, b] = coloresDe(c.id);
-      indiceCat.set(c.id, catalogo.length);
-      catalogo.push([c.idol, c.grupo, c.era, c.rareza, c.evento, a, b, imgApi(c.img), c.id, !!c.custom]);
-    }
-    modoReal = true;
-    // pared de inicio: cartas al azar de todo el bot (eras y eventos), distintas en cada visita.
-    // Cada columna repite sus 3 cartas para que el movimiento no se corte.
-    // (sin las customs ni Staff)
-    const pool = catalogo.filter(c => !c[9] && c[1].toLowerCase() !== "staff");
-    const usadas = new Set();
-    const alAzar = () => {
-      let c;
-      for (let k = 0; k < 20; k++) { c = pool[Math.floor(Math.random() * pool.length)]; if (!usadas.has(c[8])) break; }
-      usadas.add(c[8]);
-      return c;
-    };
-    if (pool.length) for (const col of document.querySelectorAll("#muro .col")) {
-      const elegidas = [alAzar(), alAzar(), alAzar()];
-      [...col.querySelectorAll(".carta")].forEach((d, k) => {
-        d.classList.add("con-img");
+// todas las cartas del juego (el Índice) y la pared de cartas de inicio.
+// La última lista que mandó el bot queda guardada en este navegador, así la próxima vez todo aparece al toque
+function usarCatalogo(lista) {
+  catalogo.length = 0;
+  indiceCat.clear();
+  for (const c of lista) {
+    // las customs (y Staff) no van en el Índice, la Búsqueda ni los filtros: solo aparecen en tu inventario
+    if (c.custom || String(c.grupo).toLowerCase() === "staff" || /custom/i.test([c.idol, c.grupo, c.era, c.evento].join(" "))) continue;
+    const [a, b] = coloresDe(c.id);
+    indiceCat.set(c.id, catalogo.length);
+    catalogo.push([c.idol, c.grupo, c.era, c.rareza, c.evento, a, b, imgApi(c.img), c.id, !!c.custom]);
+  }
+  modoReal = true;
+  llenarMuro();
+}
+// pared de inicio: cartas al azar de todo el bot (eras y eventos), distintas en cada visita.
+// Cada columna repite sus 3 cartas para que el movimiento no se corte. Cada carta aparece cuando su foto ya cargó
+function llenarMuro() {
+  if (llenarMuro.listo) return;
+  const pool = catalogo.filter(c => !c[9] && c[7] && c[1].toLowerCase() !== "staff");
+  if (!pool.length) return;
+  llenarMuro.listo = true;
+  const usadas = new Set();
+  const alAzar = () => {
+    let c;
+    for (let k = 0; k < 20; k++) { c = pool[Math.floor(Math.random() * pool.length)]; if (!usadas.has(c[8])) break; }
+    usadas.add(c[8]);
+    return c;
+  };
+  for (const col of document.querySelectorAll("#muro .col")) {
+    const elegidas = [alAzar(), alAzar(), alAzar()].map(c => mini(c[7]));
+    elegidas.forEach((u, k) => {
+      const im = new Image();
+      im.onload = () => [...col.querySelectorAll(".carta")].forEach((d, j) => {
+        if (j % 3 !== k) return;
+        d.classList.remove("vacia");
+        d.classList.add("con-img", "llega");
         d.textContent = "";
-        d.style.backgroundImage = `url("${mini(elegidas[k % 3][7])}")`;
+        d.style.backgroundImage = `url("${u}")`;
       });
-    }
+      im.src = u;
+    });
+  }
+}
+(async () => {
+  let guardado = null;
+  if (SIN_DEMO) { try { guardado = localStorage.getItem("catalogo_bot"); if (guardado) usarCatalogo(JSON.parse(guardado)); } catch { guardado = null; } }
+  if (modoReal) cargarYo();
+  try {
+    const r = await fetch(API + "/api/catalogo");
+    if (!r.ok) throw new Error("/api/catalogo " + r.status);
+    const texto = await r.text();
+    if (texto === guardado) return; // no cambió nada
+    usarCatalogo(JSON.parse(texto));
+    if (SIN_DEMO) try { localStorage.setItem("catalogo_bot", texto); } catch {}
     await cargarYo();
   } catch (e) {
-    console.warn("No se pudo conectar con la API de Martin, quedan los datos de ejemplo:", e);
+    console.warn("No se pudo conectar con la API de Martin:", e);
+    if (SIN_DEMO && !modoReal) pintarBusqueda();
   }
 })();
 for (const b of document.querySelectorAll(".il-entrar")) b.addEventListener("click", () => campo("nav-entrar").click()); // usa el mismo login de la barra
