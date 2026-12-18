@@ -219,6 +219,7 @@ nav{position:sticky;top:0}
 .ficha-datos{flex:1;min-width:200px;padding-bottom:6px}
 .ficha-datos .handle{color:#aeb0b8;font-size:14px}
 button.btn{font:inherit;font-weight:700;cursor:pointer;background:none;color:var(--blanco);margin:0}
+
 button.btn.lleno{background:var(--lima);color:var(--noche)}
 button.btn.activo{background:none;color:var(--lima)}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
@@ -570,6 +571,16 @@ dd .dueno span{text-decoration:underline;text-underline-offset:2px}
   #detalle .det-info{width:100%}
   #detalle .det-info h3{font-size:32px}
 }
+/* listas de cartas: 6 x 6 por página */
+#cartas-inv,#cartas-idx,#cartas-bus{grid-template-columns:repeat(6,minmax(0,1fr))}
+@media(max-width:1100px){#cartas-inv,#cartas-idx,#cartas-bus{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:800px){#cartas-inv,#cartas-idx,#cartas-bus{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.paginas{flex-wrap:wrap;gap:12px}
+.pag-num{display:flex;align-items:center;gap:8px;height:42px;padding:0 14px 0 6px;border-radius:12px;border:1px solid #ffffff2e;background:#1c1d21;color:#aeb0b8;font-weight:700}
+.pag-num span{color:#aeb0b8;min-width:0;font-weight:700}
+.pag-num input{width:52px;height:32px;border:0;border-radius:8px;background:#2a2b30;color:var(--blanco);font:inherit;font-weight:700;text-align:center;-moz-appearance:textfield}
+.pag-num input::-webkit-inner-spin-button,.pag-num input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+@media(max-width:800px){.paginas{gap:6px}.paginas button{min-width:36px;height:38px;padding:0 8px}.pag-num{height:38px}}
 </style>
 </head>
 <body>
@@ -640,7 +651,10 @@ dd .dueno span{text-decoration:underline;text-underline-offset:2px}
       <label><span data-i18n="f_orden">Ordenar</span><select id="fOrden"><option value="new" data-i18n="o_new">Más recientes</option><option value="old" data-i18n="o_old">Más antiguas</option><option value="rareza" data-i18n="o_rareza">Rareza</option><option value="copia" data-i18n="o_copia">Número de copia</option><option value="idol" data-i18n="o_idol">Idol</option></select></label>
       <button id="limpiar" data-i18n="f_limpiar">Limpiar filtros</button>
     </aside>
-    <div id="cartas-inv" class="lista-cartas"></div>
+    <div>
+      <div id="cartas-inv" class="lista-cartas"></div>
+      <div class="paginas" id="pag-inv" role="navigation" hidden></div>
+    </div>
   </div>
 </main>
 
@@ -664,13 +678,7 @@ dd .dueno span{text-decoration:underline;text-underline-offset:2px}
     </aside>
     <div>
       <div id="cartas-idx" class="lista-cartas"></div>
-      <div class="paginas" id="paginas" role="navigation" data-i18n-aria="pag_aria" hidden>
-        <button type="button" data-p="first" data-i18n-aria="pag_first">«</button>
-        <button type="button" data-p="prev" data-i18n-aria="pag_prev">‹</button>
-        <span id="pag-txt" aria-live="polite"></span>
-        <button type="button" data-p="next" data-i18n-aria="pag_next">›</button>
-        <button type="button" data-p="last" data-i18n-aria="pag_last">»</button>
-      </div>
+      <div class="paginas" id="paginas" role="navigation" hidden></div>
     </div>
   </div>
 </main>
@@ -692,6 +700,7 @@ dd .dueno span{text-decoration:underline;text-underline-offset:2px}
     <div>
       <p id="s-cuenta" class="s-cuenta" role="status"></p>
       <div id="cartas-bus" class="lista-cartas"></div>
+      <div class="paginas" id="pag-bus" role="navigation" hidden></div>
     </div>
   </div>
 </main>
@@ -957,10 +966,43 @@ function arteCarta(r, a, b, img) {
   d.style.setProperty("--a", a);
   d.style.setProperty("--b", b);
   if (img) {
-    d.style.setProperty("--img", `url("${img}")`); // también lo usa el brillo como máscara
-    d.style.backgroundImage = "var(--img)";
+    // la imagen se baja recién cuando la carta está por aparecer en pantalla (así la página no se traba)
+    d._poner = () => {
+      d.style.setProperty("--img", `url("${img}")`); // también lo usa el brillo como máscara
+      d.style.backgroundImage = "var(--img)";
+    };
+    if ("IntersectionObserver" in window) {
+      arteCarta.obs = arteCarta.obs || new IntersectionObserver(es => {
+        for (const e of es) if (e.isIntersecting) { arteCarta.obs.unobserve(e.target); e.target._poner(); }
+      }, { rootMargin: "400px" });
+      arteCarta.obs.observe(d);
+    } else d._poner();
   }
   return d;
+}
+// imagen chiquita (miniatura) para las listas; el detalle usa la grande
+const mini = u => typeof API === "string" && u && u.startsWith(API + "/img/") ? u + "?w=320" : u;
+// PÁGINAS: 36 cartas por página (6 x 6) y abajo las flechas: primera, -10, anterior, número, siguiente, +10, última
+const POR_PAGINA = 36;
+function armarPaginas(caja, pag, total, ir) {
+  caja.hidden = total < 2;
+  if (total < 2) return caja.replaceChildren();
+  const en = idioma === "en";
+  const b = (txt, dest, aria, off) => `<button type="button" data-ir="${dest}" aria-label="${aria}"${off ? " disabled" : ""}>${txt}</button>`;
+  caja.setAttribute("aria-label", en ? "Pages" : "Páginas");
+  caja.innerHTML =
+    b("|‹", 1, en ? "First page" : "Primera página", pag === 1) +
+    b("«", Math.max(1, pag - 10), en ? "Back 10 pages" : "10 páginas atrás", pag === 1) +
+    b("‹", pag - 1, en ? "Previous page" : "Página anterior", pag === 1) +
+    `<label class="pag-num"><input type="number" min="1" max="${total}" value="${pag}" inputmode="numeric" aria-label="${en ? "Page" : "Página"}"><span>/ ${total}</span></label>` +
+    b("›", pag + 1, en ? "Next page" : "Página siguiente", pag === total) +
+    b("»", Math.min(total, pag + 10), en ? "Forward 10 pages" : "10 páginas adelante", pag === total) +
+    b("›|", total, en ? "Last page" : "Última página", pag === total);
+  const vamos = n => { ir(Math.min(total, Math.max(1, n))); caja.parentElement.scrollIntoView({ block: "start" }); scrollBy(0, -90); };
+  caja.onclick = e => { const bt = e.target.closest("button[data-ir]"); if (bt && !bt.disabled) vamos(+bt.dataset.ir); };
+  const input = caja.querySelector("input");
+  input.onchange = () => vamos(parseInt(input.value, 10) || 1);
+  input.onkeydown = e => { if (e.key === "Enter") input.blur(); };
 }
 // ref = de dónde sale la carta ("inv:3" = inventario[3], "idx:7" = catalogo[7]); sirve para abrir el detalle
 function crearCarta({ nombre, r, a, b, img, lineas = "", falta = false, ref, nft = false }) {
@@ -972,7 +1014,7 @@ function crearCarta({ nombre, r, a, b, img, lineas = "", falta = false, ref, nft
     t.setAttribute("role", "button");
     t.setAttribute("aria-label", tr("d_ver", { n: nombre }));
   }
-  const d = arteCarta(r, a, b, img);
+  const d = arteCarta(r, a, b, mini(img));
   d.setAttribute("aria-hidden", "true");
   const pie = document.createElement("div");
   pie.className = "pie";
@@ -982,7 +1024,8 @@ function crearCarta({ nombre, r, a, b, img, lineas = "", falta = false, ref, nft
   return t;
 }
 const filtros = ["fIdol","fGrupo","fEra","fRareza","fCopia","fOrden"].map(campo);
-function pintar() {
+function pintar(irA) {
+  pintar.pag = typeof irA === "number" ? irA : 1; // al cambiar un filtro vuelve a la página 1
   const [idol, grupo, era, rareza, copia, orden] = filtros.map(f => f.value.trim().toLowerCase());
   const lista = inventario.filter(c => coincide(c[0], idol) && coincide(c[1], grupo) && coincide(c[2], era) &&
     (!rareza || c[3] == rareza) && (!copia || c[4] == copia));
@@ -990,12 +1033,16 @@ function pintar() {
   if (orden === "rareza") lista.sort((a, b) => b[3] - a[3]);
   if (orden === "copia") lista.sort((a, b) => a[4] - b[4]);
   if (orden === "idol") lista.sort((a, b) => a[0].localeCompare(b[0]));
-  campo("cartas-inv").replaceChildren(...lista.map(c => {
+  const posInv = new Map(inventario.map((c, k) => [c, k]));
+  const totalPag = Math.max(1, Math.ceil(lista.length / POR_PAGINA));
+  pintar.pag = Math.min(totalPag, pintar.pag);
+  campo("cartas-inv").replaceChildren(...lista.slice((pintar.pag - 1) * POR_PAGINA, pintar.pag * POR_PAGINA).map(c => {
     const [nombre, , , r, n, a, b, img] = c;
-    const t = crearCarta({ nombre, r, a, b, img, ref: "inv:" + inventario.indexOf(c) });
+    const t = crearCarta({ nombre, r, a, b, img, ref: "inv:" + posInv.get(c) });
     t.insertAdjacentHTML("afterbegin", `<span class="copia-n">#${n}</span>`); // número de copia en la esquina, como en la Búsqueda
     return t;
   }));
+  armarPaginas(campo("pag-inv"), pintar.pag, totalPag, pintar);
   if (!lista.length) campo("cartas-inv").textContent = tr("sin_res");
   campo("cuenta").textContent = tr("x_de_y", { a: lista.length, b: inventario.length });
 }
@@ -1049,7 +1096,7 @@ const catalogo = [
 // cómo se reconoce una carta: idol, grupo, era, rareza y evento (el evento del inventario es el 9.º dato, si tiene)
 const claveCat = c => [c[0], c[1], c[2], c[3], c[4]].join("|");
 const claveInv = c => [c[0], c[1], c[2], c[3], c[8] || ""].join("|");
-const PAGINA = 12;
+const PAGINA = POR_PAGINA;
 let pagina = 1;
 const xFiltros = ["xIdol","xGrupo","xEra","xEvento","xRareza"].map(campo);
 const ocultar = campo("xOcultar");
@@ -1083,11 +1130,7 @@ function pintarIdx(irA) {
   }));
   if (!visibles.length) campo("cartas-idx").textContent = coinciden.length ? tr("ninguna") : tr("sin_res");
   campo("idx-cuenta").textContent = tr("x_de_y", { a: lista.length, b: catalogo.length });
-  campo("paginas").hidden = paginas < 2;
-  campo("pag-txt").textContent = `${pagina} / ${paginas}`;
-  for (const b of campo("paginas").querySelectorAll("button")) {
-    b.disabled = b.dataset.p === "first" || b.dataset.p === "prev" ? pagina === 1 : pagina === paginas;
-  }
+  armarPaginas(campo("paginas"), pagina, paginas, pintarIdx);
 }
 for (const f of xFiltros) f.addEventListener("input", () => pintarIdx(1));
 ocultar.addEventListener("click", () => {
@@ -1098,12 +1141,6 @@ campo("xLimpiar").addEventListener("click", () => {
   for (const f of xFiltros) f.value = f.tagName === "SELECT" ? f.options[0].value : "";
   ocultar.setAttribute("aria-pressed", "false");
   pintarIdx(1);
-});
-campo("paginas").addEventListener("click", e => {
-  const p = e.target.closest("button")?.dataset.p;
-  if (!p) return;
-  pintarIdx(p === "first" ? 1 : p === "prev" ? pagina - 1 : p === "next" ? pagina + 1 : Infinity);
-  scrollTo(0, 0);
 });
 pintarIdx(1);
 // sugerencias: solo muestra lo que combina con los otros dos filtros (sirve para el inventario y para el Index)
@@ -1167,8 +1204,10 @@ copias.sort((x, y) => x.i - y.i || x.n - y.n);
 const colorDe = u => `hsl(${[...u].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7) % 360} 75% 65%)`;
 
 // BÚSQUEDA: todas las copias de todas las cartas. Filtra por idol, grupo, era, evento, rareza y número de copia.
-function pintarBusqueda() {
+function pintarBusqueda(irA) {
+  pintarBusqueda.pag = typeof irA === "number" ? irA : 1; // al cambiar un filtro vuelve a la página 1
   pedirCopias();
+  const posCop = new Map(copias.map((x, k) => [x, k]));
   const [idol, grupo, era, evento, rareza, copia, orden] = bFiltros.map(f => f.value.trim().toLowerCase());
   const lista = copias.filter(({ i, n }) => {
     const c = catalogo[i];
@@ -1176,7 +1215,11 @@ function pintarBusqueda() {
       (!rareza || c[3] == rareza) && (!copia || n == copia);
   });
   // ordenar: la fecha sale de "Obtenida" del detalle; si empatan, por número de copia
-  const fecha = cp => +datosCopia(datosCarta("cop:" + copias.indexOf(cp))).obtenida.split("/").reverse().join("");
+  const fechas = new Map();
+  const fecha = cp => {
+    if (!fechas.has(cp)) fechas.set(cp, +datosCopia(datosCarta("cop:" + posCop.get(cp))).obtenida.split("/").reverse().join("") || 0);
+    return fechas.get(cp);
+  };
   const texto = (cp, k) => catalogo[cp.i][k] || catalogo[cp.i][4] || "";
   const cmp = {
     new: (x, y) => fecha(y) - fecha(x), old: (x, y) => fecha(x) - fecha(y),
@@ -1184,16 +1227,19 @@ function pintarBusqueda() {
     idol: (x, y) => texto(x, 0).localeCompare(texto(y, 0)), grupo: (x, y) => texto(x, 1).localeCompare(texto(y, 1))
   }[orden];
   lista.sort((x, y) => (cmp ? cmp(x, y) : 0) || x.n - y.n);
-  campo("cartas-bus").replaceChildren(...lista.map(cp => {
+  const totalPag = Math.max(1, Math.ceil(lista.length / POR_PAGINA));
+  pintarBusqueda.pag = Math.min(totalPag, pintarBusqueda.pag);
+  campo("cartas-bus").replaceChildren(...lista.slice((pintarBusqueda.pag - 1) * POR_PAGINA, pintarBusqueda.pag * POR_PAGINA).map(cp => {
     const { i, n, dueno, nft } = cp;
     const [nombre, , era, r, evento, a, b, img] = catalogo[i];
-    const t = crearCarta({ nombre, r, a, b, img, nft, ref: "cop:" + copias.indexOf(cp),
+    const t = crearCarta({ nombre, r, a, b, img, nft, ref: "cop:" + posCop.get(cp),
       lineas: `<small>${evento || era}</small>` +
         `<span class="dueno" title="${tr("s_dueno", { u: dueno })}"><i style="--c:${colorDe(dueno)}" aria-hidden="true">${dueno[0].toUpperCase()}</i><span>${dueno}</span>${nft ? `<b title="${tr("d_nft_t")}">NFT</b>` : ""}</span>` });
     t.insertAdjacentHTML("afterbegin", `<span class="copia-n">#${n}</span>`);
     t.setAttribute("aria-label", `${tr("d_ver", { n: nombre })}, #${n}, ${tr("s_dueno", { u: dueno })}`);
     return t;
   }));
+  armarPaginas(campo("pag-bus"), pintarBusqueda.pag, totalPag, pintarBusqueda);
   if (!lista.length) campo("cartas-bus").textContent = tr("sin_res");
   campo("s-cuenta").textContent = tr("x_de_y", { a: lista.length, b: copias.length });
 }
@@ -1552,7 +1598,7 @@ function pedirCopias() {
       const c = pool[Math.floor(Math.random() * pool.length)];
       d.classList.add("con-img");
       d.textContent = "";
-      d.style.backgroundImage = `url("${c[7]}")`;
+      d.style.backgroundImage = `url("${mini(c[7])}")`;
     }
     await cargarYo();
   } catch (e) {
