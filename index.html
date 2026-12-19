@@ -1369,8 +1369,18 @@ function limpiarSeccion(id) {
       if (t.getAttribute("aria-pressed") !== t.dataset.def) t.click();
     }
   }
-  if (!cambio) return;
-  for (const el of sec.querySelectorAll(".filtros input")) { el.dispatchEvent(new Event("input", { bubbles: true })); break; }
+  // también vuelve a la página 1 y, si estabas mirando lo de otra persona, a lo tuyo
+  if (id === "inventario") {
+    campo("inv-quien").value = ""; campo("inv-msg").textContent = "";
+    if (typeof otroInv !== "undefined" && otroInv) return campo("inv-mia").click();
+    if (cambio || pintar.pag !== 1) pintar(1);
+  } else if (id === "index") {
+    campo("idx-quien").value = ""; campo("idx-msg").textContent = "";
+    if (typeof otraIdx !== "undefined" && otraIdx) return campo("idx-mia").click();
+    if (cambio || pagina !== 1) pintarIdx(1);
+  } else if (id === "buscar") { if (cambio || pintarBusqueda.pag !== 1) pintarBusqueda(1); }
+  else if (id === "ccs") { if (cambio || (pintarCcs.pag || 1) !== 1) pintarCcs(1); }
+  else if (cambio) for (const el of sec.querySelectorAll(".filtros input")) { el.dispatchEvent(new Event("input", { bubbles: true })); break; }
 }
 // cómo empieza cada interruptor de los filtros (para volver a eso)
 for (const t of document.querySelectorAll(".filtros .toggle[aria-pressed]")) t.dataset.def = t.getAttribute("aria-pressed");
@@ -1485,6 +1495,17 @@ function arteCarta(r, a, b, img) {
 }
 // imagen chiquita (miniatura) para las listas; el detalle usa la grande
 const mini = u => typeof API === "string" && u && u.startsWith(API + "/img/") ? u + "?w=320" : u;
+// baja de antes las fotos de la página siguiente, así al pasar de página ya están (cada una una sola vez)
+const yaPrecargadas = new Set();
+function precargar(cartas) {
+  for (const [img, r] of cartas) {
+    const u = mini(img);
+    if (!u || u.startsWith("data:") || yaPrecargadas.has(u)) continue;
+    yaPrecargadas.add(u);
+    const im = new Image(); im.decoding = "async"; im.src = u;
+    if (r === 3) { const m = new Image(); m.crossOrigin = "anonymous"; m.src = u + (u.includes("?") ? "&" : "?") + "m=1"; } // el brillo de las r3
+  }
+}
 // PÁGINAS: 30 cartas por página (6 x 5) y abajo las flechas: primera, -10, anterior, número, siguiente, +10, última
 const POR_PAGINA = 30;
 function armarPaginas(caja, pag, total, ir) {
@@ -1759,6 +1780,7 @@ function pintar(irA) {
     return t;
   }));
   armarPaginas(campo("pag-inv"), pintar.pag, totalPag, pintar);
+  precargar(lista.slice(pintar.pag * POR_PAGINA, (pintar.pag + 1) * POR_PAGINA).map(c => [c[7], c[3]]));
   if (!lista.length) campo("cartas-inv").textContent = tr("sin_res");
   campo("cuenta").textContent = tr("x_de_y", { a: lista.length, b: fuente.length });
 }
@@ -1866,6 +1888,7 @@ function pintarIdx(irA) {
       lineas: (evento ? `<small>${evento}</small>` : "") +
         `<small class="estado${n ? " tengo" : ""}">${n ? tr("tengo") : tr("falta")}</small>` });
   }));
+  precargar(lista.slice(pagina * PAGINA, (pagina + 1) * PAGINA).map(c => [c[7], c[3]]));
   if (!visibles.length) campo("cartas-idx").textContent = coinciden.length ? tr("ninguna") : tr("sin_res");
   campo("idx-cuenta").textContent = tr("x_de_y", { a: lista.length, b: catalogo.length });
   armarPaginas(campo("paginas"), pagina, paginas, pintarIdx);
@@ -2011,6 +2034,12 @@ function pintarBusquedaSrv() {
     if (n !== pintarBusquedaSrv.n) return; // llegó tarde: ya cambiaste el filtro
     guardarBus(clave, r);
     mostrarBusSrv(r);
+    // la página siguiente se pide de antes (datos y fotos), así al pasar sale al toque
+    const total = Math.ceil((r.total || 0) / (r.porPagina || POR_PAGINA)), sig = new URLSearchParams(q);
+    sig.set("pag", +q.get("pag") + 1);
+    if (+q.get("pag") < total && !cacheBus.has(sig.toString()))
+      api("/api/buscar?" + sig, true).then(r2 => { guardarBus(sig.toString(), r2); precargar((r2.items || []).map(x => [imgApi(x.img), x.rareza])); }).catch(() => {});
+    else if (cacheBus.has(sig.toString())) precargar((cacheBus.get(sig.toString()).items || []).map(x => [imgApi(x.img), x.rareza]));
   }).catch(e => {
     if (n !== pintarBusquedaSrv.n) return;
     console.warn("API /api/buscar:", e);
@@ -2059,6 +2088,7 @@ function pintarBusqueda(irA) {
     return t;
   }));
   armarPaginas(campo("pag-bus"), pintarBusqueda.pag, totalPag, pintarBusqueda);
+  precargar(lista.slice(pintarBusqueda.pag * POR_PAGINA, (pintarBusqueda.pag + 1) * POR_PAGINA).map(cp => [catalogo[cp.i][7], catalogo[cp.i][3]]));
   if (!lista.length) campo("cartas-bus").textContent = tr("sin_res");
   campo("s-cuenta").textContent = tr("x_de_y", { a: lista.length, b: copias.length });
 }
@@ -2146,9 +2176,11 @@ function pintarDetalle() {
   }
   // quién hizo la carta: igual que el dueño (foto + nombre) y con click se abre su perfil
   const prueba = !SIN_DEMO && enPrueba() ? DUENOS[[...String(d.nombre)].reduce((h, ch) => h + ch.charCodeAt(0), 0) % DUENOS.length] : "";
-  const credito = String((d.meta && d.meta.credito) || prueba).replace(/^@/, "");
-  const creditoId = (d.meta && d.meta.creditoId) || prueba;
-  if (credito) filas.push([tr("d_hecha"), `<a href="#inventario" class="dueno" data-quien="${apEsc(creditoId)}">${iconoDueno(credito, d.meta && d.meta.creditoAvatar)}<span>${apEsc(credito)}</span></a>`]);
+  const idHecha = (d.meta && d.meta.creditoId) || HECHA.get(String(d.base || "").replace(/\.$/, "")) || "";
+  const quien = idHecha && DISENADORES[idHecha];
+  const credito = String((quien && quien.nombre) || (d.meta && d.meta.credito) || prueba).replace(/^@/, "");
+  const creditoId = idHecha || prueba;
+  if (credito) filas.push([tr("d_hecha"), `<a href="#inventario" class="dueno" data-quien="${apEsc(creditoId)}">${iconoDueno(credito, (quien && quien.avatar) || (d.meta && d.meta.creditoAvatar))}<span>${apEsc(credito)}</span></a>`]);
   campo("det-datos").innerHTML = filas.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
   // en la Búsqueda no se vende; a las copias de otros (si no son NFT) se les puede enviar una oferta
   const ajena = !!d.dueno && !d.tuya, oferta = ajena && !d.nft;
@@ -2754,10 +2786,14 @@ function pedirCopias() {
 }
 // todas las cartas del juego (el Índice) y la pared de cartas de inicio.
 // La última lista que mandó el bot queda guardada en este navegador, así la próxima vez todo aparece al toque
+// quién hizo cada carta: id de la carta -> id de Discord de quien la diseñó (y sus nombres y fotos aparte)
+const HECHA = new Map();
+var DISENADORES = {};
 function usarCatalogo(lista) {
   catalogo.length = 0;
   indiceCat.clear();
   for (const c of lista) {
+    if (c.hecha) HECHA.set(c.id, c.hecha);
     // las customs (y Staff) no van en el Índice, la Búsqueda ni los filtros: solo aparecen en tu inventario
     if (c.custom || String(c.grupo).toLowerCase() === "staff" || /custom/i.test([c.idol, c.grupo, c.era, c.evento].join(" "))) continue;
     const [a, b] = coloresDe(c.id);
@@ -2814,6 +2850,7 @@ function llenarMuro() {
   if (SIN_DEMO) { try { guardado = localStorage.getItem("catalogo_bot"); if (guardado) usarCatalogo(JSON.parse(guardado)); } catch { guardado = null; } }
   if (modoReal) cargarYo();
   try {
+    fetch(API + "/api/disenadores").then(r => r.ok ? r.json() : {}).then(d => { DISENADORES = d || {}; }).catch(() => {});
     const r = await fetch(API + "/api/catalogo");
     if (!r.ok) throw new Error("/api/catalogo " + r.status);
     const texto = await r.text();
