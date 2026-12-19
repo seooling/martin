@@ -28,7 +28,7 @@ html.claro .hero{background:color-mix(in srgb,var(--noche) 55%,transparent)}
 a{color:inherit;text-decoration:none}
 nav{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:flex-end;padding:14px 32px;background:var(--noche);color:var(--blanco);font-weight:700}
 nav b{font:italic 30px Impact,"Arial Black",sans-serif;letter-spacing:3px;margin-right:auto;color:var(--lima-txt)}
-.vista{display:none;padding:0 32px 40px;max-width:1300px;margin:0 auto}
+.vista{display:none;padding:0 32px 40px;max-width:1680px;margin:0 auto} /* todas las secciones del mismo ancho (así el ✦ de Acciones queda siempre igual de cerca) */
 .vista.activa{display:block}
 #inicio{max-width:none;padding:0}
 .hero{display:grid;grid-template-columns:1fr 1fr;min-height:calc(100vh - 75px);background:var(--noche);overflow:hidden}
@@ -106,9 +106,116 @@ nav a.campana{display:grid;place-items:center;width:42px;height:42px;padding:0;b
 .muro{height:calc(100vh - 100px)}
 @media(max-width:800px){.muro{height:380px}.sep{display:none}nav{padding:10px 14px;gap:8px}.panel{flex-wrap:wrap}}
 
+.nft-pagina.solo-lista{grid-template-columns:1fr}
+/* NFT (la tuya y la de otra persona): tarjetas por grupo que se acomodan a lo ancho (como un mosaico) */
+#nft .nft-lista{padding:0;border:0;background:none}
+#nft #nft-grupos{flex-direction:row!important;flex-wrap:wrap;gap:14px}
+#nft .nft-tj{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:12px;flex:1 1 260px;max-width:100%;padding:16px 18px;border:1px solid var(--l12);border-radius:18px;background:var(--panel)}
+#nft .nft-tj:has(.nft-chips>:nth-child(5)){flex-basis:480px}
+#nft .nft-tj-cab{display:flex;align-items:center;gap:8px;padding-left:10px;padding-right:40px}
+#nft .nft-tj-cab>b{font-size:16px}
+#nft .nft-tj .nft-quitar{position:absolute;top:12px;right:12px}
+#nft .nft-chips{gap:7px}
+#nft .nft-tj .nft-g{font-size:13px;padding:6px 12px}
+body:has(#perfil.activa) #acc-ancla{display:none} /* en el perfil no van las acciones (drop, work...) */
+/* PERFIL estilo Instagram */
+#perfil .ig-cab{display:grid;grid-template-columns:auto 1fr;gap:20px 44px;align-items:center;max-width:980px;margin:28px auto 0;padding:10px 10px 26px;border-bottom:1px solid var(--l12)}
+#perfil .ig-abajo{grid-column:1/-1}
+#perfil .ig-botones{display:flex;gap:10px;margin-top:16px}
+#perfil .ig-botones button{flex:1;height:44px;border-radius:12px;border:0;background:var(--panel);color:var(--blanco);font:inherit;font-weight:700;font-size:15px;cursor:pointer;transition:background .2s,color .2s}
+#perfil .ig-botones button:hover,#perfil .ig-botones button[aria-expanded=true]{background:var(--lima);color:var(--sobre)}
+#perfil .ig-botones .ig-ico{flex:0 0 56px;display:grid;place-items:center}
+#perfil .ig-desc{margin-top:22px}
+#perfil{position:relative;border-top:1px solid transparent}
+#perfil>*{position:relative;z-index:1}
+#perfil>.ig-banner{max-width:980px;height:270px;margin:22px auto 0;border-radius:24px;background:center/cover no-repeat var(--panel);border:1px solid var(--l12);box-shadow:inset 0 -60px 60px -30px rgba(0,0,0,.35)}
+#perfil>.ig-banner[hidden]{display:none}
+#perfil.otro>.ig-banner{margin-top:12px}
+#perfil.con-banner .ig-cab{margin-top:-84px;align-items:end;padding-left:28px;padding-right:28px}
+#perfil.con-banner .ig-cab .avatar{box-shadow:0 0 0 6px var(--noche)}
+#perfil.con-banner .ig-info{align-self:start;margin-top:96px}#perfil.con-banner .ig-cab .avatar{align-self:start}
+#perfil .pe-banner{display:grid;gap:10px}
+#perfil .pe-banner .vista-b{aspect-ratio:3/1;border-radius:14px;border:1px dashed var(--l18);background:center/cover no-repeat var(--noche);display:grid;place-items:center;color:var(--gris2);font-size:13px;font-weight:400}
+#perfil .pe-banner .fila-b{display:flex;gap:10px;flex-wrap:wrap}
+#perfil .pe-banner .fila-b button,#perfil .pe-banner .fila-b label{height:40px;padding:0 18px;border-radius:12px;border:0;background:var(--l12);color:var(--blanco);font:inherit;font-weight:700;font-size:14px;cursor:pointer;display:inline-flex;align-items:center}
+#perfil .pe-banner .fila-b label:hover,#perfil .pe-banner .fila-b button:hover{background:var(--l18)}
+@media(max-width:700px){#perfil>.ig-banner{height:150px;border-radius:18px;margin-top:14px}#perfil.con-banner .ig-cab{margin-top:-48px;padding-left:14px;padding-right:10px}#perfil.con-banner .ig-info{margin-top:56px}}
+#perfil .ig-edit{margin-top:18px;padding:22px;border-radius:20px;background:var(--panel);border:1px solid var(--l12);display:grid;gap:18px;max-width:640px}
+#perfil .ig-edit[hidden]{display:none}
+#perfil .ig-edit>b{font-size:19px}
+#perfil .ig-edit label{display:grid;gap:8px;font-size:14px;font-weight:700;color:var(--gris3)}
+#perfil .ig-edit textarea{resize:vertical;min-height:84px;padding:12px 14px;border-radius:12px;border:1px solid var(--l18);background:var(--noche);color:var(--blanco);font:inherit;font-weight:400;font-size:15px;line-height:1.4}
+#perfil .ig-edit textarea:focus{outline:none;border-color:var(--lima)}
+#perfil .ig-edit .cuenta{justify-self:end;font-weight:400;font-size:12px;color:var(--gris2);margin-top:-4px}
+#perfil .ig-colores{display:flex;gap:12px;flex-wrap:wrap}
+#perfil .ig-colores button{width:38px;height:38px;border-radius:50%;border:3px solid var(--noche);background:var(--c);box-shadow:0 0 0 2px var(--l18);cursor:pointer;padding:0}
+#perfil .ig-colores button[aria-pressed=true]{box-shadow:0 0 0 3px var(--blanco)}
+#perfil .ig-edit .nota{margin:0;color:var(--gris);font-size:13px}
+#perfil .ig-edit .fila{display:flex;gap:10px;justify-content:flex-end}
+#perfil .ig-edit .fila button{height:42px;padding:0 22px;border-radius:12px;border:0;font:inherit;font-weight:700;cursor:pointer;background:var(--l12);color:var(--blanco)}
+#perfil .ig-edit .fila .ok{background:var(--lima);color:var(--sobre)}
+#perfil .ig-desc[hidden]{display:none}
+#perfil .ig-desc-cab{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+#perfil .ig-desc-cab>b{font-size:19px}
+#perfil .ig-buscar{display:flex;gap:10px;flex:0 1 380px;min-width:0}
+#perfil .ig-carr{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin}
+#perfil .ig-carr .vacio{color:var(--gris);font-size:14px;padding:10px 0}
+#perfil .ig-p{position:relative;flex:0 0 210px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;gap:6px;padding:22px 16px 16px;border-radius:20px;background:var(--panel);border:1px solid var(--l12);text-align:center}
+#perfil .ig-p i{width:112px;height:112px;border-radius:50%;background:center/cover,linear-gradient(140deg,var(--lima),var(--azul));margin-bottom:6px}
+#perfil .ig-p b{font-size:17px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#perfil .ig-p small{color:var(--gris);font-size:13px}
+#perfil .ig-p .ver{margin-top:10px;width:100%;height:42px;border-radius:12px;border:0;background:var(--lima);color:var(--sobre);font:inherit;font-weight:700;cursor:pointer}
+#perfil .ig-p .ver:hover{filter:brightness(1.08)}
+#perfil .ig-p .x{position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;border:0;background:none;color:var(--gris3);font-size:18px;cursor:pointer}
+#perfil .ig-p .x:hover{background:var(--l12);color:var(--blanco)}
+@media(max-width:700px){#perfil .ig-p{flex-basis:170px}#perfil .ig-p i{width:88px;height:88px}}
+#perfil .ig-buscar input{flex:1;min-width:0;height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--l18);background:var(--noche);color:var(--blanco);font:inherit}
+#perfil .ig-buscar input:focus{outline:none;border-color:var(--lima)}
+#perfil .ig-buscar button{height:44px;padding:0 22px;border-radius:12px;border:0;background:var(--lima);color:var(--sobre);font:inherit;font-weight:700;cursor:pointer}
+#perfil .ig-msg{display:block;margin-top:8px;color:var(--gris);font-size:13px}
+#perfil .ig-msg:empty{display:none}
+#perfil .ig-cab .avatar{width:168px;height:168px;margin:0;transform:none;border-radius:50%;border:4px solid var(--lima);box-shadow:0 0 0 6px var(--noche),0 0 0 7px var(--l18)}
+#perfil .ig-fila1{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+#perfil .ig-fila1 h3{margin:0;font:700 30px/1.1 "Quicksand",sans-serif}
+#perfil .ig-racha{font-size:20px;font-weight:700}
+#perfil .ig-nums{display:flex;gap:44px;margin:16px 0 0;flex-wrap:wrap}
+#perfil .ig-nums div{display:flex;flex-direction:column;line-height:1.2}
+#perfil .ig-nums b{font-size:24px}
+#perfil .ig-nums span{color:var(--gris3);font-size:15px}
+#perfil .handle{display:none} /* como en IG: abajo de la foto va directo la descripción */
+#perfil .ig-bio{margin:0;max-width:560px;white-space:pre-line;font-size:15px;line-height:1.45}
+#perfil .ig-bio.vacia{color:var(--gris2);font-style:italic}
+#perfil .ig-dest{display:flex;gap:26px;max-width:980px;margin:0 auto;padding:24px 10px;overflow-x:auto;border-bottom:1px solid var(--l12)}
+#perfil .ig-d{flex:none;width:92px;display:flex;flex-direction:column;align-items:center;gap:8px;background:none;border:0;color:var(--blanco);font:inherit;font-size:12px;cursor:pointer;padding:0}
+#perfil .ig-d .c{width:84px;height:84px;border-radius:50%;padding:3px;border:2px solid var(--l18);display:grid;place-items:center}
+#perfil .ig-d.fav .c{border-color:var(--lima)}
+#perfil .ig-d.cc .c{border-color:#5ac8fa}
+#perfil .ig-d .c i{display:block;width:100%;height:100%;border-radius:50%;background:center 20%/cover var(--panel)}
+#perfil .ig-d small{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--gris3)}
+#perfil .ig-d small b{display:block;color:var(--lima-txt);font-size:10px;letter-spacing:.08em}
+#perfil .ig-d.cc small b{color:#5ac8fa}
+#perfil .ig-d.mas .c{border-style:dashed;font-size:30px;color:var(--gris)}
+#perfil .ig-d:hover .c{border-color:var(--lima)}
+#perfil .ig-tabs{display:flex;justify-content:center;gap:48px;max-width:980px;margin:0 auto 18px}
+#perfil .ig-tabs button{background:none;border:0;border-top:2px solid transparent;margin-top:-1px;padding:14px 2px;color:var(--gris2);font:inherit;font-size:13px;font-weight:700;letter-spacing:.12em;cursor:pointer}
+#perfil .ig-tabs button[aria-pressed=true]{color:var(--blanco);border-color:var(--blanco)}
+#perfil .ig-grilla{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+#perfil #seguir[hidden]{display:none!important}
+#perfil .ig-top{display:flex;align-items:center;gap:14px;max-width:980px;margin:22px auto 0;padding:0 10px}
+#perfil .ig-top[hidden]{display:none}
+#perfil .ig-top h2{margin:0;color:var(--blanco);flex:1;min-width:0;font:700 26px/1.2 "Quicksand",sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#perfil .ig-top button{flex:none;width:42px;height:42px;border-radius:50%;border:0;background:none;color:var(--blanco);display:grid;place-items:center;cursor:pointer}
+#perfil .ig-top button:hover{background:var(--l12)}
+#perfil.otro .ig-cab{margin-top:10px}
+#perfil.otro .ig-cab .avatar{border-color:var(--gris2)}
+#perfil.otro .ig-fila1 h3{font-size:19px}
+#perfil.otro .handle #perfil-handle{display:none}
+#perfil .ig-vacio{text-align:center;color:var(--gris);margin:10px 0 24px}
+@media(max-width:1100px){#perfil .ig-grilla{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:700px){#perfil .ig-top h2{font-size:20px}#perfil.otro .ig-fila1 h3{font-size:16px}#perfil .ig-cab{gap:14px 20px;margin-top:14px}#perfil .ig-cab .avatar{width:96px;height:96px;border-width:3px}#perfil .ig-fila1 h3{font-size:22px}#perfil .ig-nums{gap:18px;margin-top:8px}#perfil .ig-nums b{font-size:19px}#perfil .ig-nums span{font-size:13px}#perfil .ig-botones button{font-size:14px}#perfil .ig-grilla{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#perfil .ig-tabs{gap:24px}}
 #acc-ancla{position:sticky;bottom:0;padding-top:80px;z-index:12;pointer-events:none}
 #acc-ancla+footer.pie-web{margin-top:0}
-#acciones{pointer-events:auto;position:absolute;left:var(--izq-acc,12px);bottom:12px;z-index:12;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+#acciones{pointer-events:auto;position:absolute;left:max(12px,calc((100% - 1680px) / 2 - 44px));bottom:12px;z-index:12;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
 #acciones button{font:inherit;cursor:pointer;color:var(--blanco);border:1px solid var(--l18);background:var(--panel);transition:transform .2s,background .2s,color .2s}
 #abrir{width:62px;height:62px;border-radius:18px;font-size:28px!important;color:var(--lima-txt)!important}
 #abrir:hover{transform:translateY(-3px) rotate(8deg)}
@@ -244,6 +351,19 @@ h2{font-weight:700;letter-spacing:-.01em}
 .entra .tile:nth-child(10){animation-delay:0.36s}
 .entra .tile:nth-child(11){animation-delay:0.40s}
 .entra .tile:nth-child(12){animation-delay:0.44s}
+.entra .tile:nth-child(13){animation-delay:0.48s}
+.entra .tile:nth-child(14){animation-delay:0.52s}
+.entra .tile:nth-child(15){animation-delay:0.56s}
+.entra .tile:nth-child(16){animation-delay:0.60s}
+.entra .tile:nth-child(17){animation-delay:0.64s}
+.entra .tile:nth-child(18){animation-delay:0.68s}
+.entra .tile:nth-child(19){animation-delay:0.72s}
+.entra .tile:nth-child(20){animation-delay:0.76s}
+.entra .tile:nth-child(21){animation-delay:0.80s}
+.entra .tile:nth-child(22){animation-delay:0.84s}
+.entra .tile:nth-child(23){animation-delay:0.88s}
+.entra .tile:nth-child(24){animation-delay:0.92s}
+.entra .tile:nth-child(n+25){animation-delay:0.96s}
 .btn:active{transform:scale(.97)}
 .caja{transition:transform .2s}
 .caja:hover{transform:translateY(-4px)}
@@ -657,9 +777,9 @@ dd .dueno span{text-decoration:underline;text-underline-offset:2px}
 @media(max-width:800px){.paginas{gap:6px}.paginas button{min-width:36px;height:38px;padding:0 8px}.pag-num{height:38px}}
 /* Inventario e Índice: filtros al costado y la página más ancha para que las cartas se vean grandes (6 por fila) */
 #inventario.vista,#index.vista{max-width:1680px}
-@media(max-width:1400px){#cartas-inv,#cartas-idx{grid-template-columns:repeat(5,minmax(0,1fr))}}
-@media(max-width:1100px){#cartas-inv,#cartas-idx{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-width:800px){#cartas-inv,#cartas-idx{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:1400px){#cartas-inv,#cartas-idx,#cartas-bus{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:1100px){#cartas-inv,#cartas-idx,#cartas-bus{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:800px){#cartas-inv,#cartas-idx,#cartas-bus{grid-template-columns:repeat(3,minmax(0,1fr))}}
 /* cartel del Inventario cuando no iniciaste sesión */
 .inv-login{max-width:540px;margin:max(90px,18vh) auto max(110px,20vh);padding:40px 40px 42px;border-radius:26px;background:var(--panel);border:1px solid var(--l13);text-align:left;box-shadow:0 20px 60px #0007}
 .inv-login[hidden]{display:none}
@@ -856,7 +976,7 @@ html.claro .rareza i{filter:brightness(.5)}
 @media(max-width:800px){.ap-grilla{grid-template-columns:repeat(3,1fr)}}
 .item-nombre{padding:10px;text-align:center;font:italic 900 clamp(18px,2vw,26px)/1.05 Impact,"Arial Black",sans-serif;letter-spacing:1px;text-transform:uppercase;color:#fff;text-shadow:2px 2px 0 #0006;overflow-wrap:anywhere;max-width:100%}
 /* flechita de los desplegables un poco más adentro (no pegada al borde) */
-.filtros select{-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23e8e9ed' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 16px center!important;background-size:12px 8px!important;padding-right:40px!important}
+.filtros select,#nft select{-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23e8e9ed' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 16px center!important;background-size:12px 8px!important;padding-right:40px!important}
 /* botón del modo prueba */
 .btn-prueba{position:fixed;right:20px;bottom:20px;z-index:12;height:44px;padding:0 18px;border-radius:99px;border:2px dashed var(--lima);background:color-mix(in srgb,var(--noche) 90%,transparent);color:var(--lima-txt);font:inherit;font-weight:700;cursor:pointer;box-shadow:0 10px 30px #000a}
 .btn-prueba:hover{background:var(--lima);color:var(--sobre)}
@@ -961,8 +1081,6 @@ main h2{font:normal 700 36px/1.15 "Quicksand",system-ui,sans-serif;letter-spacin
 :is(a,button,label,summary,[role=button],[role=link],.cu-fila,li):hover .i-tema>:nth-child(2),.i-tema:hover>:nth-child(2){animation:ic-color1 2.4s ease-in-out 0s infinite}
 :is(a,button,label,summary,[role=button],[role=link],.cu-fila,li):hover .i-tema>:nth-child(3),.i-tema:hover>:nth-child(3){animation:ic-color2 2.4s ease-in-out 0s infinite}
 :is(a,button,label,summary,[role=button],[role=link],.cu-fila,li):hover .i-tema>:nth-child(4),.i-tema:hover>:nth-child(4){animation:ic-color3 2.4s ease-in-out 0s infinite}
-:is(a,button,label,summary,[role=button],[role=link],.cu-fila,li):hover .i-regalo>:nth-child(1),.i-regalo:hover>:nth-child(1){animation:ic-tapa 1.6s ease-in-out 0s infinite}
-:is(a,button,label,summary,[role=button],[role=link],.cu-fila,li):hover .i-regalo>:nth-child(3),.i-regalo:hover>:nth-child(3){animation:ic-tapa 1.6s ease-in-out 0s infinite}
 :is(a,button,label,summary,[role=button],[role=link],.cu-fila,li):hover .i-chispa>:nth-child(1),.i-chispa:hover>:nth-child(1){animation:ic-chispaG 1.8s ease-in-out 0s infinite}
 :is(a,button,label,summary,[role=button],[role=link],.cu-fila,li):hover .i-chispa>:nth-child(2),.i-chispa:hover>:nth-child(2){animation:ic-titila 1.8s ease-in-out 0.5s infinite}
 @keyframes ic-cae{0%,100%{transform:translateY(-1.5px) rotate(0)}50%{transform:translateY(1px) rotate(4deg)}}
@@ -1096,28 +1214,63 @@ main h2{font:normal 700 36px/1.15 "Quicksand",system-ui,sans-serif;letter-spacin
 </main>
 
 <main class="vista" id="perfil">
-  <div class="portada"></div>
-  <div class="ficha">
-    <div class="ficha-top">
-      <div class="avatar"></div>
-      <div class="ficha-datos">
-        <h3 id="perfil-nombre">usuario</h3>
-        <p class="handle"><span id="perfil-handle">@usuario</span> · <span data-i18n="p_since">Empezó a jugar el 1 de enero de 2026</span></p>
+  <div class="ig-top" id="perfil-top" hidden>
+    <button type="button" id="perfil-atras" aria-label="Volver a mi perfil" title="Volver a mi perfil"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <h2 id="perfil-top-u">usuario</h2>
+    <button type="button" id="perfil-mas" aria-label="Copiar link del perfil" title="Copiar link del perfil"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
+  </div>
+  <div class="ig-banner" id="perfil-banner" hidden></div>
+  <div class="ig-cab">
+    <div class="avatar" aria-hidden="true"></div>
+    <div class="ig-info">
+      <div class="ig-fila1"><h3 id="perfil-nombre">usuario</h3><span class="ig-racha" id="perfil-racha" title="Racha">🔥 0</span></div>
+      <div class="ig-nums">
+        <div><b id="pn-cartas">0</b><span id="pn-cartas-t">cartas</span></div>
+        <div><b id="pn-cowons">0</b><span>cowons</span></div>
+        <div><b id="pn-tinkets">0</b><span>tinkets</span></div>
       </div>
-      <button class="btn lleno" id="seguir" type="button" aria-pressed="false"></button>
     </div>
-    <div class="stats">
-      <div><b>0</b><span data-i18n="p_seguidores">Seguidores</span></div>
-      <div><b>0</b><span data-i18n="p_sigs">Siguiendo</span></div>
-      <div><b>0</b><span data-i18n="p_amigos">Amigos</span></div>
+    <div class="ig-abajo">
+      <p class="handle"><span id="perfil-handle">@usuario</span><span id="perfil-desde"></span></p>
+      <p class="ig-bio" id="perfil-bio"></p>
+      <div class="ig-botones">
+        <button type="button" id="perfil-b1">Ver inventario</button>
+        <button type="button" id="perfil-b2">Compartir perfil</button>
+        <button type="button" id="perfil-buscar-b" class="ig-ico" aria-expanded="false" title="Buscar el perfil de otra persona" aria-label="Buscar el perfil de otra persona"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="8" r="4"/><path d="M6 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/><path d="M5 6v6M2 9h6"/></svg></button>
+      </div>
+      <form class="ig-edit" id="perfil-edit" hidden autocomplete="off">
+        <b id="pe-t">Editar perfil</b>
+        <label><span id="pe-bio-t">Bio</span><textarea id="pe-bio" maxlength="190" rows="3"></textarea></label>
+        <small class="cuenta" id="pe-cuenta">0/190</small>
+        <div class="pe-banner"><span id="pe-banner-t" style="font-size:14px;font-weight:700;color:var(--gris3)">Banner</span>
+          <div class="vista-b" id="pe-banner-v">Sin banner</div>
+          <div class="fila-b"><label for="pe-banner-f" id="pe-banner-subir">Subir foto</label><input type="file" id="pe-banner-f" accept="image/*" hidden><button type="button" id="pe-banner-sacar">Sacar</button></div>
+        </div>
+        <div><label id="pe-color-t" style="margin-bottom:10px">Color del borde de tu foto</label><div class="ig-colores" id="pe-colores"></div></div>
+        <p class="nota" id="pe-nota">Para sumar cartas a tus favoritas, abrí una carta y tocá ★ Agregar a favoritas.</p>
+        <div class="fila"><button type="button" id="pe-cancelar">Cancelar</button><button type="submit" class="ok" id="pe-guardar">Guardar</button></div>
+      </form>
+      <div class="ig-desc" id="perfil-desc" hidden>
+        <div class="ig-desc-cab"><b id="perfil-desc-t">Descubrir personas</b>
+          <form class="ig-buscar" id="perfil-buscar" autocomplete="off">
+            <input id="perfil-quien" maxlength="40" placeholder="Usuario o ID de Discord">
+            <button type="submit" id="perfil-ver">Ver</button>
+          </form>
+        </div>
+        <div class="ig-carr" id="perfil-carr"></div>
+      </div>
+      <small class="ig-msg" id="perfil-msg" role="status"></small>
     </div>
+    <button class="btn lleno" id="seguir" type="button" aria-pressed="false" hidden></button>
   </div>
-  <div class="grilla perfil-grid">
-    <div class="caja"><h4 data-i18n="p_fav">Carta favorita</h4><p data-i18n="p_fav_txt">Todavía no eligió ninguna.</p></div>
-    <div class="caja"><h4 data-i18n="p_sobre">Sobre mí</h4><p data-i18n="p_sobre_txt">Escribí algo acá ✿</p></div>
+  <div class="ig-dest" id="perfil-dest"></div>
+  <div class="ig-tabs" role="tablist">
+    <button type="button" data-tab="cartas" aria-pressed="true" id="pt-cartas">CARTAS</button>
+    <button type="button" data-tab="favs" aria-pressed="false" id="pt-favs">FAVORITAS</button>
+    <button type="button" data-tab="ccs" aria-pressed="false" id="pt-ccs">CCS</button>
   </div>
-  <h2 data-i18n="p_ultimas">Últimas cartas</h2>
-  <div class="recientes lista-cartas" id="recientes"></div>
+  <p class="ig-vacio" id="perfil-vacio" hidden></p>
+  <div class="ig-grilla lista-cartas" id="recientes"></div>
 </main>
 
 <main class="vista" id="inventario">
@@ -1221,7 +1374,7 @@ main h2{font:normal 700 36px/1.15 "Quicksand",system-ui,sans-serif;letter-spacin
     <p class="il-p">Iniciá sesión con Discord para elegir tus NFT.</p>
     <button type="button" class="il-entrar"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.4 18.4 0 0 0-5.5 0L8.6 3a19.7 19.7 0 0 0-4.9 1.4C.6 9-.3 13.6.1 18.1a19.9 19.9 0 0 0 6 3l1.3-2.1a13 13 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4-2 1 1.3 2.1a19.8 19.8 0 0 0 6-3c.5-5.2-.9-9.8-3.6-13.7ZM8 15.3c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.5 8 10.5s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg><span class="il-b">Iniciar sesión con Discord</span></button>
   </section>
-  <div class="inv-titulo"><span class="inv-avatar" id="nft-avatar"></span><h2 id="nft-titulo">Mis NFT</h2></div>
+  <div class="inv-titulo"><span class="inv-avatar" id="nft-avatar"></span><h2 id="nft-titulo">NFT list</h2></div>
   <form class="idx-otro" id="nft-otro" autocomplete="off">
     <span class="idx-otro-t" data-i18n="nft_otro_t">Ver los NFT de otra persona</span>
     <input id="nft-quien" maxlength="40" data-i18n-ph="idx_ph" placeholder="Usuario o ID de Discord">
@@ -1303,7 +1456,7 @@ main h2{font:normal 700 36px/1.15 "Quicksand",system-ui,sans-serif;letter-spacin
 <div id="menu-cuenta" hidden>
   <div class="cu-quien" id="cu-quien" hidden><i id="cu-foto" aria-hidden="true"></i><div><b id="cu-nombre"></b><small id="cu-usuario"></small></div><a class="cu-memb" href="#membresias" data-i18n-title="u_nomem" title="Sin membresía"><svg class="ic i-memb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18.5h16l1-10-5 3.5L12 5l-4 7-5-3.5z"/><circle class="ac" cx="12" cy="14.5" r="1.6"/></svg><span data-i18n="u_nomem">Sin membresía</span></a></div>
   <a class="cu-fila" href="#perfil"><i class="cu-ico" aria-hidden="true"><svg class="ic i-perfil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M6.5 18.3c1.2-2.2 3.2-3.3 5.5-3.3s4.3 1.1 5.5 3.3"/><circle class="ac" cx="12" cy="10" r="1"/></svg></i><span data-i18n="u_perfil">Mi perfil</span></a>
-  <a class="cu-fila" href="#nft"><i class="cu-ico" aria-hidden="true"><svg class="ic i-nft" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path class="ac-s" d="M9.5 9.5l5 5M14.5 9.5l-5 5"/></svg></i><span data-i18n="u_nft">Mis NFT</span></a>
+  <a class="cu-fila" href="#nft"><i class="cu-ico" aria-hidden="true"><svg class="ic i-nft" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path class="ac-s" d="M9.5 9.5l5 5M14.5 9.5l-5 5"/></svg></i><span data-i18n="u_nft">NFT list</span></a>
   <button type="button" class="cu-fila" id="cu-saldo" aria-expanded="false" aria-controls="cu-saldo-det"><i class="cu-ico moneda" aria-hidden="true">$</i><span id="cu-saldo-num">0</span><i class="flecha" aria-hidden="true"></i></button>
   <div class="cu-det" id="cu-saldo-det" hidden>
     <div><span data-i18n="u_monedas">Monedas</span><b id="cu-monedas">0</b></div>
@@ -1356,6 +1509,7 @@ main h2{font:normal 700 36px/1.15 "Quicksand",system-ui,sans-serif;letter-spacin
           <button type="button" data-i18n="d_vender">Vender</button>
           <button type="button" data-i18n="d_reembolsar">Reembolsar</button>
           <button type="button" id="det-oferta" data-i18n="d_oferta" hidden>Enviar oferta</button>
+          <button type="button" id="det-fav" hidden>★ Favorita</button>
         </div>
         <p id="det-aviso" role="status"></p>
       </div>
@@ -1399,7 +1553,7 @@ const TEXTOS = {
   aria_busq:["Búsqueda","Search"], txt_busq:[" Búsqueda"," Search"], aria_perfil:["Perfil","Profile"], aria_notis:["Notificaciones","Notifications"], aria_menu:["Menú","Menu"],
   m_col:["Colección","Collection"], m_com:["Comercio","Trade"], m_games:["Juegos","Games"], m_res:["Recursos","Resources"],
   g_col:["COLECCIÓN","COLLECTION"], g_com:["COMERCIO","TRADE"], g_about:["ACERCA DE","ABOUT"], g_discord:["DISCORD","DISCORD"],
-  o_inv:["Inventario","Inventory"], o_ccs:["CCs","CCs"], o_idx:["Index","Index"], o_nft:["NFT","NFT"], u_nft:["Mis NFT","My NFT"], o_trade:["Intercambios","Trades"], o_market:["Mercado","Market"], o_guide:["Guía","Guide"], o_support:["Apoyar","Support"], o_server:["Servidor de soporte","Support server"], o_invite:["Invitar a Martin","Invite Martin"],
+  o_inv:["Inventario","Inventory"], o_ccs:["CCs","CCs"], o_idx:["Index","Index"], o_nft:["NFT","NFT"], u_nft:["NFT list","NFT list"], o_trade:["Intercambios","Trades"], o_market:["Mercado","Market"], o_guide:["Guía","Guide"], o_support:["Apoyar","Support"], o_server:["Servidor de soporte","Support server"], o_invite:["Invitar a Martin","Invite Martin"],
   h_welcome:["Bienvenido a","Welcome to"], h_desc:["Martin es un bot de Discord para coleccionar cartas, intercambiarlas con tus amigos y pasarla bien.","Martin is a Discord bot for collecting cards, trading them with your friends and having a good time."],
   n_cards:["Cartas","Cards"], n_servers:["Servidores","Servers"], n_players:["Jugadores","Players"], h_invite:["Añadir a Discord","Add to Discord"], h_cmds:["Ver comandos →","See commands →"],
   c_title:["Comandos","Commands"], c_drop:["Recibí una carta al azar.","Get a random card."], c_inv:["Mirá todas tus cartas.","See all your cards."], c_trade:["Cambiá cartas con otra persona.","Swap cards with someone else."], c_perfil:["Mostrá tu perfil.","Show your profile."],
@@ -1411,7 +1565,7 @@ const TEXTOS = {
   o_new:["Más recientes","Newest"], o_old:["Más antiguas","Oldest"], o_rareza:["Rareza","Rarity"], o_copia:["Número de copia","Copy number"], o_elegir:["Elegí un orden","Choose an order"], o_idol:["Idol","Idol"],
   f_limpiar:["Limpiar filtros","Clear filters"], f_ocultar:["Ocultar completadas","Hide completed"], f_ocultar_t:["Mostrar solo las cartas que te faltan","Show only the cards you are missing"],
   x_de_y:["{a} de {b} cartas","{a} of {b} cards"], sin_res:["No hay cartas con esos filtros.","No cards match those filters."],
-  idx_title:["Index","Index"], idx_de:["Index de {q}","{q}'s index"], inv_otro_t:["Ver el inventario de otra persona","See someone else's inventory"], nft_otro_t:["Ver los NFT de otra persona","See someone else's NFTs"], nft_viendo:["Estás viendo los NFT de {q}.","You're viewing {q}'s NFTs."], nft_de:["NFT de {q}","{q}'s NFTs"], inv_viendo:["Estás viendo el inventario de {q}.","You're viewing {q}'s inventory."], idx_otro_t:["Ver la Index de otra persona","See someone else's Index"], idx_ph:["Usuario o ID de Discord","Discord username or ID"], idx_ver:["Ver","View"], idx_mia:["Volver a la mía","Back to mine"], idx_no:["No encontré a ese usuario.","Couldn't find that user."], idx_buscando:["Buscando…","Searching…"], idx_login:["Iniciá sesión para ver la Index de otra persona.","Log in to see someone else's Index."], idx_viendo:["Estás viendo lo que tiene {q}: lo gris es lo que le falta.","You're viewing what {q} owns: grey cards are the ones they're missing."], prog:["Progreso","Progress"], prog_en:["Progreso en {q}","Progress in {q}"], pag_aria:["Paginación del Index","Index pagination"], pag_first:["Primera página","First page"], pag_prev:["Página anterior","Previous page"], pag_next:["Página siguiente","Next page"], pag_last:["Última página","Last page"],
+  idx_title:["Index","Index"], idx_de:["Index de {q}","{q}'s index"], inv_otro_t:["Ver el inventario de otra persona","See someone else's inventory"], nft_otro_t:["Ver los NFT de otra persona","See someone else's NFTs"], nft_viendo:["Estás viendo los NFT de {q}.","You're viewing {q}'s NFTs."], nft_de:["NFT list de {q}","{q}'s NFT list"], inv_viendo:["Estás viendo el inventario de {q}.","You're viewing {q}'s inventory."], idx_otro_t:["Ver la Index de otra persona","See someone else's Index"], idx_ph:["Usuario o ID de Discord","Discord username or ID"], idx_ver:["Ver","View"], idx_mia:["Volver a la mía","Back to mine"], idx_no:["No encontré a ese usuario.","Couldn't find that user."], idx_buscando:["Buscando…","Searching…"], idx_login:["Iniciá sesión para ver la Index de otra persona.","Log in to see someone else's Index."], idx_viendo:["Estás viendo lo que tiene {q}: lo gris es lo que le falta.","You're viewing what {q} owns: grey cards are the ones they're missing."], prog:["Progreso","Progress"], prog_en:["Progreso en {q}","Progress in {q}"], pag_aria:["Paginación del Index","Index pagination"], pag_first:["Primera página","First page"], pag_prev:["Página anterior","Previous page"], pag_next:["Página siguiente","Next page"], pag_last:["Última página","Last page"],
   tengo:["✓ Tengo","✓ Owned"], falta:["Falta","Missing"], todas:["¡Las tenés todas! ✿","You have them all! ✿"], falta1:["¡Te falta 1 carta para completar la colección!","You're 1 card away from completing the collection!"], faltan:["¡Te faltan {n} cartas para completar la colección!","You're {n} cards away from completing the collection!"], ninguna:["¡No te falta ninguna!","You are not missing any!"],
   a_title:["Apoyar","Support"], a_tabs_aria:["Qué querés ver","What do you want to see"], a_mem:["Membresías","Memberships"], a_gen:["Generates","Generates"], a_kofi:["Ver todo en Ko-fi","See everything on Ko-fi"],
   a_mes:["al mes","per month"], a_sumarme:["Sumarme","Join"], a_regalar_aria:["Regalar esta membresía","Gift this membership"], a_miembro:["miembro","member"], a_miembros:["miembros","members"],
@@ -1545,6 +1699,11 @@ function limpiarSeccion(id) {
     if (typeof otraIdx !== "undefined" && otraIdx) return campo("idx-mia").click();
     if (cambio || pagina !== 1) pintarIdx(1);
   } else if (id === "buscar") { if (cambio || pintarBusqueda.pag !== 1) pintarBusqueda(1); }
+  else if (id === "perfil") {
+    if (typeof otroPerfil !== "undefined" && otroPerfil) { otroPerfil = null; perfilTab = "cartas"; pintarRecientes(); }
+    campo("perfil-desc").hidden = true; campo("perfil-buscar-b").setAttribute("aria-expanded", "false"); campo("perfil-msg").textContent = "";
+    if (!campo("perfil-edit").hidden) { campo("perfil-edit").hidden = true; pintarRecientes(); }
+  }
   else if (id === "nft") {
     campo("nft-quien").value = ""; campo("nft-msg").textContent = "";
     if (typeof otroNft !== "undefined" && otroNft) campo("nft-mia").click();
@@ -1963,14 +2122,302 @@ campo("limpiar").addEventListener("click", () => {
   pintar();
 });
 pintar();
-// últimas cartas del perfil (las 4 más nuevas)
+// PERFIL (estilo Instagram): tus números, la carta favorita y la CC favorita del bot, más las favoritas que agregues acá
+var perfilYo = null; // lo que mandó /api/yo
+var otroPerfil = null; // { id, usuario, nombre, avatar, coins, tinkets, racha, bio, favorita, ccFavorita, ccs:Set, cartas }
+var perfilTab = "cartas";
+const PERFIL_TXT = {
+  es: { cartas: "cartas", desde: " · Empezó a jugar el {f}", bio: "Todavía no escribió nada sobre sí.", fav: "FAVORITA", cc: "CC", agregar: "Agregar", t_cartas: "CARTAS", t_favs: "FAVORITAS", t_ccs: "CCS",
+    v_cartas: "Todavía no tenés cartas.", v_favs: "Abrí una de tus cartas y tocá \"★ Agregar a favoritas\" para sumarla acá.", v_ccs: "Todavía no tenés CCs.", ir_inv: "Abrí una de tus cartas y tocá ★ para sumarla a favoritas.",
+    poner: "★ Agregar a favoritas", sacar: "★ Sacar de favoritas", racha: "Racha de {n} días",
+    ver_inv: "Ver inventario", compartir: "Compartir perfil", volver: "Volver a mi perfil", copiado: "¡Link copiado! Pegalo donde quieras.", buscar_ph: "Usuario o ID de Discord", ver: "Ver", buscar_t: "Descubrir personas", cartas_n: "{n} cartas", ver_perfil: "Ver perfil", sin_gente: "Todavía no hay jugadores para mostrar.", cargando: "Cargando…", viendo: "Estás viendo el perfil de {q}.", v_favs_otro: "Todavía no eligió una favorita.", nft_list: "NFT list", atras: "Volver a mi perfil", copiar: "Copiar link del perfil", editar: "Editar perfil", pe_bio: "Bio", pe_ph: "Contá algo de vos…", pe_color: "Color del borde de tu foto", pe_nota: "Para sumar cartas a tus favoritas, abrí una carta y tocá ★ Agregar a favoritas.", cancelar: "Cancelar", guardar: "Guardar", guardado: "¡Listo! Guardé tu perfil.", no_guardo: "No pude guardar en el bot. Probá de nuevo en un rato.", banner: "Banner", sin_banner: "Sin banner", subir: "Subir foto", sacar_b: "Sacar", foto_mal: "No pude leer esa foto. Probá con otra." },
+  en: { cartas: "cards", desde: " · Started playing on {f}", bio: "Nothing written here yet.", fav: "FAVORITE", cc: "CC", agregar: "Add", t_cartas: "CARDS", t_favs: "FAVORITES", t_ccs: "CCS",
+    v_cartas: "You don't have any cards yet.", v_favs: "Open one of your cards and tap \"★ Add to favorites\" to add it here.", v_ccs: "You don't have any CCs yet.", ir_inv: "Open one of your cards and tap ★ to add it to favorites.",
+    poner: "★ Add to favorites", sacar: "★ Remove from favorites", racha: "{n}-day streak",
+    ver_inv: "See inventory", compartir: "Share profile", volver: "Back to my profile", copiado: "Link copied! Paste it anywhere.", buscar_ph: "Discord username or ID", ver: "View", buscar_t: "Discover people", cartas_n: "{n} cards", ver_perfil: "View profile", sin_gente: "No players to show yet.", cargando: "Loading…", viendo: "You're viewing {q}'s profile.", v_favs_otro: "No favorite chosen yet.", nft_list: "NFT list", atras: "Back to my profile", copiar: "Copy profile link", editar: "Edit profile", pe_bio: "Bio", pe_ph: "Tell people about you…", pe_color: "Your photo border color", pe_nota: "To add cards to your favorites, open a card and tap ★ Add to favorites.", cancelar: "Cancel", guardar: "Save", guardado: "Done! Profile saved.", no_guardo: "Couldn't save to the bot. Try again later.", banner: "Banner", sin_banner: "No banner", subir: "Upload photo", sacar_b: "Remove", foto_mal: "Couldn't read that photo. Try another one." }
+};
+const pt = k => PERFIL_TXT[idioma === "en" ? "en" : "es"][k];
+// tus favoritas extra quedan en este navegador (la favorita principal es la del bot, /fav en Discord)
+function claveFav(meta, nombre, copia) { return (meta && meta.codigo) || `${nombre}|${copia}`; }
+function claveFavInv(c) { return claveFav(c[10], c[0], c[4]); }
+function favsPerfil() { const s = sesionDiscord(); try { return JSON.parse(localStorage.getItem("perfil_favs_" + (s ? s.id : "anon")) || "[]"); } catch { return []; } }
+function guardarFavs(l) { const s = sesionDiscord(); try { localStorage.setItem("perfil_favs_" + (s ? s.id : "anon"), JSON.stringify(l)); } catch {} }
+function pintarBotonFav() {
+  const fb = campo("det-fav");
+  if (fb && fb.dataset.k) fb.textContent = favsPerfil().includes(fb.dataset.k) ? pt("sacar") : pt("poner");
+}
+campo("det-fav").addEventListener("click", () => {
+  const k = campo("det-fav").dataset.k, l = favsPerfil();
+  const i = l.indexOf(k);
+  i >= 0 ? l.splice(i, 1) : l.unshift(k);
+  guardarFavs(l.slice(0, 30));
+  pintarBotonFav(); pintarRecientes();
+  guardarPerfilWeb({}, true);
+});
+function favPrincipal() {
+  const datos = otroPerfil || perfilYo, inv = otroPerfil ? otroPerfil.cartas : inventario;
+  const f = datos && datos.favorita;
+  if (f) { const k = inv.findIndex(c => c[10] && (c[10].codigo === f || c[10].id === f || c[10].id === String(f).split(".")[0])); if (k >= 0) return k; }
+  return enPrueba() && inv.length ? inv.reduce((m, c, k) => (c[3] > inv[m][3] ? k : m), 0) : -1; // en el modo prueba: la de más rareza
+}
+function ccFavorita() {
+  if (typeof ccsTodas === "undefined" || !ccsTodas) return null; // todavía no se cargaron las CCs
+  const datos = otroPerfil || perfilYo, suyas = otroPerfil ? otroPerfil.ccs : misCcs;
+  const id = datos && datos.ccFavorita;
+  if (id) return ccsTodas.find(c => c.id === String(id)) || null;
+  return enPrueba() ? ccsTodas.find(c => suyas.has(c.id)) || null : null;
+}
+const fmtNum = n => Number(n || 0).toLocaleString(idioma === "en" ? "en" : "es-AR");
 function pintarRecientes() {
-  campo("recientes").replaceChildren(...inventario.slice(0, 4).map((c, i) => {
-    const [nombre, , , r, n, a, b, img] = c;
-    return crearCarta({ nombre, r, a, b, img, evento: c[8], lineas: `<small>#${n}</small>`, ref: "inv:" + i, nft: !!c[9] });
+  if (!campo("pn-cartas")) return;
+  const en = idioma === "en";
+  const otro = otroPerfil, datos = otro || perfilYo, inv = otro ? otro.cartas : inventario, pre = otro ? "operf:" : "inv:";
+  // quién: tu perfil o el de la persona que buscaste
+  const s = sesionDiscord();
+  campo("perfil-nombre").textContent = otro ? otro.nombre : s ? s.nombre : "usuario";
+  campo("perfil-handle").textContent = "@" + (otro ? otro.usuario : s ? s.usuario : "usuario");
+  const av = document.querySelector("#perfil .avatar");
+  const fondo = otro ? (otro.avatar ? `url("${otro.avatar}"), ` : "") + "linear-gradient(140deg,var(--lima),var(--azul))" : s ? avatarDiscord(s) : "";
+  av.style.backgroundImage = fondo; av.style.backgroundSize = fondo ? "cover" : "";
+  campo("perfil-b1").textContent = otro ? pt("ver_inv") : pt("editar");
+  campo("perfil-b1").setAttribute("aria-expanded", !otro && !campo("perfil-edit").hidden);
+  if (otro) campo("perfil-edit").hidden = true;
+  const web = (datos && datos.web) || {};
+  av.style.borderColor = COLORES_PERFIL.includes(web.color) ? web.color : "";
+  const bUrl = !otro && bannerNuevo !== undefined && !campo("perfil-edit").hidden ? bannerNuevo : bannerDe(otro);
+  campo("perfil-banner").hidden = !bUrl;
+  campo("perfil-banner").style.backgroundImage = bUrl ? `url("${bUrl}")` : "";
+  campo("perfil").classList.toggle("con-banner", !!bUrl);
+  campo("perfil-b2").textContent = otro ? pt("nft_list") : pt("compartir");
+  campo("perfil").classList.toggle("otro", !!otro);
+  campo("perfil-top").hidden = !otro;
+  if (otro) { campo("perfil-top-u").textContent = otro.usuario; campo("perfil-atras").title = campo("perfil-atras").ariaLabel = pt("atras"); campo("perfil-mas").title = campo("perfil-mas").ariaLabel = pt("copiar"); }
+  campo("perfil-buscar-b").title = campo("perfil-buscar-b").ariaLabel = pt("buscar_t");
+  campo("perfil-quien").placeholder = pt("buscar_ph");
+  campo("perfil-ver").textContent = pt("ver");
+  campo("perfil-desc-t").textContent = pt("buscar_t");
+  // arriba: números, racha, desde cuándo juega y la bio
+  campo("pn-cartas").textContent = fmtNum(inv.length);
+  campo("pn-cartas-t").textContent = pt("cartas");
+  campo("pn-cowons").textContent = fmtNum(datos ? datos.coins : DEMO.monedas);
+  campo("pn-tinkets").textContent = fmtNum(datos ? datos.tinkets : DEMO.tickets);
+  const racha = datos && datos.racha != null ? datos.racha : enPrueba() ? 4 : 0;
+  campo("perfil-racha").textContent = "🔥 " + racha;
+  campo("perfil-racha").title = pt("racha").replace("{n}", racha);
+  const fechas = inv.map(c => c[10] && c[10].obtenida).filter(Boolean).map(Number);
+  campo("perfil-desde").textContent = fechas.length ? pt("desde").replace(otro ? /^\s*·\s*/ : /^$/, "").replace("{f}", new Date(Math.min(...fechas)).toLocaleDateString(en ? "en" : "es-AR", { day: "numeric", month: "long", year: "numeric" })) : "";
+  const bio = (datos && datos.bio) || "";
+  campo("perfil-bio").textContent = bio || pt("bio");
+  campo("perfil-bio").classList.toggle("vacia", !bio);
+  // destacadas (circulitos): la favorita del bot, la CC favorita y tus favoritas extra; al final "+" para agregar
+  const iFav = favPrincipal(), cc = ccFavorita();
+  const extras = otro ? ((otro.web && otro.web.favs) || []).map(k => inv.findIndex(c => claveFavInv(c) === k)).filter(k => k >= 0 && k !== iFav).slice(0, 30) : favsPerfil().map(k => inventario.findIndex(c => claveFavInv(c) === k)).filter(k => k >= 0 && k !== iFav);
+  const circulo = (clase, img, titulo, sub, alClick) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "ig-d " + clase;
+    b.innerHTML = `<span class="c">${img ? `<i style="background-image:url('${String(img).replace(/'/g, "%27")}')"></i>` : "+"}</span><small>${sub ? `<b>${sub}</b>` : ""}${apEsc(titulo)}</small>`;
+    b.addEventListener("click", alClick);
+    return b;
+  };
+  const abrirInv = k => () => { pintarRecientes.tab("favs"); const t = campo("recientes").querySelector(`[data-ref="${pre}${k}"]`); if (t) abrirDetalle(t); };
+  const dest = [];
+  if (iFav >= 0) dest.push(circulo("fav", mini(inv[iFav][7]), inv[iFav][0], pt("fav"), abrirInv(iFav)));
+  if (cc) dest.push(circulo("cc", cc.img, cc.era || cc.grupo, pt("cc"), () => pintarRecientes.tab("ccs")));
+  for (const k of extras) dest.push(circulo("", mini(inv[k][7]), inv[k][0], "", abrirInv(k)));
+  if (!otro) dest.push(circulo("mas", "", pt("agregar"), "", () => { pintarRecientes.tab("cartas"); campo("perfil-vacio").hidden = false; campo("perfil-vacio").textContent = pt("ir_inv"); }));
+  campo("perfil-dest").replaceChildren(...dest);
+  // pestañas
+  for (const k of ["cartas", "favs", "ccs"]) { const b = campo("pt-" + k); b.textContent = pt("t_" + k); b.setAttribute("aria-pressed", perfilTab === k); }
+  const tile = k => { const c = inv[k]; const [nombre, grupo, , r, n, a, b, img] = c;
+    return crearCarta({ nombre, r, a, b, img, evento: c[8], lineas: `<small>${apEsc(grupo)} · #${n}</small>`, ref: pre + k, nft: !!c[9] }); };
+  const suyas = otro ? otro.ccs : misCcs;
+  let tiles = [], vacio = "";
+  if (perfilTab === "cartas") { tiles = inv.slice(0, 24).map((c, k) => tile(k)); vacio = pt("v_cartas"); }
+  else if (perfilTab === "favs") { tiles = [...(iFav >= 0 ? [iFav] : []), ...extras].map(tile); vacio = otro ? pt("v_favs_otro") : pt("v_favs"); }
+  else { tiles = (typeof ccsTodas === "undefined" ? [] : ccsTodas).filter(c => suyas.has(c.id)).slice(0, 48).map(c => { const [a, b] = coloresDe(c.id);
+    return crearCarta({ nombre: c.era, r: 0, a, b, img: c.img, lineas: `<small>${c.idol ? apEsc(c.idol) + " · " : ""}${apEsc(c.grupo)}</small>` }); }); vacio = pt("v_ccs"); }
+  campo("recientes").replaceChildren(...tiles);
+  if (!campo("perfil-vacio").dataset.fijo) { campo("perfil-vacio").hidden = tiles.length > 0; campo("perfil-vacio").textContent = vacio; }
+}
+pintarRecientes.tab = k => { perfilTab = k; campo("perfil-vacio").hidden = true; pintarRecientes(); };
+for (const b of document.querySelectorAll("#perfil .ig-tabs button")) b.addEventListener("click", () => pintarRecientes.tab(b.dataset.tab));
+try { pintarRecientes(); } catch {} // al cargar todavía faltan datos (se vuelve a pintar cuando llegan)
+// botones: ver inventario (o volver a tu perfil), compartir el link y buscar el perfil de otra persona
+const quienOtro = () => /^\d{15,21}$/.test(String(otroPerfil.id)) ? String(otroPerfil.id) : otroPerfil.usuario;
+campo("perfil-b1").addEventListener("click", () => {
+  if (otroPerfil) { const q = quienOtro(); location.hash = "inventario"; return setTimeout(() => verOtroInv(q), 80); } // su inventario
+  abrirEditar(campo("perfil-edit").hidden);
+});
+campo("perfil-atras").addEventListener("click", () => { otroPerfil = null; perfilTab = "cartas"; campo("perfil-msg").textContent = ""; history.replaceState(null, "", location.pathname + "#perfil"); pintarRecientes(); scrollTo({ top: 0 }); });
+campo("perfil-mas").addEventListener("click", () => {
+  const link = location.origin + location.pathname + "?perfil=" + encodeURIComponent(otroPerfil.usuario) + "#perfil";
+  (navigator.clipboard ? navigator.clipboard.writeText(link) : Promise.reject()).then(() => { campo("perfil-msg").textContent = pt("copiado"); }, () => { campo("perfil-msg").textContent = link; });
+});
+campo("perfil-b2").addEventListener("click", () => {
+  if (otroPerfil) { const q = quienOtro(); location.hash = "nft"; return setTimeout(() => verOtroNft(q), 80); } // su NFT list
+  const s = sesionDiscord(), u = otroPerfil ? otroPerfil.usuario : s ? s.usuario : "";
+  const link = location.origin + location.pathname + (u ? "?perfil=" + encodeURIComponent(u) : "") + "#perfil";
+  const listo = () => { campo("perfil-msg").textContent = pt("copiado"); };
+  (navigator.clipboard ? navigator.clipboard.writeText(link) : Promise.reject()).then(listo, () => { campo("perfil-msg").textContent = link; });
+});
+// EDITAR PERFIL: bio y color del borde de la foto (se guardan en el bot; las favoritas también)
+var COLORES_PERFIL = ["#d8f23c", "#5ac8fa", "#ff5fa2", "#a78bfa", "#ff9f43", "#ff4d4d", "#ffd23f", "#ffffff"];
+let colorElegido = "";
+var bannerNuevo; // undefined: sin cambios; "": sacarlo; "data:…": la foto nueva
+function bannerDe(otro) {
+  if (otro) return otro.web && otro.web.bannerV && !enPrueba() ? `${API}/banner/${otro.id}?v=${otro.web.bannerV}` : "";
+  if (enPrueba()) { try { return localStorage.getItem("perfil_banner_prueba") || ""; } catch { return ""; } }
+  const s = sesionDiscord(), w = perfilYo && perfilYo.web;
+  return s && w && w.bannerV ? `${API}/banner/${s.id}?v=${w.bannerV}` : "";
+}
+function pintarVistaBanner() {
+  const u = bannerNuevo !== undefined ? bannerNuevo : bannerDe(null), v = campo("pe-banner-v");
+  v.style.backgroundImage = u ? `url("${u}")` : ""; v.textContent = u ? "" : pt("sin_banner");
+  campo("pe-banner-sacar").hidden = !u;
+  pintarRecientes();
+}
+// achica la foto a 1500x500 (recortada al medio) para que pese poco
+function fotoABanner(archivo) {
+  return new Promise((ok, mal) => {
+    const url = URL.createObjectURL(archivo), im = new Image();
+    im.onload = () => {
+      const W = 1500, H = 500, c = document.createElement("canvas"); c.width = W; c.height = H;
+      const k = Math.max(W / im.naturalWidth, H / im.naturalHeight), w = im.naturalWidth * k, h = im.naturalHeight * k;
+      c.getContext("2d").drawImage(im, (W - w) / 2, (H - h) / 2, w, h);
+      URL.revokeObjectURL(url);
+      let d = c.toDataURL("image/webp", .82);
+      if (!d.startsWith("data:image/webp")) d = c.toDataURL("image/jpeg", .82);
+      ok(d);
+    };
+    im.onerror = () => { URL.revokeObjectURL(url); mal(new Error("foto")); };
+    im.src = url;
+  });
+}
+campo("pe-banner-f").addEventListener("change", async e => {
+  const f = e.target.files && e.target.files[0]; e.target.value = "";
+  if (!f) return;
+  try { bannerNuevo = await fotoABanner(f); pintarVistaBanner(); } catch { campo("perfil-msg").textContent = pt("foto_mal"); }
+});
+campo("pe-banner-sacar").addEventListener("click", () => { bannerNuevo = ""; pintarVistaBanner(); });
+function webLocal() { const s = sesionDiscord(); try { return JSON.parse(localStorage.getItem("perfil_web_" + (enPrueba() ? "prueba" : s ? s.id : "anon")) || "{}"); } catch { return {}; } }
+function abrirEditar(abrir) {
+  const f = campo("perfil-edit");
+  f.hidden = !abrir;
+  campo("perfil-b1").setAttribute("aria-expanded", abrir);
+  if (!abrir) return;
+  campo("perfil-desc").hidden = true; campo("perfil-buscar-b").setAttribute("aria-expanded", "false");
+  const d = perfilYo || {}, web = d.web || {};
+  campo("pe-t").textContent = pt("editar"); campo("pe-bio-t").textContent = pt("pe_bio"); campo("pe-color-t").textContent = pt("pe_color");
+  campo("pe-nota").textContent = pt("pe_nota"); campo("pe-cancelar").textContent = pt("cancelar"); campo("pe-guardar").textContent = pt("guardar");
+  campo("pe-bio").placeholder = pt("pe_ph");
+  campo("pe-bio").value = d.bio || "";
+  campo("pe-cuenta").textContent = campo("pe-bio").value.length + "/190";
+  colorElegido = COLORES_PERFIL.includes(web.color) ? web.color : COLORES_PERFIL[0];
+  pintarColores();
+  campo("pe-banner-t").textContent = pt("banner"); campo("pe-banner-subir").textContent = pt("subir"); campo("pe-banner-sacar").textContent = pt("sacar_b");
+  bannerNuevo = undefined; pintarVistaBanner();
+  campo("pe-bio").focus();
+}
+function pintarColores() {
+  campo("pe-colores").replaceChildren(...COLORES_PERFIL.map(c => {
+    const b = document.createElement("button");
+    b.type = "button"; b.style.setProperty("--c", c); b.setAttribute("aria-label", c); b.setAttribute("aria-pressed", c === colorElegido);
+    b.addEventListener("click", () => { colorElegido = c; pintarColores(); document.querySelector("#perfil .avatar").style.borderColor = c; });
+    return b;
   }));
 }
-pintarRecientes();
+campo("pe-bio").addEventListener("input", () => { campo("pe-cuenta").textContent = campo("pe-bio").value.length + "/190"; });
+campo("pe-cancelar").addEventListener("click", () => { abrirEditar(false); pintarRecientes(); });
+campo("perfil-edit").addEventListener("submit", e => {
+  e.preventDefault();
+  const cambios = { bio: campo("pe-bio").value.trim().slice(0, 190), color: colorElegido };
+  if (bannerNuevo !== undefined) cambios.banner = bannerNuevo;
+  bannerNuevo = undefined;
+  abrirEditar(false);
+  guardarPerfilWeb(cambios);
+});
+// guarda en la página y, con sesión real, en el bot (POST /api/perfil)
+function guardarPerfilWeb(cambios, callado) {
+  const s = sesionDiscord();
+  if (!perfilYo) perfilYo = {};
+  const web = { ...(perfilYo.web || {}) };
+  if ("color" in cambios) web.color = cambios.color;
+  web.favs = favsPerfil().slice(0, 30);
+  perfilYo.web = web;
+  if ("bio" in cambios) perfilYo.bio = cambios.bio;
+  try { localStorage.setItem("perfil_web_" + (enPrueba() ? "prueba" : s ? s.id : "anon"), JSON.stringify({ bio: perfilYo.bio || "", color: web.color || "" })); } catch {}
+  if ("banner" in cambios && enPrueba()) { try { cambios.banner ? localStorage.setItem("perfil_banner_prueba", cambios.banner) : localStorage.removeItem("perfil_banner_prueba"); } catch {} }
+  pintarRecientes();
+  const msg = campo("perfil-msg");
+  if (s && s.tok && !enPrueba()) {
+    const cuerpo = { bio: perfilYo.bio || "", color: web.color || "", favs: web.favs };
+    if ("banner" in cambios) { cuerpo.banner = cambios.banner; if (cambios.banner) { campo("perfil-banner").hidden = false; campo("perfil-banner").style.backgroundImage = `url("${cambios.banner}")`; campo("perfil").classList.add("con-banner"); } }
+    apPost("/api/perfil", cuerpo)
+      .then(j => { if (j && j.web && "bannerV" in j.web) { perfilYo.web.bannerV = j.web.bannerV; pintarRecientes(); } if (!callado) msg.textContent = pt("guardado"); })
+      .catch(e => { console.warn("API /api/perfil:", e); msg.textContent = pt("no_guardo"); });
+  } else if (!callado) msg.textContent = pt("guardado");
+}
+// el link "Editar perfil" del menú de tu cuenta abre directo el editor
+for (const a of document.querySelectorAll('a[data-i18n="u_editar"]')) a.addEventListener("click", () => setTimeout(() => { if (!otroPerfil) abrirEditar(true); }, 120));
+// la personita con el +: "Descubrir personas" (tarjetas de otros jugadores) y un buscador
+var jugadores = null;
+const ocultosJug = () => { try { return new Set(JSON.parse(localStorage.getItem("jug_ocultos") || "[]")); } catch { return new Set(); } };
+function pintarJugadores() {
+  const carr = campo("perfil-carr");
+  if (!jugadores) { carr.innerHTML = `<p class="vacio">${pt("cargando")}</p>`; return; }
+  const s = sesionDiscord(), fuera = ocultosJug();
+  const lista = jugadores.filter(x => !fuera.has(x.id) && !(s && (x.id === s.id || x.usuario === s.usuario)));
+  if (!lista.length) { carr.innerHTML = `<p class="vacio">${pt("sin_gente")}</p>`; return; }
+  carr.replaceChildren(...lista.map(x => {
+    const c = document.createElement("div");
+    c.className = "ig-p";
+    c.innerHTML = `<button type="button" class="x" aria-label="✕">✕</button><i${x.avatar ? ` style="background-image:url('${String(x.avatar).replace(/'/g, "%27")}')"` : ""}></i>` +
+      `<b>${apEsc(x.usuario)}</b><small>${pt("cartas_n").replace("{n}", fmtNum(x.cartas))}</small><button type="button" class="ver">${pt("ver_perfil")}</button>`;
+    c.querySelector(".ver").addEventListener("click", () => verOtroPerfil(enPrueba() ? x.usuario : x.id));
+    c.querySelector(".x").addEventListener("click", () => { const f = ocultosJug(); f.add(x.id); try { localStorage.setItem("jug_ocultos", JSON.stringify([...f].slice(-200))); } catch {} pintarJugadores(); });
+    return c;
+  }));
+}
+async function cargarJugadores() {
+  pintarJugadores();
+  if (jugadores) return;
+  try {
+    if (enPrueba()) jugadores = DUENOS.map((u, k) => ({ id: "p" + k, usuario: u, avatar: null, cartas: 40 + ((k * 389) % 1900) }));
+    else jugadores = await api("/api/jugadores");
+  } catch (e) { console.warn("API /api/jugadores:", e); jugadores = []; }
+  pintarJugadores();
+}
+campo("perfil-buscar-b").addEventListener("click", () => {
+  const f = campo("perfil-desc"), abrir = f.hidden;
+  f.hidden = !abrir;
+  if (abrir) abrirEditar(false);
+  campo("perfil-buscar-b").setAttribute("aria-expanded", abrir);
+  if (abrir) cargarJugadores();
+});
+async function verOtroPerfil(q) {
+  q = String(q || "").trim();
+  const msg = campo("perfil-msg");
+  if (!q) return;
+  if (!enPrueba() && !(sesionDiscord() && sesionDiscord().tok)) { msg.textContent = tr("idx_login"); return; }
+  msg.textContent = tr("idx_buscando");
+  try {
+    let d;
+    if (enPrueba()) { const p = datosPrueba(); d = { ...p, id: "0", usuario: q.replace(/^@/, ""), nombre: q.replace(/^@/, ""), avatar: null, racha: 9, bio: "", coins: 120500, tinkets: 340,
+      cartas: p.cartas.slice(0, 35), ccs: ccsTodas.filter(() => Math.random() < .3).map(c => c.id) }; }
+    else d = await api("/api/perfil/" + encodeURIComponent(q), true);
+    const cartas = (d.cartas || []).map(c => { const [a, b] = coloresDe(c.id); return [c.idol, c.grupo, c.era, c.rareza, c.copia, a, b, imgApi(c.img), c.evento, c.nft, c]; });
+    otroPerfil = { id: d.id, usuario: d.usuario || d.nombre, nombre: d.nombre || d.usuario, avatar: d.avatar, coins: d.coins || 0, tinkets: d.tinkets || 0, racha: d.racha || 0, bio: d.bio || "",
+      favorita: d.favorita || null, ccFavorita: d.ccFavorita || null, ccs: new Set((d.ccs || []).map(String)), cartas, web: d.web || {} };
+    perfilTab = "cartas";
+    campo("perfil-desc").hidden = true; campo("perfil-buscar-b").setAttribute("aria-expanded", "false"); campo("perfil-quien").value = "";
+    scrollTo({ top: 0, behavior: "smooth" });
+    msg.textContent = "";
+    pintarRecientes();
+  } catch (e) { msg.textContent = tr("idx_no"); }
+}
+campo("perfil-buscar").addEventListener("submit", e => { e.preventDefault(); verOtroPerfil(campo("perfil-quien").value); });
+// un link compartido (…?perfil=usuario#perfil) abre directo ese perfil
+{ const q = new URLSearchParams(location.search).get("perfil"); if (q) setTimeout(() => verOtroPerfil(q), 600); }
 // botón seguir (solo maqueta)
 const seguir = campo("seguir");
 function textoSeguir() { seguir.textContent = tr(seguir.classList.contains("activo") ? "p_siguiendo" : "p_seguir"); }
@@ -2290,10 +2737,29 @@ const cajaCarta = campo("det-carta-box");
 let vista = [];   // las cartas de la lista donde tocaste (para las flechas anterior / siguiente)
 let pos = 0;
 // la foto en calidad completa: las cartas que vienen adentro de la página son chicas, así que la grande se pide al bot
+// la foto del detalle: del bot se pide en 800 de ancho (webp liviano), así llega mucho más rápido que el archivo original
+const grandeApi = u => typeof API === "string" && u && u.startsWith(API + "/img/") && !u.includes("?") ? u + "?w=800" : u;
 function fotoGrande(img) {
-  if (img && img.startsWith("data:")) { const k = MURO_FIJO.indexOf(img); return k >= 0 ? API + "/img/" + MURO_INFO[k][5] : ""; }
-  return img;
+  if (img && img.startsWith("data:")) { const k = MURO_FIJO.indexOf(img); return k >= 0 ? grandeApi(API + "/img/" + MURO_INFO[k][5]) : ""; }
+  return grandeApi(img);
 }
+// apenas pasás el mouse (o apoyás el dedo) sobre una carta ya se empieza a bajar su foto grande: cuando la abrís, ya está
+const grandesPedidas = new Map();
+function pedirGrande(u) {
+  if (!u || u.startsWith("data:")) return null;
+  if (!grandesPedidas.has(u)) {
+    const im = new Image(); im.decoding = "async"; im.src = u;
+    grandesPedidas.set(u, im);
+    if (grandesPedidas.size > 150) grandesPedidas.delete(grandesPedidas.keys().next().value);
+  }
+  return grandesPedidas.get(u);
+}
+for (const ev of ["pointerover", "pointerdown", "focusin"]) document.addEventListener(ev, e => {
+  const t = e.target.closest && e.target.closest(".tile[data-ref]");
+  if (!t || t.dataset.hdPedida) return;
+  t.dataset.hdPedida = "1";
+  try { const d = datosCarta(t.dataset.ref); pedirGrande(d && fotoGrande(d.img)); } catch {}
+}, { passive: true });
 function datosCarta(ref) {
   const [origen, n] = ref.split(":");
   if (origen === "srv") { // una copia de la Búsqueda que mandó el bot
@@ -2303,6 +2769,10 @@ function datosCarta(ref) {
   if (origen === "cop") { // una copia de la Búsqueda: muestra su número, su dueño y si es NFT
     const cp = copias[+n], c = catalogo[cp.i];
     return { nombre: c[0], grupo: c[1], era: c[2], rareza: c[3], copia: cp.n, a: c[5], b: c[6], img: c[7], evento: c[4], nft: cp.nft, tuya: cp.dueno === "usuario" || !!cp.tuya, dueno: cp.dueno, clave: claveCat(c) + "|" + cp.n, meta: cp.meta, base: c[8] };
+  }
+  if (origen === "operf") { // una carta del perfil de otra persona
+    const c = otroPerfil.cartas[+n];
+    return { nombre: c[0], grupo: c[1], era: c[2], rareza: c[3], copia: c[4], a: c[5], b: c[6], img: c[7], evento: c[8] || "", nft: !!c[9], tuya: false, dueno: otroPerfil.nombre, clave: claveInv(c), meta: c[10] };
   }
   if (origen === "oinv") { // una carta del inventario de otra persona
     const c = otroInv.cartas[+n];
@@ -2368,14 +2838,17 @@ function pintarDetalle() {
   for (const b of detalle.querySelectorAll(".det-acciones button"))
     b.hidden = b.id === "det-oferta" ? !oferta : ajena || (!!d.dueno && b.dataset.i18n === "d_vender");
   campo("det-pie").hidden = !d.tuya && !oferta;
+  // ★ agregar / sacar de tus favoritas del perfil (solo tus cartas)
+  const fb = campo("det-fav");
+  fb.hidden = !d.tuya;
+  if (d.tuya) { fb.dataset.k = claveFav(d.meta, d.nombre, d.copia); pintarBotonFav(); }
   campo("det-aviso").textContent = "";
   // primero la foto chica (ya está bajada de la lista, aparece al toque) y cuando llega la grande, se cambia sola
   const arte = arteCarta(d.rareza, d.a, d.b, mini(d.img));
   cajaCarta.replaceChildren(arte);
   const hd = fotoGrande(d.img);
   if (hd && hd !== mini(d.img)) {
-    const grande = new Image();
-    grande.src = hd;
+    const grande = pedirGrande(hd) || Object.assign(new Image(), { src: hd });
     // se decodifica aparte y recién ahí se cambia, así no traba la animación de apertura
     (grande.decode ? grande.decode() : new Promise(r => grande.onload = r)).then(() => {
       if (arte.isConnected) { arte.style.setProperty("--img", `url("${hd}")`); arte.style.backgroundImage = "var(--img)"; }
@@ -2385,7 +2858,7 @@ function pintarDetalle() {
   for (const k of [pos - 1, pos + 1]) {
     const o = vista[k] && datosCarta(vista[k].dataset.ref);
     const f = o && fotoGrande(o.img);
-    if (f) new Image().src = f;
+    if (f) pedirGrande(f);
   }
   visor.classList.toggle("falta", !d.tuya && !d.dueno);
   campo("det-prev").disabled = pos === 0;
@@ -2837,6 +3310,12 @@ function aplicarYo(datos) {
   if (enPrueba()) for (const c of ccsTodas) if (Math.random() < .5) misCcs.add(c.id);
   DEMO.dueno = s ? s.usuario : "usuario";
   misItems = { packs: (datos && datos.items && datos.items.packs) || [], otros: (datos && datos.items && datos.items.otros) || [] };
+  perfilYo = datos;
+  if (perfilYo) {
+    if (perfilYo.web && Array.isArray(perfilYo.web.favs) && perfilYo.web.favs.length) guardarFavs(perfilYo.web.favs.slice(0, 30));
+    if (enPrueba()) { const w = webLocal(); if (w.bio) perfilYo.bio = w.bio; if (w.color) perfilYo.web = { ...(perfilYo.web || {}), color: w.color }; }
+  }
+  try { pintarRecientes(); } catch {}
   DEMO.monedas = datos ? datos.coins : 0;
   DEMO.tickets = datos ? datos.tinkets : 0;
   // en la Búsqueda empiezan tus copias; las de los demás se piden al filtrar (ver pedirCopias)
@@ -2903,7 +3382,7 @@ api("/api/ccs").then(lista => {
   ccsFilas.length = 0;
   for (const c of ccsTodas) ccsFilas.push([c.idol, c.grupo, c.era]);
   if (enPrueba()) for (const c of ccsTodas) if (Math.random() < .5) misCcs.add(c.id);
-  pintarCcs(1);
+  pintarCcs(1); pintarRecientes(); // el perfil muestra tu CC favorita
 }).catch(e => {
   console.warn("API /api/ccs:", e);
   // vista de prueba (Claude): no se puede hablar con el bot, así que usa una copia de las CCs reales del bot
@@ -2913,7 +3392,7 @@ api("/api/ccs").then(lista => {
     for (const c of ccsTodas) ccsFilas.push([c.idol, c.grupo, c.era]);
     if (enPrueba()) for (const c of ccsTodas) if (Math.random() < .3) misCcs.add(c.id);
   }
-  pintarCcs(1);
+  pintarCcs(1); pintarRecientes();
 });
 // copia de las CCs del bot (solo para la vista de prueba de Claude)
 var CCS_PRUEBA = [{"id":"ENDABL","grupo":"ENHYPEN","era":"Dark Blood","idol":"","img":"https://cdn.imgchest.com/files/b467df801273.png"},{"id":"NMBLVA","grupo":"NMIXX","era":"Blue Valentine","idol":"","img":"https://cdn.imgchest.com/files/934f64d19d89.png"},{"id":"AEBTTG","grupo":"aespa","era":"Better Things","idol":"","img":"https://cdn.imgchest.com/files/be81a43d5521.png"},{"id":"BLPJUM","grupo":"BLACKPINK","era":"JUMP","idol":"","img":"https://cdn.imgchest.com/files/868d92622766.png"},{"id":"82MAON","grupo":"82MAJOR","era":"ON","idol":"","img":"https://cdn.imgchest.com/files/84d8734b4e1c.png"},{"id":"8TELHE","grupo":"8TURN","era":"ELECTRIC HEART","idol":"","img":"https://cdn.imgchest.com/files/f285962f6314.png"},{"id":"ASALYO","grupo":"ASTRO","era":"All Yours","idol":"","img":"https://cdn.imgchest.com/files/22b4406ccca6.png"},{"id":"YENLP1","grupo":"SOLO","era":"NO LABELS: PART 01","idol":"Yeonjun","img":"https://cdn.imgchest.com/files/fcd6e171d24a.png"},{"id":"YEGGUM","grupo":"SOLO","era":"GGUM","idol":"Yeonjun","img":"https://cdn.imgchest.com/files/5e7c94f41c17.png"},{"id":"HYJF","grupo":"SOLO","era":"Jellyfish","idol":"Huh Yunjin","img":"https://cdn.imgchest.com/files/edf77ce187f0.png"},{"id":"TABT","grupo":"SOLO","era":"abouTZU","idol":"TZUYU","img":"https://cdn.imgchest.com/files/c1541c46e515.png"},{"id":"JKGOLD","grupo":"SOLO","era":"GOLDEN","idol":"Jungkook","img":"https://cdn.imgchest.com/files/0c4241efae7f.png"},{"id":"LIKIBM","grupo":"LE SSERAFIM x ILLIT x KATSEYE","era":"ICONIC BY MISTAKE","idol":"","img":"https://cdn.imgchest.com/files/79a2d64e6a71.png"},{"id":"YNICR","grupo":"SOLO","era":"ICE CREAM","idol":"YUNA","img":"https://cdn.imgchest.com/files/76713758501f.png"},{"id":"BIEVRO","grupo":"SOLO","era":"EVE: ROMANCE","idol":"BIBI","img":"https://cdn.imgchest.com/files/e2f96dfcbdd1.png"},{"id":"ATTWEW","grupo":"ATEEZ","era":"The World EP.Fin: WILL","idol":"","img":"https://cdn.imgchest.com/files/22d1555bb6f4.png"},{"id":"EXDFTF","grupo":"EXO","era":"Don't Fight The Feeling","idol":"","img":"https://cdn.imgchest.com/files/d07f4cdb3765.png"},{"id":"ENROUN","grupo":"ENHYPEN","era":"ROMANCE: UNTOLD","idol":"","img":"https://cdn.imgchest.com/files/b00dcf628f75.png"},{"id":"ATGHP3","grupo":"ATEEZ","era":"Golden Hour Part.3","idol":"","img":"https://cdn.imgchest.com/files/611572c3a8c6.png"},{"id":"ISTILT","grupo":"IRENE&SEULGI","era":"TILT","idol":"","img":"https://cdn.imgchest.com/files/047d0fcbe7cf.png"},{"id":"BIGALI","grupo":"BIGBANG","era":"ALIVE","idol":"","img":"https://cdn.imgchest.com/files/b45eccda9ff1.png"},{"id":"IVEREV","grupo":"IVE","era":"REVIVE+","idol":"","img":"https://cdn.imgchest.com/files/2c85ef7b6823.png"},{"id":"KABCH","grupo":"KATSEYE","era":"Beautiful Chaos","idol":"","img":"https://cdn.imgchest.com/files/2385133b2c8a.png"},{"id":"COCOTL","grupo":"CORTIS","era":"Color Outside The Lines","idol":"","img":"https://cdn.imgchest.com/files/d4d970dcc24c.png"},{"id":"KAPUP","grupo":"KATSEYE","era":"Pinky Up","idol":"","img":"https://cdn.imgchest.com/files/768563aff915.png"},{"id":"CORGRE","grupo":"CORTIS","era":"GREENGREEN","idol":"","img":"https://cdn.imgchest.com/files/99cdcb35d27b.png"},{"id":"ILLSRM","grupo":"ILLIT","era":"Super Real Me","idol":"","img":"https://cdn.imgchest.com/files/e0cd70c77f67.png"},{"id":"MXTX","grupo":"MONSTA X","era":"THE X","idol":"","img":"https://cdn.imgchest.com/files/c477c6fba259.png"},{"id":"KIDEPA","grupo":"KiiiKiii","era":"DELULU PACK","idol":"","img":"https://cdn.imgchest.com/files/20e4b0c5c4ae.png"},{"id":"IDLIFE","grupo":"i-dle","era":"I Feel","idol":"","img":"https://cdn.imgchest.com/files/1d2974cc9806.png"},{"id":"JJVS2","grupo":"JJ PROJECT","era":"VERSE 2","idol":"","img":"https://cdn.imgchest.com/files/d0266024fcd4.png"},{"id":"IDLTWO","grupo":"i-dle","era":"2","idol":"","img":"https://cdn.imgchest.com/files/4bf33c0a45b8.png"},{"id":"NJSPN","grupo":"NewJeans","era":"Supernatural","idol":"","img":"https://cdn.imgchest.com/files/58317dea2ccb.png"},{"id":"SOYEAI","grupo":"SOLO","era":"AIR","idol":"Yeji","img":"https://cdn.imgchest.com/files/10a9be9e1701.png"},{"id":"ITZME","grupo":"ITZY","era":"IT'z ME","idol":"","img":"https://cdn.imgchest.com/files/62c056ea07c3.png"},{"id":"ITZMOT","grupo":"ITZY","era":"MOTTO","idol":"","img":"https://cdn.imgchest.com/files/ebd26b685a32.png"},{"id":"DKZTAS","grupo":"DKZ","era":"TASTY","idol":"","img":"https://cdn.imgchest.com/files/b1a7acc33b9c.png"},{"id":"ENHTSV","grupo":"ENHYPEN","era":"THE SIN : VANISH","idol":"","img":"https://cdn.imgchest.com/files/61b65018317e.png"},{"id":"GIRLLM","grupo":"GIRLSET","era":"Little Miss","idol":"","img":"https://cdn.imgchest.com/files/62cd43851fb4.png"},{"id":"ESC1BV","grupo":"EXO-SC","era":"1 Billion Views","idol":"","img":"https://cdn.imgchest.com/files/2dd83c023451.png"},{"id":"MOSAIN","grupo":"MOONBIN&SANHA","era":"INCENSE","idol":"","img":"https://cdn.imgchest.com/files/182ede93499b.png"},{"id":"JPLN4S","grupo":"Jay Park & LNGSHOT","era":"4SHOBOIZ","idol":"","img":"https://cdn.imgchest.com/files/39411a0bd6ba.png"},{"id":"SOTAGT","grupo":"SOLO","era":"Guilty","idol":"Taemin","img":"https://cdn.imgchest.com/files/d60f17f2e3b8.png"},{"id":"UCWEAU","grupo":"UNCHILD","era":"We Are UNCHILD","idol":"","img":"https://cdn.imgchest.com/files/1be9f0668b39.png"},{"id":"NCDBEA","grupo":"NCT Dream","era":"BEATBOX","idol":"","img":"https://cdn.imgchest.com/files/7675ebfbd6b7.png"},{"id":"XGCORE","grupo":"XG","era":"THE CORE","idol":"","img":"https://cdn.imgchest.com/files/8f48530ca744.png"},{"id":"H2HFCS","grupo":"Hearts2Hearts","era":"FOCUS","idol":"","img":"https://cdn.imgchest.com/files/8c70829c5c8a.png"},{"id":"TWB1&2","grupo":"TWICE","era":"Between 1&2","idol":"","img":"https://cdn.imgchest.com/files/639ee434af53.png"},{"id":"SOJHKG","grupo":"SOLO","era":"Killin' It Girl","idol":"J-Hope","img":"https://cdn.imgchest.com/files/49141f31768a.png"},{"id":"SOJAEJ","grupo":"SOLO","era":"J","idol":"Jaehyun","img":"https://cdn.imgchest.com/files/a0f49d671d35.png"},{"id":"SOJYGL","grupo":"SOLO","era":"GLASSY","idol":"Jo Yuri","img":"https://cdn.imgchest.com/files/864a846638ba.png"},{"id":"SOBISR","grupo":"SOLO","era":"Sugar Rush","idol":"BIBI","img":"https://cdn.imgchest.com/files/82c335c5aacd.png"},{"id":"NEJEGU","grupo":"NewJeans","era":"Get Up","idol":"","img":"https://cdn.imgchest.com/files/08b1de454213.png"},{"id":"BTSPRF","grupo":"BTS","era":"Proof","idol":"","img":"https://cdn.imgchest.com/files/d8b88cf8093b.png"},{"id":"NDHEFU","grupo":"NCT Dream","era":"Hello Future","idol":"","img":"https://cdn.imgchest.com/files/e87a487683eb.png"},{"id":"NCURES","grupo":"NCT U","era":"RESONANCE","idol":"","img":"https://cdn.imgchest.com/files/0a879334b323.png"},{"id":"BNDHOW","grupo":"BOYNEXTDOOR","era":"HOW?","idol":"","img":"https://cdn.imgchest.com/files/65d3f77a7c19.png"},{"id":"&TEYUK","grupo":"&TEAM","era":"Yukiakari","idol":"","img":"https://cdn.imgchest.com/files/9d68712867d0.png"},{"id":"&TEBTL","grupo":"&TEAM","era":"Back To Life","idol":"","img":"https://cdn.imgchest.com/files/22f9d354d12a.png"},{"id":"NCUBDS","grupo":"NCT U","era":"Baby Don’t Stop","idol":"","img":"https://cdn.imgchest.com/files/3ad3803c0224.png"},{"id":"STBKAW","grupo":"SANTOS BRAVOS","era":"KAWASAKI","idol":"","img":"https://cdn.imgchest.com/files/ebdf0802e535.webp"},{"id":"TXTNCT","grupo":"TXT","era":"The Name Chapter: TEMPTATION","idol":"","img":"https://cdn.imgchest.com/files/f1258d9faf66.webp"},{"id":"MSMMPC","grupo":"MISAMO","era":"Masterpiece","idol":"","img":"https://cdn.imgchest.com/files/79da23d655f4.png"},{"id":"ALDEUP","grupo":"ALD1","era":"EUPHORIA","idol":"","img":"https://cdn.imgchest.com/files/24c3ed5a5994.png"},{"id":"SOLHMO","grupo":"SOLO","era":"MONOCHROME","idol":"Lee Hyori","img":"https://cdn.imgchest.com/files/c69137e3e1c4.png"},{"id":"SOCHAL","grupo":"SOLO","era":"Alivo","idol":"Chung Ha","img":"https://cdn.imgchest.com/files/073b3346e348.png"},{"id":"NEXRTV","grupo":"NEXZ","era":"Ride The Vibe","idol":"","img":"https://cdn.imgchest.com/files/3ca9949368e7.png"},{"id":"NCWCOL","grupo":"NCT WISH","era":"COLOR","idol":"","img":"https://cdn.imgchest.com/files/27b23d5e6a86.png"},{"id":"BMTDRP","grupo":"BABYMONSTER","era":"DRIP","idol":"","img":"https://cdn.imgchest.com/files/701394541011.png"},{"id":"&TEAOA","grupo":"&TEAM","era":"AOARASHI","idol":"","img":"https://cdn.imgchest.com/files/148594b7a8d5.png"},{"id":"N1AYYO","grupo":"NCT127","era":"Ay-Yo","idol":"","img":"https://cdn.imgchest.com/files/e35fa0e0814b.png"},{"id":"RDVCSC","grupo":"Red Velvet","era":"COSMIC","idol":"","img":"https://cdn.imgchest.com/files/73e4e26dee0c.png"},{"id":"JXWTM","grupo":"JxW","era":"THIS MAN","idol":"","img":"https://cdn.imgchest.com/files/c4615e9acd76.png"},{"id":"IVEIEY","grupo":"IVE","era":"IVE EMPATHY","idol":"","img":"https://cdn.imgchest.com/files/71bd8f056a0d.png"},{"id":"ANBLSC","grupo":"AND2BLE","era":"Sequence 01: Curiosity","idol":"","img":"https://cdn.imgchest.com/files/b99258b829b9.png"},{"id":"BND199","grupo":"BOYNEXTDOOR","era":"19.99","idol":"","img":"https://cdn.imgchest.com/files/a22f43e4130b.png"},{"id":"STATEE","grupo":"STAYC","era":"TEENFRESH","idol":"","img":"https://cdn.imgchest.com/files/c98299d66390.png"},{"id":"KFLLYS","grupo":"KISS OF LIFE","era":"Lose Yourself","idol":"","img":"https://cdn.imgchest.com/files/47a9a6e664c9.png"},{"id":"SHIATL","grupo":"SHINee","era":"Atlantis","idol":"","img":"https://cdn.imgchest.com/files/24104bec49a7.png"},{"id":"KCFMFF","grupo":"KickFlip","era":"My First Flip","idol":"","img":"https://cdn.imgchest.com/files/4d8c292da633.png"},{"id":"CYEETE","grupo":"CLOSE YOUR EYES","era":"ETERNALT","idol":"","img":"https://cdn.imgchest.com/files/a6a8138c54a3.png"},{"id":"EVGAMG","grupo":"EVERGLOW","era":"All My Girls","idol":"","img":"https://cdn.imgchest.com/files/b2b3388c9a9c.png"},{"id":"MEVHDU","grupo":"MEOVV","era":"HANDS UP","idol":"","img":"https://cdn.imgchest.com/files/62c1228f4da0.png"},{"id":"TWSSMB","grupo":"TWS","era":"Summer Beat!","idol":"","img":"https://cdn.imgchest.com/files/1d2089ee5587.png"},{"id":"CXMHBS","grupo":"CxM","era":"HYPE VIBES","idol":"","img":"https://cdn.imgchest.com/files/096228f79d29.png"},{"id":"ITZGOL","grupo":"ITZY","era":"GOLD","idol":"","img":"https://cdn.imgchest.com/files/3daf2f27e090.png"},{"id":"BNDHOM","grupo":"BOYNEXTDOOR","era":"HOME","idol":"","img":"https://cdn.imgchest.com/files/fa394b8a4482.png"},{"id":"SKZKAR","grupo":"Stray Kids","era":"Karma","idol":"","img":"https://cdn.imgchest.com/files/d2b8638402da.png"},{"id":"ZB1CMP","grupo":"ZB1","era":"Cinema Paradise","idol":"","img":"https://cdn.imgchest.com/files/fe8b5581032b.png"},{"id":"SHIDCM","grupo":"SHINee","era":"Don't Call Me","idol":"","img":"https://cdn.imgchest.com/files/0b8e64286a7b.png"},{"id":"SMSUON","grupo":"SuperM","era":"Super One","idol":"","img":"https://cdn.imgchest.com/files/5dd18b9a00e6.png"},{"id":"LSPUP1","grupo":"LE SSERAFIM","era":"'PUREFLOW' Part.1","idol":"","img":"https://cdn.imgchest.com/files/5ff8d37a5f57.png"},{"id":"NDGLMO","grupo":"NCT Dream","era":"Glitch Mode","idol":"","img":"https://cdn.imgchest.com/files/143e8b48df7f.png"},{"id":"SOJYE2","grupo":"SOLO","era":"Episode 25","idol":"","img":"https://cdn.imgchest.com/files/63d9941bd4f7.png"},{"id":"TEMAIA","grupo":"TEMPEST","era":"As I Am","idol":"","img":"https://cdn.imgchest.com/files/37006e0a1c26.png"},{"id":"TESHUP","grupo":"TEMPEST","era":"Shining Up","idol":"","img":"https://cdn.imgchest.com/files/660b8836e131.png"},{"id":"TERFOY","grupo":"TEMPEST","era":"RE: Full of Youth","idol":"","img":"https://cdn.imgchest.com/files/b89fea50ce02.png"},{"id":"WAYPHA","grupo":"WayV","era":"PHANTOM","idol":"","img":"https://cdn.imgchest.com/files/0d7772d48be5.png"},{"id":"AESDRA","grupo":"aespa","era":"Drama","idol":"","img":"https://cdn.imgchest.com/files/0452dfaf59c3.png"},{"id":"AESLEM","grupo":"aespa","era":"LEMONADE","idol":"","img":"https://cdn.imgchest.com/files/65ebc7966e04.png"},{"id":"KECRCO","grupo":"Kep1er","era":"CRACK CODE","idol":"","img":"https://cdn.imgchest.com/files/02e5af29a836.png"},{"id":"KEPDOU","grupo":"Kep1er","era":"DOUBLAST","idol":"","img":"https://cdn.imgchest.com/files/e2ac668b298c.png"},{"id":"ZB1YHM","grupo":"ZB1","era":"You had me at HELLO","idol":"","img":"https://cdn.imgchest.com/files/1338153b8eff.png"},{"id":"KIMITO","grupo":"KISS OF LIFE","era":"MIDAS TOUCH","idol":"","img":"https://cdn.imgchest.com/files/c67b7264a63d.png"},{"id":"SOTAIN","grupo":"SOLO","era":"INVU","idol":"Taeyeon","img":"https://cdn.imgchest.com/files/c8ed9c8fd5a1.png"},{"id":"LESUNF","grupo":"LE SSERAFIM","era":"UNFORGIVEN","idol":"","img":"https://cdn.imgchest.com/files/edbc1b83c12f.png"},{"id":"REVFMR","grupo":"Red Velvet","era":"Feel My Rhythm","idol":"","img":"https://cdn.imgchest.com/files/db8151b07846.png"},{"id":"REVBIR","grupo":"Red Velvet","era":"Birthday","idol":"","img":"https://cdn.imgchest.com/files/ace63f84369f.png"},{"id":"YOPOXL","grupo":"YOUNG POSSE","era":"XXL","idol":"","img":"https://cdn.imgchest.com/files/1073ad0ce224.png"},{"id":"SOBAMB","grupo":"SOLO","era":"B","idol":"BamBam","img":"https://cdn.imgchest.com/files/adaa5bd17a63.png"},{"id":"SODIMO","grupo":"SOLO","era":"Moodswings in This Order","idol":"DPR IAN","img":"https://cdn.imgchest.com/files/9ec2c0ed84dc.png"},{"id":"SOKARO","grupo":"SOLO","era":"Rover","idol":"KAI","img":"https://cdn.imgchest.com/files/d7b2ae152509.png"},{"id":"KAIWOM","grupo":"SOLO","era":"Wait On Me","idol":"KAI","img":"https://cdn.imgchest.com/files/78fcceb461f6.png"},{"id":"SOKEHU","grupo":"SOLO","era":"HUNTER","idol":"KEY","img":"https://cdn.imgchest.com/files/73d6d0262c67.png"},{"id":"KWSTDR","grupo":"SOLO","era":"STILL DREAM","idol":"Kim Woojin","img":"https://cdn.imgchest.com/files/d710e3067d48.png"},{"id":"SOMAGH","grupo":"SOLO","era":"GOLDEN HOUR","idol":"MARK","img":"https://cdn.imgchest.com/files/e041ada911c8.png"},{"id":"SOMITE","grupo":"SOLO","era":"TEMPO","idol":"Minho","img":"https://cdn.imgchest.com/files/24f90ece01f7.png"},{"id":"SOONDI","grupo":"SOLO","era":"DICE","idol":"Onew","img":"https://cdn.imgchest.com/files/91ff13909130.png"},{"id":"SOIUTW","grupo":"SOLO","era":"The Winning","idol":"IU","img":"https://cdn.imgchest.com/files/f0f6b9ba0ce9.png"},{"id":"SOTYTA","grupo":"SOLO","era":"TAP","idol":"Taeyong","img":"https://cdn.imgchest.com/files/4871b86495c9.png"},{"id":"SOTEBI","grupo":"SOLO","era":"Birthday","idol":"TEN","img":"https://cdn.imgchest.com/files/f97dd0ec9643.png"},{"id":"SOTEST","grupo":"SOLO","era":"STUNNER","idol":"TEN","img":"https://cdn.imgchest.com/files/f84f693701f2.png"},{"id":"SOTAET","grupo":"SOLO","era":"ETERNAL","idol":"Taemin","img":"https://cdn.imgchest.com/files/f2b2dc4292de.png"},{"id":"SOYUDE","grupo":"SOLO","era":"DEPTH","idol":"YUTA","img":"https://cdn.imgchest.com/files/f915cfb52226.png"},{"id":"NCDJJP","grupo":"NCT DOJAEJUNG","era":"Perfume","idol":"","img":"https://cdn.imgchest.com/files/f59bfa30feb3.png"},{"id":"ILILY","grupo":"ILLIT","era":"I'LL LIKE YOU","idol":"","img":"https://cdn.imgchest.com/files/518363cb0e1b.png"},{"id":"NC12BD","grupo":"NCT127","era":"2 BADDIES","idol":"","img":"https://cdn.imgchest.com/files/585795f30751.png"},{"id":"LSRFSP","grupo":"LE SSERAFIM","era":"SPAGHETTI","idol":"","img":"https://cdn.imgchest.com/files/b17055bc3c4f.png"},{"id":"LNSHCA","grupo":"LNGSHOT","era":"SHOT CALLERS","idol":"","img":"https://cdn.imgchest.com/files/fabac3f79ab4.png"},{"id":"2PMUST","grupo":"2PM","era":"MUST","idol":"","img":"https://cdn.imgchest.com/files/1c171678ab3f.png"},{"id":"TARBRE","grupo":"T-ara","era":"Breaking Heart","idol":"","img":"https://cdn.imgchest.com/files/751a6e4b5743.png"},{"id":"RIILCY","grupo":"RIIZE","era":"LUCKY","idol":"","img":"https://cdn.imgchest.com/files/5b086a787770.png"},{"id":"BABWEG","grupo":"BABYMONSTER","era":"We Go Up","idol":"","img":"https://cdn.imgchest.com/files/297f852593e2.png"},{"id":"IFERBL","grupo":"ifeye","era":"ERLU BLUE","idol":"","img":"https://cdn.imgchest.com/files/cc19cedd7387.png"},{"id":"KARICK","grupo":"KARD","era":"ICKY","idol":"","img":"https://cdn.imgchest.com/files/c6e35feea04c.png"},{"id":"SOVLAY","grupo":"SOLO","era":"Layover","idol":"","img":"https://cdn.imgchest.com/files/a541703fca30.png"},{"id":"SOBKBA","grupo":"SOLO","era":"BAMBI","idol":"Baekhyun","img":"https://cdn.imgchest.com/files/021f264f617a.png"},{"id":"SOSZFO","grupo":"SOLO","era":"Faces Of Love","idol":"Suzy","img":"https://cdn.imgchest.com/files/fd7b88a2ab96.png"},{"id":"STAY2L","grupo":"STAYC","era":"2:Love","idol":"","img":"https://cdn.imgchest.com/files/6d0c6cc9651e.png"},{"id":"ENHDDM","grupo":"ENHYPEN","era":"DIMENSION : DILEMMA","idol":"","img":"https://cdn.imgchest.com/files/6818bc6f63a8.png"},{"id":"A1NST","grupo":"ALD1","era":"No School Tomorrow","idol":"","img":"https://cdn.imgchest.com/files/a51aa2aa324e.png"},{"id":"TXTLOL","grupo":"TXT","era":"Love Language","idol":"","img":"https://cdn.imgchest.com/files/9f3bde42e7cd.webp"},{"id":"EXOTWR","grupo":"EXO","era":"The War","idol":"","img":"https://cdn.imgchest.com/files/e41983145e95.png"},{"id":"MOXSOL","grupo":"MONSTA X","era":"Shape Of Love","idol":"","img":"https://cdn.imgchest.com/files/ece93268bd3a.png"},{"id":"SKZDIT","grupo":"Stray Kids","era":"DO IT","idol":"","img":"https://cdn.imgchest.com/files/7afefa5b84dc.png"},{"id":"SKZNSY","grupo":"Stray Kids","era":"NOEASY","idol":"","img":"https://cdn.imgchest.com/files/fb063fd1c23c.png"},{"id":"NCWSRF","grupo":"NCT WISH","era":"Surf","idol":"","img":"https://cdn.imgchest.com/files/cce2719d04a6.png"},{"id":"XGSST","grupo":"XG","era":"SHOOTING STAR","idol":"","img":"https://cdn.imgchest.com/files/70b150eaca70.png"},{"id":"XGND","grupo":"XG","era":"NEW DNA","idol":"","img":"https://cdn.imgchest.com/files/71bc80641630.png"},{"id":"IOILP","grupo":"I.O.I","era":"Loop","idol":"","img":"https://cdn.imgchest.com/files/13834fa9d82b.png"},{"id":"SAY&OV","grupo":"SAY MY NAME","era":"&Our Vibe","idol":"","img":"https://cdn.imgchest.com/files/420d7eed2f01.png"},{"id":"AHOTHP","grupo":"AHOF","era":"The Passage","idol":"","img":"https://cdn.imgchest.com/files/e69920cd0b2d.png"},{"id":"IVEMINE","grupo":"IVE","era":"I'VE MINE","idol":"","img":"https://cdn.imgchest.com/files/9255ea11163b.png"},{"id":"KGDTSY","grupo":"SOLO","era":"The Story","idol":"Kang Daniel","img":"https://cdn.imgchest.com/files/ea77d17b5e00.png"},{"id":"MOXTHX","grupo":"MONSTA X","era":"The X","idol":"","img":"https://cdn.imgchest.com/files/c477c6fba259.png"},{"id":"SONYNA","grupo":"SOLO","era":"NA","idol":"Nayeon","img":"https://cdn.imgchest.com/files/7f5a73494b10.png"},{"id":"P1HAEX","grupo":"P1Harmony","era":"EX","idol":"","img":"https://cdn.imgchest.com/files/0a277f17d682.png"},{"id":"SOHSSH","grupo":"SOLO","era":"Select Shop","idol":"HA SUNGWOON","img":"https://cdn.imgchest.com/files/6d992853d438.png"},{"id":"SOKGRB","grupo":"SOLO","era":"Right Back","idol":"KARLEE GIRL","img":"https://cdn.imgchest.com/files/a6877ab869b4.png"},{"id":"KADRF","grupo":"KARD","era":"DRIFT","idol":"","img":"https://cdn.imgchest.com/files/c64d1790488f.png"},{"id":"XKRUAN","grupo":"Xikers","era":"Up All Night","idol":"","img":"https://cdn.imgchest.com/files/931b0db35250.png"},{"id":"ADPFMS","grupo":"ALLDAY PROJECT","era":"FAMOUS","idol":"","img":"https://cdn.imgchest.com/files/a057e42882de.png"},{"id":"ADPADP","grupo":"ALLDAY PROJECT","era":"ALLDAY PROJECT","idol":"","img":"https://cdn.imgchest.com/files/3c10e8130427.png"},{"id":"P1HUNQ","grupo":"P1Harmony","era":"UNIQUE","idol":"","img":"https://cdn.imgchest.com/files/62d77da8cd7b.png"},{"id":"JIRORE","grupo":"JINJIN&ROCKY","era":"RESTORE","idol":"","img":"https://cdn.imgchest.com/files/daf217114ffa.png"},{"id":"AESARM","grupo":"aespa","era":"Armageddon","idol":"","img":"https://cdn.imgchest.com/files/3c91f1d8ed5a.png"},{"id":"XDHLAF","grupo":"Xdinary Heroes","era":"Live and Fall","idol":"","img":"https://cdn.imgchest.com/files/d50e6b6808aa.png"},{"id":"EVE778","grupo":"EVERGLOW","era":"-77.82X-78.29","idol":"","img":"https://cdn.imgchest.com/files/b6b1e6938296.webp"},{"id":"NMIAMD","grupo":"NMIXX","era":"A Midsummer NMIXX's Dream","idol":"","img":"https://cdn.imgchest.com/files/802015f5ce14.webp"},{"id":"VISUVI","grupo":"VIVIZ","era":"Summer Vibe","idol":"","img":"https://cdn.imgchest.com/files/77ee45db4140.webp"},{"id":"AGDDAY","grupo":"SOLO","era":"D-DAY","idol":"Agust D","img":"https://cdn.imgchest.com/files/b5fdfe163a3e.png"},{"id":"JAEJFA","grupo":"SOLO","era":"JFACTORY","idol":"Jaechan","img":"https://cdn.imgchest.com/files/622c1536f2c5.png"},{"id":"ZIJESP","grupo":"ZICO & JENNIE","era":"SPOT!","idol":"","img":"https://cdn.imgchest.com/files/d69cddd9d6db.png"},{"id":"BYWIOC","grupo":"Winter & Bang Yedam","era":"Officially Cool","idol":"","img":"https://cdn.imgchest.com/files/1d0fe930717c.webp"},{"id":"WEMEDD","grupo":"WEKI MEKI","era":"DAZZLE DAZZLE","idol":"","img":"https://cdn.imgchest.com/files/83b637fbb08c.png"},{"id":"IKTAOF","grupo":"iKON","era":"TAKE OFF","idol":"","img":"https://cdn.imgchest.com/files/c252f2e88032.png"},{"id":"NMIEXP","grupo":"NMIXX","era":"expérgo","idol":"","img":"https://cdn.imgchest.com/files/329b65827655.png"},{"id":"FTFYBC","grupo":"FIFTY FIFTY","era":"The Beginning: Cupid","idol":"","img":"https://cdn.imgchest.com/files/b48f7d415cf1.png"},{"id":"TWITOL","grupo":"TWICE","era":"Taste Of Love","idol":"","img":"https://cdn.imgchest.com/files/48eb0a22cbfc.png"},{"id":"NTODHO","grupo":"NTX","era":"ODD HOUR","idol":"","img":"https://cdn.imgchest.com/files/0cfe98b83e4a.png"},{"id":"ONEU5X","grupo":"ONEUS","era":"5X","idol":"","img":"https://cdn.imgchest.com/files/2f8f5f23914d.png"},{"id":"KOLSTO","grupo":"KISS OF LIFE","era":"Sticky","idol":"","img":"https://cdn.imgchest.com/files/935c1d10c38e.png"},{"id":"SHIODD","grupo":"SHINee","era":"ODD","idol":"","img":"https://cdn.imgchest.com/files/cf3f73c99df2.png"},{"id":"SEU28R","grupo":"SOLO","era":"28 Reasons","idol":"Seulgi","img":"https://cdn.imgchest.com/files/648ec15a2fd8.png"},{"id":"NCWIWI","grupo":"NCT WISH","era":"WISH","idol":"","img":"https://cdn.imgchest.com/files/1d3019908293.png"},{"id":"NEXORL","grupo":"NEXZ","era":"O-RLY?","idol":"","img":"https://cdn.imgchest.com/files/166dafac249e.png"},{"id":"TBPPSS","grupo":"THE BOYZ","era":"Phantasy Pt.2 Sixth Sense","idol":"","img":"https://cdn.imgchest.com/files/3eba9cd7ca99.png"},{"id":"TRECHA","grupo":"TRENDZ","era":"CHAMELEON","idol":"","img":"https://cdn.imgchest.com/files/99be4dcdc2b4.png"},{"id":"TWSTWU","grupo":"TWS","era":"Try With Us","idol":"","img":"https://cdn.imgchest.com/files/7bd47e7865e4.png"},{"id":"TVX20&","grupo":"TVXQ","era":"20&2","idol":"","img":"https://cdn.imgchest.com/files/662bd0d1a5ac.png"},{"id":"RILV19","grupo":"RIIZE","era":"Love 119","idol":"","img":"https://cdn.imgchest.com/files/ffb258a50b4b.png"},{"id":"BABBAB","grupo":"bugAboo","era":"bugAboo","idol":"","img":"https://cdn.imgchest.com/files/b4c307e12033.png"},{"id":"CYEBKO","grupo":"CLOSE YOUR EYES","era":"blackout","idol":"","img":"https://cdn.imgchest.com/files/3bb28e530a2f.png"},{"id":"FRFO20","grupo":"fromis_9","era":"From Our 20's","idol":"","img":"https://cdn.imgchest.com/files/0458865f3068.png"},{"id":"TRSLVP","grupo":"TREASURE","era":"Love Pulse","idol":"","img":"https://cdn.imgchest.com/files/645065e55915.png"},{"id":"STAMEP","grupo":"STAYC","era":"Metamorphic","idol":"","img":"https://cdn.imgchest.com/files/f74574afa0d3.png"},{"id":"SOSU1T","grupo":"SOLO","era":"1 to 3","idol":"Suho","img":"https://cdn.imgchest.com/files/a745a368d26e.png"},{"id":"CIXIOK","grupo":"CIX","era":"I'm OK","idol":"","img":"https://cdn.imgchest.com/files/858faafe1c93.png"},{"id":"N1272B","grupo":"NCT127","era":"2 Baddies","idol":"","img":"https://cdn.imgchest.com/files/585795f30751.png"},{"id":"CITHFE","grupo":"CIX","era":"THUNDER FEVER","idol":"","img":"https://cdn.imgchest.com/files/bc6e021e4f72.png"},{"id":"TWITIF","grupo":"TWICE","era":"THIS IS FOR","idol":"","img":"https://cdn.imgchest.com/files/099dfae01269.png"},{"id":"BDCAC","grupo":"BABY DON'T CRY","era":"AFTER CRY","idol":"","img":"https://cdn.imgchest.com/files/33d643ccebd3.png"},{"id":"TXBLHO","grupo":"TXT","era":"BLUE HOUR","idol":"","img":"https://cdn.imgchest.com/files/4a06aebe8d03.png"},{"id":"LSSHOT","grupo":"LE SSERAFIM","era":"HOT","idol":"","img":"https://cdn.imgchest.com/files/61951f793137.png"},{"id":"TXTSCT","grupo":"TXT","era":"The Star Chapter: TOGETHER","idol":"","img":"https://cdn.imgchest.com/files/9e4b9cfad160.png"},{"id":"BPBOPI","grupo":"BLACKPINK","era":"BORN PINK","idol":"","img":"https://cdn.imgchest.com/files/c0532b7c8560.png"},{"id":"REVESU","grupo":"Red Velvet","era":"Velvet Summer","idol":"","img":"https://cdn.imgchest.com/files/442db0fd0582.png"},{"id":"DRCASU","grupo":"Dreamcatcher","era":"Apocalypse: Save Us","idol":"","img":"https://cdn.imgchest.com/files/23d6ede1e41f.png"},{"id":"OMGRL","grupo":"OH MY GIRL","era":"Real Love","idol":"","img":"https://cdn.imgchest.com/files/75dc68242b5b.png"},{"id":"GFRSOM","grupo":"Gfriend","era":"Season of Memories","idol":"","img":"https://cdn.imgchest.com/files/162f9c9c16f4.png"},{"id":"AOETBS","grupo":"AOEN","era":"The Blue Sun","idol":"","img":"https://cdn.imgchest.com/files/189e988e6100.png"},{"id":"SOJIZO","grupo":"SOLO","era":"ZONE","idol":"JIHYO","img":"https://cdn.imgchest.com/files/74623ed21c8e.png"},{"id":"SORORO","grupo":"SOLO","era":"rosie","idol":"Rosé","img":"https://cdn.imgchest.com/files/5ad866cdd218.png"},{"id":"SOKRRB","grupo":"SOLO","era":"Right Back!","idol":"KARLEE GIRL","img":"https://cdn.imgchest.com/files/a6877ab869b4.png"},{"id":"SOLCRE","grupo":"SOLO","era":"Renegade","idol":"Lucas","img":"https://cdn.imgchest.com/files/42307bae0fdd.png"},{"id":"SOYJJF","grupo":"SOLO","era":"JellyFish","idol":"Huh Yunjin","img":"https://cdn.imgchest.com/files/edf77ce187f0.png"},{"id":"H2HSLM","grupo":"Hearts2Hearts","era":"Lemon Tang","idol":"","img":"https://cdn.imgchest.com/files/0b0b25886eba.png"},{"id":"IDLISW","grupo":"i-dle","era":"I Sway","idol":"","img":"https://cdn.imgchest.com/files/cbf01e4f887f.png"},{"id":"UNISWI","grupo":"UNIS","era":"SWICY","idol":"","img":"https://cdn.imgchest.com/files/b58323b301ee.png"},{"id":"XDIZLD","grupo":"Xdinary Heroes","era":"LXVE to DEATH","idol":"","img":"https://cdn.imgchest.com/files/348129da8261.png"},{"id":"XLOUXL","grupo":"XLOV","era":"UXLXVE","idol":"","img":"https://cdn.imgchest.com/files/05d5d20a4b41.png"},{"id":"iZOORL","grupo":"IZ*ONE","era":"ONE-REELER","idol":"","img":"https://cdn.imgchest.com/files/b6d5d52bdb92.png"},{"id":"MMMTBS","grupo":"MAMAMOO","era":"THE BEST","idol":"","img":"https://cdn.imgchest.com/files/ce6175a81b2b.png"},{"id":"LOO120","grupo":"LOONA","era":"[12:00]","idol":"","img":"https://cdn.imgchest.com/files/ed0fb9c08c9e.png"},{"id":"SNDFR1","grupo":"SNSD","era":"FOREVER1","idol":"","img":"https://cdn.imgchest.com/files/a409cf6705fb.png"},{"id":"IRSEMO","grupo":"IRENE&SEULGI","era":"Monster","idol":"","img":"https://cdn.imgchest.com/files/692f046fd7b1.png"},{"id":"SNDLHR","grupo":"SNSD","era":"Lion Heart","idol":"","img":"https://cdn.imgchest.com/files/432cc028e74d.png"},{"id":"XDIZDL","grupo":"Xdinary Heroes","era":"Deadlock","idol":"","img":"https://cdn.imgchest.com/files/efe5af887a80.png"},{"id":"GTBSOI","grupo":"GOT the beat","era":"Stamp On It","idol":"","img":"https://cdn.imgchest.com/files/ffb7808571e5.png"},{"id":"SOCLAL","grupo":"SOLO","era":"ALPHA","idol":"CL","img":"https://cdn.imgchest.com/files/942e18669a36.png"},{"id":"SOHYWA","grupo":"SOLO","era":"Wait","idol":"Hyolyn","img":"https://cdn.imgchest.com/files/d9b2dc280cd7.png"},{"id":"SOIULC","grupo":"SOLO","era":"LILAC","idol":"IU","img":"https://cdn.imgchest.com/files/49c4cf7e3921.png"},{"id":"SOKECO","grupo":"SOLO","era":"COLOR","idol":"Kwon Eunbi","img":"https://cdn.imgchest.com/files/2416fad556a5.png"},{"id":"SOKELT","grupo":"SOLO","era":"Lethality","idol":"Kwon Eunbi","img":"https://cdn.imgchest.com/files/e5c03dfa5f11.png"},{"id":"SOSUGS","grupo":"SOLO","era":"Grey Suit","idol":"Suho","img":"https://cdn.imgchest.com/files/63f2e8fce521.png"},{"id":"SOTAHA","grupo":"SOLO","era":"Happy","idol":"Taeyeon","img":"https://cdn.imgchest.com/files/e8f9310cd042.png"},{"id":"SOWOLL","grupo":"SOLO","era":"Only Lovers Left","idol":"WOODZ","img":"https://cdn.imgchest.com/files/4e37918f1c8c.png"},{"id":"SOYELC","grupo":"SOLO","era":"LOVE CATCHER","idol":"YENA","img":"https://cdn.imgchest.com/files/7307c20d3dc3.png"},{"id":"SOYVID","grupo":"SOLO","era":"I DID","idol":"YVES","img":"https://cdn.imgchest.com/files/8303e7b14adb.png"},{"id":"SOZIRB","grupo":"SOLO","era":"Random Box","idol":"ZICO","img":"https://cdn.imgchest.com/files/26541731aab0.png"},{"id":"AKLOEP","grupo":"AKMU","era":"Love Episode","idol":"","img":"https://cdn.imgchest.com/files/5567ebc95941.png"},{"id":"SOJOHE","grupo":"SOLO","era":"Hello","idol":"JOY","img":"https://cdn.imgchest.com/files/f0a67825d1c7.png"},{"id":"ODYILY","grupo":"ODD YOUTH","era":"I Like You","idol":"","img":"https://cdn.imgchest.com/files/676e2b9950df.png"},{"id":"ATHPLT","grupo":"AtHeart","era":"Plot Twist","idol":"","img":"https://cdn.imgchest.com/files/3dfc4854a683.png"},{"id":"HOWHBL","grupo":"Heart Of Woman","era":"Heart Byte: LEGACY","idol":"","img":"https://cdn.imgchest.com/files/8e07bd8ac88c.png"},{"id":"SEVHAB","grupo":"SEVENTEEN","era":"Happy Burstday","idol":"","img":"https://cdn.imgchest.com/files/11710e687517.webp"},{"id":"SISTNM","grupo":"SISTAR","era":"Touch N Move","idol":"","img":"https://cdn.imgchest.com/files/f722fdbb594a.png"},{"id":"IFESWT","grupo":"ifeye","era":"sweet tang","idol":"","img":"https://cdn.imgchest.com/files/1d088652351c.png"},{"id":"SOYQCB","grupo":"SOLO","era":"Could It Be","idol":"Yuqi","img":"https://cdn.imgchest.com/files/13a42bd1c3b0.png"},{"id":"TRSACC","grupo":"tripleS","era":"ACCESS","idol":"","img":"https://cdn.imgchest.com/files/2ad04c15a794.png"},{"id":"SOCHSR","grupo":"SOLO","era":"Strawberry Rush","idol":"Chuu","img":"https://cdn.imgchest.com/files/eb3e4ea0af29.png"},{"id":"ZBYITS","grupo":"ZB1","era":"Youth In The Shade","idol":"","img":"https://cdn.imgchest.com/files/734ebb4a4f47.png"},{"id":"LSBTTY","grupo":"LOOSSEMBLE","era":"TTYL","idol":"","img":"https://cdn.imgchest.com/files/edf036b5b8cd.png"},{"id":"SOBEPA","grupo":"SOLO","era":"Panic","idol":"Beomgyu","img":"https://cdn.imgchest.com/files/c244bb82401e.png"},{"id":"SOBILP","grupo":"SOLO","era":"Lowlife Princess: Noir","idol":"BIBI","img":"https://cdn.imgchest.com/files/d7625b625b8f.png"},{"id":"SOHWGP","grupo":"SOLO","era":"Guilty Pleasure","idol":"HWASA","img":"https://cdn.imgchest.com/files/9dc5b92c172a.png"},{"id":"SOYELV","grupo":"SOLO","era":"LV1","idol":"YEOJIN","img":"https://cdn.imgchest.com/files/626c8e55fbf5.png"},{"id":"SOMATF","grupo":"SOLO","era":"The Firstfruit","idol":"MARK","img":"https://cdn.imgchest.com/files/dce0158da003.png"},{"id":"SOYNHX","grupo":"SOLO","era":"HATE XX","idol":"","img":"https://cdn.imgchest.com/files/6e58b18815ba.png"},{"id":"SOYBPI","grupo":"SOLO","era":"Pisces","idol":"Yerin Baek","img":"https://cdn.imgchest.com/files/12093f773204.png"},{"id":"MXYSNA","grupo":"MxY","era":"SNAP","idol":"","img":"https://cdn.imgchest.com/files/eac136d21682.png"},{"id":"SOCHLF","grupo":"SOLO","era":"Lil Fantasy","idol":"","img":"https://cdn.imgchest.com/files/dddd1ed090be.png"},{"id":"SOSUHM","grupo":"SOLO","era":"HEART MAID","idol":"","img":"https://cdn.imgchest.com/files/73941630ba74.png"},{"id":"RESLPB","grupo":"RESCENE","era":"lip bomb","idol":"","img":"https://cdn.imgchest.com/files/adb9f7a78bd3.png"},{"id":"ILLMAM","grupo":"ILLIT","era":"MAMIHLAPINATAPAI","idol":"","img":"https://cdn.imgchest.com/files/d039ee73d6f9.png"},{"id":"MIHTBK","grupo":"SOLO","era":"Heartbreak","idol":"","img":"https://cdn.imgchest.com/files/1bc4b77b1fba.png"},{"id":"TRIA25","grupo":"tripleS","era":"Assemble25","idol":"","img":"https://cdn.imgchest.com/files/d44fba8feec5.png"},{"id":"SUPRFU","grupo":"SUPERKIND","era":"Profiles of the Future (Λ) : 70%","idol":"","img":"https://cdn.imgchest.com/files/b19a3fa36636.png"},{"id":"IVEWAV","grupo":"IVE","era":"WAVE","idol":"","img":"https://cdn.imgchest.com/files/570ca17afcbb.png"},{"id":"LOOFTT","grupo":"LOONA","era":"Flip That","idol":"","img":"https://cdn.imgchest.com/files/bdf5beac5346.png"},{"id":"ARTDLL","grupo":"ARTMS","era":"Dall","idol":"","img":"https://cdn.imgchest.com/files/6c289e1296b9.png"},{"id":"YGPGPF","grupo":"YOUNG POSSE","era":"Growing Pain pt.1: FREE","idol":"","img":"https://cdn.imgchest.com/files/99d537958236.png"},{"id":"UNCUOS","grupo":"UNIS","era":"CURIOUS","idol":"","img":"https://cdn.imgchest.com/files/c113a070e4e9.png"},{"id":"SEVFML","grupo":"SEVENTEEN","era":"FML","idol":"","img":"https://cdn.imgchest.com/files/fefd124b20b0.webp"},{"id":"KAWILD","grupo":"KATSEYE","era":"WILD","idol":"","img":"https://cdn.imgchest.com/files/f0017fa5ffdd.png"},{"id":"NCJNJMBS","grupo":"NCT JNJM","era":"BOTH SIDES","idol":"","img":"https://cdn.imgchest.com/files/55ff582d8914.png"},{"id":"N127BL","grupo":"NCT127","era":"BLINGY","idol":"","img":"https://cdn.imgchest.com/files/e0727d91b193.png"},{"id":"TWSNOT","grupo":"TWS","era":"NO TRAGEDY","idol":"","img":"https://cdn.imgchest.com/files/86c72f1d68b2.png"},{"id":"TWITAG","grupo":"TWICE","era":"Twicetagram","idol":"","img":"https://cdn.imgchest.com/files/3c1cc00daca2.png"},{"id":"YOPOAT","grupo":"YOUNG POSSE","era":"ATE THAT","idol":"","img":"https://cdn.imgchest.com/files/40336e67f38a.png"},{"id":"YOHILL","grupo":"SOLO","era":"Illusion","idol":"Yohan","img":"https://cdn.imgchest.com/files/aad10551dee2.png"},{"id":"CHUXMC","grupo":"SOLO","era":"XO, My Cyberlove","idol":"Chuu","img":"https://cdn.imgchest.com/files/5e2b31084fde.png"},{"id":"ST5S","grupo":"Stray Kids","era":"5-STAR","idol":"","img":"https://cdn.imgchest.com/files/ee88bbdd2b7a.png"},{"id":"XDHP","grupo":"Xdinary Heroes","era":"Happy Death Day","idol":"","img":"https://cdn.imgchest.com/files/972f4a14a1a6.png"},{"id":"MVBTN","grupo":"MEOVV","era":"BITE NOW","idol":"","img":"https://cdn.imgchest.com/files/e2c5ea8d2e4f.png"},{"id":"H1LH","grupo":"H1-KEY","era":"LOVE or HATE","idol":"","img":"https://cdn.imgchest.com/files/e53366b5ce5a.png"},{"id":"ALSGT","grupo":"SOLO","era":"Sugarcoat","idol":"AleXa","img":"https://cdn.imgchest.com/files/9f077412f5d0.png"},{"id":"NUBAJE","grupo":"NCT U","era":"Baggy Jeans","idol":"","img":"https://cdn.imgchest.com/files/610742de22ae.png"},{"id":"RIRIZI","grupo":"RIIZE","era":"RIIZING","idol":"","img":"https://cdn.imgchest.com/files/bb95bfb8d93e.png"},{"id":"ITTUVI","grupo":"ITZY","era":"TUNNEL VISSION","idol":"","img":"https://cdn.imgchest.com/files/72e8503519cf.png"},{"id":"HHTHCH","grupo":"Hearts2Hearts","era":"The Chase","idol":"","img":"https://cdn.imgchest.com/files/b7831deaf332.png"},{"id":"SOJADE","grupo":"SOLO","era":"99 Degrees","idol":"","img":"https://cdn.imgchest.com/files/3943142309c6.png"},{"id":"LSMFRL","grupo":"LE SSERAFIM","era":"FEARLESS","idol":"","img":"https://cdn.imgchest.com/files/a3e0cb42868d.png"},{"id":"MTXRSN","grupo":"MONSTA X","era":"Reason","idol":"","img":"https://cdn.imgchest.com/files/89898d6439d4.png"},{"id":"SOJERU","grupo":"SOLO","era":"RUBY","idol":"Jennie","img":"https://cdn.imgchest.com/files/58ee56eb35a1.png"},{"id":"TXT7YM","grupo":"TXT","era":"7TH YEAR: A Moment of Stillness in the Thorns","idol":"","img":"https://cdn.imgchest.com/files/4de4aeb8be17.png"},{"id":"BLPHYL","grupo":"BLACKPINK","era":"How You Like That","idol":"","img":"https://cdn.imgchest.com/files/4967328febb0.png"},{"id":"WAYVSW","grupo":"WayV","era":"Vision Wings","idol":"","img":"https://cdn.imgchest.com/files/3c0ff1385ac6.png"},{"id":"SONAIN","grupo":"SOLO","era":"I'm Nayeon","idol":"Nayeon","img":"https://cdn.imgchest.com/files/9110a7202dd3.png"},{"id":"FRMGLM","grupo":"fromis_9","era":"Glow ME","idol":"","img":"https://cdn.imgchest.com/files/8b4d05ea9754.png"},{"id":"WAO1X1","grupo":"WANNA ONE","era":"1X1=1 (To Be One)","idol":"","img":"https://cdn.imgchest.com/files/b0b862ca01c1.png"},{"id":"ILLNCA","grupo":"ILLIT","era":"NOT CUTE ANYMORE","idol":"","img":"https://cdn.imgchest.com/files/a34619ac9042.png"},{"id":"2NECRH","grupo":"2NE1","era":"Crush","idol":"","img":"https://cdn.imgchest.com/files/dd6ba86a8f48.png"},{"id":"ENHBDO","grupo":"ENHYPEN","era":"BORDER : DAY ONE","idol":"","img":"https://cdn.imgchest.com/files/079b522a6c44.png"},{"id":"AESKNT","grupo":"aespa","era":"KISS N TELL","idol":"","img":"https://cdn.imgchest.com/files/1455f01a4df8.png"},{"id":"P1HSDS","grupo":"P1Harmony","era":"SAD SONG","idol":"","img":"https://cdn.imgchest.com/files/f0dd8e20840e.png"},{"id":"RDVQEM","grupo":"Red Velvet","era":"Queendom","idol":"","img":"https://cdn.imgchest.com/files/63067e5530e0.png"},{"id":"SOJYFW","grupo":"SOLO","era":"From JOY, With Love","idol":"JOY","img":"https://cdn.imgchest.com/files/f4cf2f87a7ae.png"},{"id":"NMADMA","grupo":"NMIXX","era":"AD MARE","idol":"","img":"https://cdn.imgchest.com/files/1713583c8cad.png"},{"id":"SODLIL","grupo":"SOLO","era":"IITE COOL","idol":"DPR LIVE","img":"https://cdn.imgchest.com/files/1c4b860f374e.png"},{"id":"MMMOYF","grupo":"MAMAMOO","era":"YELLOW FLOWER","idol":"","img":"https://cdn.imgchest.com/files/7537c57fbe38.png"},{"id":"&TWEFI","grupo":"&TEAM","era":"We On Fire","idol":"","img":"https://cdn.imgchest.com/files/286cfb64202b.png"},{"id":"BTSBE","grupo":"BTS","era":"BE","idol":"","img":"https://cdn.imgchest.com/files/48f44e6d2794.webp"},{"id":"SOYSTR","grupo":"SOLO","era":"The Reason","idol":"YIM SIWAN","img":"https://cdn.imgchest.com/files/63845b6d00ce.webp"},{"id":"SOLILA","grupo":"SOLO","era":"LALISA","idol":"LISA","img":"https://cdn.imgchest.com/files/34a6eaaeb56b.png"},{"id":"SOJSEX","grupo":"SOLO","era":"EXTRA","idol":"Jeon Somi","img":"https://cdn.imgchest.com/files/2c1054d8f8f5.png"},{"id":"SOSU16","grupo":"SOLO","era":"1/6","idol":"Sunmi","img":"https://cdn.imgchest.com/files/90cc6662cad1.png"},{"id":"SOTYMV","grupo":"SOLO","era":"My Voice","idol":"","img":"https://cdn.imgchest.com/files/50bb1ff921ca.png"},{"id":"BILTCS","grupo":"BILLLIE","era":"The Collective Soul And Unconscious: Chapter Two","idol":"","img":"https://cdn.imgchest.com/files/615644c1a6ca.png"},{"id":"ATGOHO","grupo":"ATEEZ","era":"Golden Hour Part.5","idol":"","img":"https://cdn.imgchest.com/files/fb9e6fdc2fcf.png"},{"id":"WOOBLU","grupo":"woo!ah!","era":"BLUSH","idol":"","img":"https://cdn.imgchest.com/files/f31ea1540c55.png"},{"id":"SODOBL","grupo":"SOLO","era":"Blossom","idol":"","img":"https://cdn.imgchest.com/files/e9995b7674dc.webp"},{"id":"FROMBX","grupo":"fromis_9","era":"From Our Memento Box","idol":"","img":"https://cdn.imgchest.com/files/e3f0019229d3.png"},{"id":"BTSANG","grupo":"BTS","era":"ARIRANG","idol":"","img":"https://cdn.imgchest.com/files/0cf24d53993f.png"},{"id":"WANNWY","grupo":"WANNA ONE","era":"1-1=0 Nothing Without You","idol":"","img":"https://cdn.imgchest.com/files/27155b3a3233.png"},{"id":"XIKHDR","grupo":"Xikers","era":"HOT:DR","idol":"","img":"https://cdn.imgchest.com/files/73a18b52188c.png"},{"id":"CRAEVS","grupo":"CRAVITY","era":"Evershine","idol":"","img":"https://cdn.imgchest.com/files/6e04baf029ba.png"},{"id":"BLPTHA","grupo":"BLACKPINK","era":"The Album","idol":"","img":"https://cdn.imgchest.com/files/e84f32398ff2.png"},{"id":"LISUPO","grupo":"LIGHTSUM","era":"POSE!","idol":"","img":"https://cdn.imgchest.com/files/2deb8e98c408.png"},{"id":"ICHFEH","grupo":"ICHILLIN'","era":"Feelin' Hot","idol":"","img":"https://cdn.imgchest.com/files/4e286efe9e00.png"},{"id":"ILLBOM","grupo":"ILLIT","era":"bomb","idol":"","img":"https://cdn.imgchest.com/files/7e4fcf3d9851.png"},{"id":"CYESSU","grupo":"CLOSE YOUR EYES","era":"Snowy Summer","idol":"","img":"https://cdn.imgchest.com/files/f32ce824a308.webp"},{"id":"2NE121","grupo":"2NE1","era":"2NE1","idol":"","img":"https://cdn.imgchest.com/files/0b76aa4eb7f8.png"},{"id":"ATZOTA","grupo":"ATEEZ","era":"One To All","idol":"","img":"https://cdn.imgchest.com/files/9f344256cf0d.webp"},{"id":"BNDWHY","grupo":"BOYNEXTDOOR","era":"WHY...","idol":"","img":"https://cdn.imgchest.com/files/914f681e5752.webp"},{"id":"BTSBUT","grupo":"BTS","era":"Butter","idol":"","img":"https://cdn.imgchest.com/files/2515b5a4a0f1.png"},{"id":"GOTWHN","grupo":"GOT7","era":"Winter Heptagon","idol":"","img":"https://cdn.imgchest.com/files/d8685ec7d3dd.png"},{"id":"EPEP21","grupo":"EPEX","era":"Prelude of Anxiety Chapter 1. '21st Century Boys'","idol":"","img":"https://cdn.imgchest.com/files/86e925fbc367.png"},{"id":"BADVZO","grupo":"BADVILLAIN","era":"ZOOM","idol":"","img":"https://cdn.imgchest.com/files/9e64d5fc4810.png"},{"id":"BILTBP","grupo":"BILLLIE","era":"The Billage Of Perception Chapter Three","idol":"","img":"https://cdn.imgchest.com/files/84f8b6dddf2b.png"},{"id":"KARDRE","grupo":"KARD","era":"RE:","idol":"","img":"https://cdn.imgchest.com/files/dbf8b4d07570.png"},{"id":"EVAROD","grupo":"SOLO","era":"RIDE or DIE","idol":"Evan","img":"https://cdn.imgchest.com/files/fb8619df4dc1.png"},{"id":"MSAACS","grupo":"Miss A","era":"A Class","idol":"","img":"https://cdn.imgchest.com/files/c361adc49832.png"},{"id":"ONLIP1","grupo":"OnlyOneOf","era":"Instinct Part. 1","idol":"","img":"https://cdn.imgchest.com/files/45beec310a7a.webp"},{"id":"MAYEFL","grupo":"MAMAMOO","era":"Yellow Flower","idol":"","img":"https://cdn.imgchest.com/files/7537c57fbe38.png"},{"id":"ITZICY","grupo":"ITZY","era":"IT'z ICY","idol":"","img":"https://cdn.imgchest.com/files/bf0bb775a0ea.png"},{"id":"CLLOXX","grupo":"CLASS:Y","era":"LOVE XX","idol":"","img":"https://cdn.imgchest.com/files/1a095e3e94a7.png"},{"id":"AESWDA","grupo":"aespa","era":"WDA","idol":"","img":"https://cdn.imgchest.com/files/6b9eb4d57e51.png"},{"id":"RVCHKI","grupo":"Red Velvet","era":"Chill Kill","idol":"","img":"https://cdn.imgchest.com/files/0737772e7f3c.png"},{"id":"ENBOCA","grupo":"ENHYPEN","era":"BORDER : CARNIVAL","idol":"","img":"https://cdn.imgchest.com/files/0aea7b6a6490.png"},{"id":"STKIOD","grupo":"Stray Kids","era":"ODDINARY","idol":"","img":"https://cdn.imgchest.com/files/5045601ad049.png"},{"id":"MXFALO","grupo":"MONSTA X","era":"Fatal Love","idol":"","img":"https://cdn.imgchest.com/files/b5dbc32ee343.png"},{"id":"SOIMDU","grupo":"SOLO","era":"Duality","idol":"I.M","img":"https://cdn.imgchest.com/files/ac58add7fb4a.png"},{"id":"KADAYE","grupo":"SOLO","era":"Yellow","idol":"Kang Daniel","img":"https://cdn.imgchest.com/files/57f49b59f8d7.png"},{"id":"HYODEP","grupo":"SOLO","era":"DEEP","idol":"HYO","img":"https://cdn.imgchest.com/files/9e70928cd793.png"},{"id":"SHMTTM","grupo":"SHINee","era":"Married To The Music","idol":"","img":"https://cdn.imgchest.com/files/666914eeabad.png"},{"id":"N127FA","grupo":"NCT127","era":"Favorite","idol":"","img":"https://cdn.imgchest.com/files/d3b229d8ee2e.png"},{"id":"NEONBI","grupo":"NEXZ","era":"One Bite","idol":"","img":"https://cdn.imgchest.com/files/305ca8df5f4a.png"},{"id":"IDLIND","grupo":"i-dle","era":"I Never Die","idol":"","img":"https://cdn.imgchest.com/files/0c009accc8b3.png"},{"id":"SOSUTA","grupo":"SOLO","era":"TAIL","idol":"Sunmi","img":"https://cdn.imgchest.com/files/ad42a29c4e28.png"},{"id":"HOLLYB","grupo":"SOLO","era":"Loved You Better","idol":"Holland","img":"https://cdn.imgchest.com/files/e7c83682d9f0.png"},{"id":"SESOSY","grupo":"SOLO","era":"Solar System","idol":"Sejeong","img":"https://cdn.imgchest.com/files/a675aa06a4d9.png"},{"id":"EXOOBS","grupo":"EXO","era":"Obsession","idol":"","img":"https://cdn.imgchest.com/files/942d07f7d4df.png"},{"id":"TNGDA1","grupo":"SOLO","era":"Never Gonna Dance Again: ACT 1","idol":"Taemin","img":"https://cdn.imgchest.com/files/8392e4b7ddce.png"},{"id":"MINCHA","grupo":"SOLO","era":"CHASE","idol":"Minho","img":"https://cdn.imgchest.com/files/b3518270b973.png"},{"id":"KEYKIL","grupo":"SOLO","era":"Killer","idol":"KEY","img":"https://cdn.imgchest.com/files/284ba17ce127.png"},{"id":"DPMITO","grupo":"SOLO","era":"Moodswings In To Order","idol":"DPR IAN","img":"https://cdn.imgchest.com/files/2fbf2e1bcf63.png"},{"id":"FXELSH","grupo":"f(x)","era":"Electric Shock","idol":"","img":"https://cdn.imgchest.com/files/4bacd1a42e7d.png"},{"id":"BTCSUO","grupo":"BILLLIE","era":"the collective soul and unconscious: chapter one","idol":"","img":"https://cdn.imgchest.com/files/9aae04630b87.png"},{"id":"BMOTS7","grupo":"BTS","era":"Map Of The Soul: 7","idol":"","img":"https://cdn.imgchest.com/files/1a77405f5cdc.png"},{"id":"XLIGOD","grupo":"XLOV","era":"I,God","idol":"","img":"https://cdn.imgchest.com/files/39f9015d3adc.png"},{"id":"KATGAB","grupo":"KATSEYE","era":"Gabriela","idol":"","img":"https://cdn.imgchest.com/files/6e9d4b37cd95.png"},{"id":"ATEZTO","grupo":"ATEEZ","era":"TREASURE EP.2: Zero To One","idol":"","img":"https://cdn.imgchest.com/files/e39cb66224b0.png"},{"id":"&TEGIB","grupo":"&TEAM","era":"Go In Blind","idol":"","img":"https://cdn.imgchest.com/files/b9a269a273da.png"},{"id":"RESRUN","grupo":"RESCENE","era":"Runaway","idol":"","img":"https://cdn.imgchest.com/files/f4d6693bb342.png"},{"id":"NFSTOU","grupo":"NMIXX","era":"Fe3O4: STICK OUT","idol":"","img":"https://cdn.imgchest.com/files/fefed6d1d958.png"},{"id":"STLOKI","grupo":"STAYC","era":"Lover, Killer","idol":"","img":"https://cdn.imgchest.com/files/5217e3b32c2a.png"},{"id":"VIXKRA","grupo":"VIXX","era":"Kratos","idol":"","img":"https://cdn.imgchest.com/files/49c658afcbc2.png"},{"id":"XHBEMI","grupo":"Xdinary Heroes","era":"Beautiful Mind","idol":"","img":"https://cdn.imgchest.com/files/3acb724569fc.png"},{"id":"TWIYOY","grupo":"TWICE","era":"YES or YES","idol":"","img":"https://cdn.imgchest.com/files/7cbc55e8def0.png"},{"id":"EVADOM","grupo":"SOLO","era":"DEATH OF ME","idol":"EVAN","img":"https://cdn.imgchest.com/files/21ecd604fab5.png"},{"id":"PUKIHE","grupo":"PURPLE KISS","era":"HEADWAY","idol":"","img":"https://cdn.imgchest.com/files/ec9e50dd12cf.png"},{"id":"HOSSPI","grupo":"SOLO","era":"Spider","idol":"HOSHI","img":"https://cdn.imgchest.com/files/ec3871640a68.webp"},{"id":"TXM2TC","grupo":"TXT","era":"minisode 2: Thursday's Child","idol":"","img":"https://cdn.imgchest.com/files/a6cb505a0349.webp"},{"id":"ONEDEV","grupo":"ONEUS","era":"DEVIL","idol":"","img":"https://cdn.imgchest.com/files/38d357a19983.png"},{"id":"ITZBLY","grupo":"ITZY","era":"Boys Like You","idol":"","img":"https://cdn.imgchest.com/files/8cb257f35b1b.png"},{"id":"HWAMAR","grupo":"SOLO","era":"Maria","idol":"","img":"https://cdn.imgchest.com/files/6444d3ca6a0d.png"},{"id":"AONTBS","grupo":"aoen","era":"The Blue Sun","idol":"","img":"https://cdn.imgchest.com/files/189e988e6100.png"},{"id":"BCAFCR","grupo":"Baby DONT Cry","era":"AFTER CRY","idol":"","img":"https://cdn.imgchest.com/files/33d643ccebd3.png"},{"id":"BILTC1","grupo":"Billlie","era":"The Collective Soul And Unconscious: Chapter","idol":"","img":"https://cdn.imgchest.com/files/615644c1a6ca.png"},{"id":"BILTC2","grupo":"Billlie","era":"The Collective Soul And Unconscious: Chapter  Two","idol":"","img":"https://cdn.imgchest.com/files/615644c1a6ca.png"},{"id":"DRETTL","grupo":"Dreamcatcher","era":"Dystopia : The Tree of Language","idol":"","img":"https://cdn.imgchest.com/files/fce7f40c957c.png"},{"id":"SOSOWW","grupo":"SOLO","era":"What a Wonderful Life","idol":"SOYEON","img":"https://cdn.imgchest.com/files/9b38927ec981.png"},{"id":"GFRSOG","grupo":"GFRIEND","era":"Season Of Glass","idol":"","img":"https://cdn.imgchest.com/files/128b7925a79b.png"},{"id":"VEVECO","grupo":"VERIVERY","era":"CONFETTI","idol":"","img":"https://cdn.imgchest.com/files/b7f9ff4cacd8.png"},{"id":"ITZBTB","grupo":"ITZY","era":"BORN TO BE","idol":"","img":"https://cdn.imgchest.com/files/8d346beeacb7.png"},{"id":"SOJICL","grupo":"SOLO","era":"click","idol":"JISOO","img":"https://cdn.imgchest.com/files/47d40220097b.png"},{"id":"PTNWET","grupo":"PENTAGON","era":"WE:TH","idol":"","img":"https://cdn.imgchest.com/files/5dba96ba6830.png"},{"id":"ASCSWY","grupo":"ASC2NT","era":"Still with you","idol":"","img":"https://cdn.imgchest.com/files/1a763d9521b6.png"},{"id":"SODODO","grupo":"SOLO","era":"DOPAMINE","idol":"D.O","img":"https://cdn.imgchest.com/files/ad58bd45ca8f.png"},{"id":"LNGSWI","grupo":"LNGSHOT","era":"S.W.I.S.H","idol":"","img":"https://cdn.imgchest.com/files/7bd571ec529d.png"},{"id":"MCNDYC","grupo":"MCND","era":"Devil Youth Club","idol":"","img":"https://cdn.imgchest.com/files/4acfba5f036a.png"},{"id":"IZOBLO","grupo":"IZ*ONE","era":"BLOOM*IZ","idol":"","img":"https://cdn.imgchest.com/files/59f632202fdc.png"},{"id":"82MHEA","grupo":"82MAJOR","era":"HEAT","idol":"","img":"https://cdn.imgchest.com/files/ab83aa6956ae.png"},{"id":"SOCHDE","grupo":"SOLO","era":"DEMENTE","idol":"Chung Ha","img":"https://cdn.imgchest.com/files/3f11b736916b.png"},{"id":"H2HICH","grupo":"Hearts2Hearts","era":"ICONIC HEART","idol":"","img":"https://cdn.imgchest.com/files/dd6a25d8f359.png"},{"id":"SKZT&T","grupo":"Stray Kids","era":"THIS & THAT","idol":"","img":"https://cdn.imgchest.com/files/53901b8acd82.png"},{"id":"ENHTSB","grupo":"ENHYPEN","era":"THE SIN : BLISS","idol":"","img":"https://cdn.imgchest.com/files/027135a08b3a.png"},{"id":"LSFMMN","grupo":"LE SSERAFIM","era":"Made My Night","idol":"","img":"https://cdn.imgchest.com/files/c99d28caff7d.png"},{"id":"BNDHDE","grupo":"BOYNEXTDOOR","era":"HOME: DELUXE","idol":"","img":"https://cdn.imgchest.com/files/03cae8dfd608.png"},{"id":"MAMMIC","grupo":"MAMAMOO","era":"MIC ON","idol":"","img":"https://cdn.imgchest.com/files/39056e46709c.png"},{"id":"JPDFLI","grupo":"Jay Park & Dayoung","era":"FLIRTY","idol":"","img":"https://cdn.imgchest.com/files/d6ef15bbfe01.png"},{"id":"SOONKA","grupo":"SOLO","era":"KAKERA","idol":"ONEW","img":"https://cdn.imgchest.com/files/934da9d0afe9.png"},{"id":"NCWISP","grupo":"NCT WISH","era":"I SPY","idol":"","img":"https://cdn.imgchest.com/files/f1baedc48ea9.png"},{"id":"BADOVE","grupo":"BADVILLAIN","era":"OVERSTEP","idol":"","img":"https://cdn.imgchest.com/files/c60eecae707b.png"},{"id":"UAUPYY","grupo":"UAU","era":"Playlist #Your Youth","idol":"","img":"https://cdn.imgchest.com/files/b397f048f149.png"},{"id":"NEXSAU","grupo":"NEXZ","era":"SAUCIN'","idol":"","img":"https://cdn.imgchest.com/files/747d4f2193fc.png"},{"id":"NCVACH","grupo":"NCV","era":"ACHIEVE","idol":"","img":"https://cdn.imgchest.com/files/6f3512650caa.png"},{"id":"IAMWTS","grupo":"In A Minute","era":"When the sun goes down : Midnight","idol":"","img":"https://cdn.imgchest.com/files/4c3efa074253.png"},{"id":"NIZSOG","grupo":"NiziU","era":"Sour Grapes","idol":"","img":"https://cdn.imgchest.com/files/b24203b29f2f.png"},{"id":"SODOAL","grupo":"SOLO","era":"alive","idol":"Donghae","img":"https://cdn.imgchest.com/files/053926856943.png"},{"id":"HRSSKI","grupo":"HRS","era":"Skibidi","idol":"","img":"https://cdn.imgchest.com/files/b1fc0581ce64.png"},{"id":"SOLIPP","grupo":"SOLO","era":"Press Play","idol":"LISA","img":"https://cdn.imgchest.com/files/50cdd9829fb4.png"},{"id":"GWSTOS","grupo":"GWSN","era":"THE OTHER SIDE OF THE MOON","idol":"","img":"https://cdn.imgchest.com/files/74a505b156f7.png"},{"id":"T&JDIL","grupo":"TXT & Jonas Brothers","era":"Do It Like That","idol":"","img":"https://cdn.imgchest.com/files/0a7219a59be9.png"},{"id":"M&H82P","grupo":"MARK&HAECHAN","era":"+82 Pressin'","idol":"","img":"https://cdn.imgchest.com/files/c0cefc6baee6.png"},{"id":"SOBABA","grupo":"SOLO","era":"BAMESIS","idol":"BamBam","img":"https://cdn.imgchest.com/files/d4c8195473f2.png"},{"id":"SOMAMF","grupo":"SOLO","era":"My Friend","idol":"MARK","img":"https://cdn.imgchest.com/files/97097ca8fbb0.png"},{"id":"SOHANF","grupo":"SOLO","era":"NO FEAR","idol":"Hanbin","img":"https://cdn.imgchest.com/files/96465c5bbc77.png"},{"id":"SOJAUN","grupo":"SOLO","era":"Unconditional","idol":"Jaehyun","img":"https://cdn.imgchest.com/files/1603ffe5da88.png"},{"id":"KIIWKK","grupo":"KiiiKiii","era":"WhyKiiiKiii","idol":"","img":"https://cdn.imgchest.com/files/5dec962bfe7e.png"},{"id":"EXOREV","grupo":"EXO","era":"REVERXE","idol":"","img":"https://cdn.imgchest.com/files/0716521713b6.png"},{"id":"CORMOT","grupo":"CORTIS","era":"MOTION","idol":"","img":"https://cdn.imgchest.com/files/18dc8805f98e.png"},{"id":"IVEISW","grupo":"IVE","era":"IVE SWITCH","idol":"","img":"https://cdn.imgchest.com/files/ff8cd10edfbe.png"},{"id":"SOCHHR","grupo":"SOLO","era":"HUSH RUSH","idol":"LEE CHAEYEON","img":"https://cdn.imgchest.com/files/6c0288ebc5fa.png"},{"id":"SOJUNU","grupo":"SOLO","era":"null","idol":"JUNNY","img":"https://cdn.imgchest.com/files/1e6d4257f389.png"},{"id":"WSLNOB","grupo":"SOYEON, WINTER, LIZ","era":"NOBODY","idol":"","img":"https://cdn.imgchest.com/files/65c7304228f2.png"},{"id":"GSTCHA","grupo":"GIRLSET","era":"CHAT","idol":"","img":"https://cdn.imgchest.com/files/17f4a34a3758.png"},{"id":"SOKEDV","grupo":"SOLO","era":"dejavu","idol":"Kwon Eunbi","img":"https://cdn.imgchest.com/files/41732026e3ea.png"},{"id":"SOIRBF","grupo":"SOLO","era":"Biggest Fan","idol":"IRENE","img":"https://cdn.imgchest.com/files/f54b38e8ca1e.png"},{"id":"TUIT&P","grupo":"TUIDE","era":"TUNE & PLAY","idol":"","img":"https://cdn.imgchest.com/files/62587ce145a9.png"},{"id":"SOTATC","grupo":"SOLO","era":"This Christmas","idol":"Taeyeon","img":"https://cdn.imgchest.com/files/20f9331e34a4.png"},{"id":"KIOFGR","grupo":"KISS OF LIFE","era":"Greedy","idol":"","img":"https://cdn.imgchest.com/files/4a66e98b35a8.png"},{"id":"GOT7PY","grupo":"GOT7","era":"PRESENT : YOU","idol":"","img":"https://cdn.imgchest.com/files/86cadd39e682.png"},{"id":"WAYVSM","grupo":"WayV","era":"SMCU EXPRESS 2022","idol":"","img":"https://cdn.imgchest.com/files/0ef96dc48220.png"},{"id":"TTSDSA","grupo":"TTS","era":"Dear Santa","idol":"","img":"https://cdn.imgchest.com/files/6cfc875d5582.png"},{"id":"SOCHHA","grupo":"SOLO","era":"Heart Attack","idol":"CHUU","img":"https://cdn.imgchest.com/files/25ecb5e6bd3e.png"},{"id":"ARTTC3","grupo":"ARTMS","era":"The Carol 3.0","idol":"","img":"https://cdn.imgchest.com/files/459e6d77b50e.png"},{"id":"TWIM&H","grupo":"TWICE","era":"Merry & Happy","idol":"","img":"https://cdn.imgchest.com/files/6981f238c7a0.png"},{"id":"SKZCEV","grupo":"Stray Kids","era":"Christmas EveL","idol":"","img":"https://cdn.imgchest.com/files/7f8525465f4c.png"},{"id":"REAEBC","grupo":"Red Velvet X aespa","era":"Beautiful Christmas","idol":"","img":"https://cdn.imgchest.com/files/4421bb7f9d10.png"},{"id":"SOKASM","grupo":"SOLO","era":"SMCU EXPRESS 2021","idol":"BoA","img":"https://cdn.imgchest.com/files/6796f7b52efc.png"},{"id":"NCTSME","grupo":"NCT127","era":"SMCU EXPRESS 2021","idol":"","img":"https://cdn.imgchest.com/files/3783ce8cedf7.png"},{"id":"NCDRCA","grupo":"NCT Dream","era":"CANDY","idol":"","img":"https://cdn.imgchest.com/files/9ca3c461aefa.png"},{"id":"SHINSM","grupo":"SHINee","era":"SMCU EXPRESS 2021","idol":"","img":"https://cdn.imgchest.com/files/436f1488142b.webp"},{"id":"EXOMND","grupo":"EXO","era":"Miracles In December","idol":"","img":"https://cdn.imgchest.com/files/8389f3ad95c9.png"},{"id":"ATZZTO","grupo":"ATEEZ","era":"TREASURE EP.2 : ZERO TO ONE","idol":"","img":"https://cdn.imgchest.com/files/e39cb66224b0.png"}];
@@ -2931,7 +3410,7 @@ function datosPrueba() {
   }
   // unos packs de ejemplo (sin customs inventadas)
   const packs = ["martin", "martin", "shuffle", "elite", "ultra", "mythical", "martin"].map((tipo, k) => ({ codigo: "P" + k, tipo, obtenida: Date.now() }));
-  return { coins: 25000, tinkets: 12, cartas, items: { packs, otros: [] } };
+  return { coins: 561967, tinkets: 2465, racha: 4, bio: "coleccionista de STAYC y RIIZE ✿ cambio duplicados", cartas, items: { packs, otros: [] } };
 }
 // botón de abajo a la derecha para entrar y salir del modo prueba
 // (solo en la vista de Claude; en la página real no aparece)
@@ -3158,8 +3637,24 @@ function pintarNft() {
   for (const v of todos) v.startsWith("idol:") ? nIdols++ : v.startsWith("ev:") ? 0 : v.startsWith("era:") ? 0 : nGrupos++;
   nEv = new Set(todos.filter(v => v.startsWith("ev:")).map(v => sinAnio(v.slice(3)).toLowerCase())).size;
   const quitar = vs => { const m = gruposNft(); for (const v of vs) m.delete(v); guardarNft(m); pintarNft(); };
+  // grupo entero: en vez de "Todo el grupo" se ven los nombres de cada integrante (salen del catálogo)
+  for (const tj of tarjetas.values()) {
+    if (!tj.entero) continue;
+    const k = tj.entero.toLowerCase(), ya = new Set(tj.items.map(([, n]) => n.toLowerCase()));
+    const miembros = [...new Set(catalogo.filter(c => String(c[1] || "").toLowerCase() === k && c[0]).map(c => c[0]))].sort((a, b) => a.localeCompare(b));
+    for (const m of miembros) if (!ya.has(m.toLowerCase())) { ya.add(m.toLowerCase()); tj.items.push(["miembro:" + m, m, null, true]); }
+    tj.items.sort((a, b) => a[1].localeCompare(b[1]));
+  }
+  // sacar un integrante de un grupo entero: el grupo pasa a ser "solo estos idols" (todos menos ese)
+  const sacarMiembro = (tj, nom) => {
+    const m = gruposNft(), gd = grupoNftDe();
+    m.delete(tj.entero);
+    for (const [, n, , deGrupo] of tj.items) if (deGrupo && n !== nom) { m.add("idol:" + n); gd[n.toLowerCase()] = tj.entero; }
+    try { localStorage.setItem("nft_grupo_de", JSON.stringify(gd)); } catch {}
+    guardarNft(m); pintarNft();
+  };
   const lista = [...tarjetas.values()]
-    .map(tj => ({ ...tj, items: tj.items.filter(([, n]) => !busco || n.toLowerCase().includes(busco) || tj.titulo.toLowerCase().includes(busco)) }))
+    .map(tj => ({ ...tj, orig: tj, items: tj.items.filter(([, n]) => !busco || n.toLowerCase().includes(busco) || tj.titulo.toLowerCase().includes(busco)) }))
     .filter(tj => !busco || tj.items.length || tj.titulo.toLowerCase().includes(busco))
     .sort((x, y) => x.titulo.localeCompare(y.titulo));
   campo("nft-elegidos-t").replaceChildren(...[[nIdols, t("n_idols")], [nGrupos, t("n_grupos")], [nEv, t("n_eventos")]].map(([n, txt]) => {
@@ -3176,23 +3671,22 @@ function pintarNft() {
     h.textContent = tj.titulo;
     const n = document.createElement("span");
     n.className = "nft-n";
-    n.textContent = tj.entero ? "∞" : tj.items.length;
+    n.textContent = tj.items.length;
     const q = document.createElement("button");
     q.type = "button"; q.className = "nft-quitar";
     q.title = tj.entero || tj.items.some(([v]) => v.startsWith("idol:")) ? t("quitar_g") : t("quitar_t");
     q.setAttribute("aria-label", q.title + ": " + tj.titulo);
     q.innerHTML = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>';
-    const vs = [...(tj.entero ? [tj.entero] : []), ...tj.items.flatMap(([v, , todos]) => todos || [v])];
+    const vs = [...(tj.entero ? [tj.entero] : []), ...tj.items.filter(it => !it[3]).flatMap(([v, , todos]) => todos || [v])];
     q.addEventListener("click", () => quitar(vs));
     cab.append(h, n);
     const chips = document.createElement("div");
     chips.className = "nft-chips";
-    if (tj.entero) { const e = document.createElement("span"); e.className = "nft-g nft-todo"; e.textContent = grupoSolista(tj.entero) ? "SOLO" : t("todo"); chips.append(e); }
-    for (const [v, nom, todos] of tj.items) {
+    for (const [v, nom, todos, deGrupo] of tj.items) {
       const b = document.createElement("button");
       b.type = "button"; b.className = "nft-g"; b.textContent = nom;
       if (otroNft) { b.disabled = true; b.classList.add("solo-ver"); }
-      else { b.title = t("sacar"); b.insertAdjacentHTML("beforeend", ` <b aria-hidden="true">✕</b>`); b.addEventListener("click", () => quitar(todos || [v])); }
+      else { b.title = t("sacar"); b.insertAdjacentHTML("beforeend", ` <b aria-hidden="true">✕</b>`); b.addEventListener("click", () => deGrupo ? sacarMiembro(tj.orig, nom) : quitar(todos || [v])); }
       chips.append(b);
     }
     c.append(cab, chips);
@@ -3207,13 +3701,15 @@ var otroNft = null; // { id, nombre, avatar, lista }
 function tituloNft() {
   const s = sesionDiscord();
   const t = campo("nft-titulo");
-  t.textContent = otroNft ? tr("nft_de", { q: otroNft.nombre }) : tr("u_nft");
+  const arroba = otroNft ? otroNft.usuario : s && s.usuario ? s.usuario : ""; // el usuario de Discord, sin @
+  t.textContent = arroba ? tr("nft_de", { q: arroba }) : tr("u_nft");
   const av = campo("nft-avatar");
   const f = otroNft ? (otroNft.avatar ? `url("${otroNft.avatar}"), ` : "") + "linear-gradient(140deg,var(--lima),var(--azul))" : (s ? avatarDiscord(s) : "");
   av.style.backgroundImage = f; av.style.backgroundSize = f ? "cover" : "";
   campo("nft-mia").hidden = !otroNft;
   document.querySelector("#nft .nft-caja").hidden = !!otroNft;
-  if (otroNft) campo("nft-msg").textContent = tr("nft_viendo", { q: otroNft.nombre });
+  document.querySelector("#nft .nft-pagina").classList.toggle("solo-lista", !!otroNft); // la lista de otro va a lo ancho
+  if (otroNft) campo("nft-msg").textContent = tr("nft_viendo", { q: otroNft.usuario });
 }
 async function verOtroNft(q) {
   q = q.trim();
@@ -3228,7 +3724,7 @@ async function verOtroNft(q) {
       const idols = catalogo.filter(() => Math.random() < .15).map(c => c[0]);
       d = { id: "0", nombre: q.replace(/^@/, ""), avatar: null, nft: { groups: gs.filter(() => Math.random() < .2), idols: [...new Set(idols)].slice(0, 8), eras: [], eventos: evs.filter(() => Math.random() < .5) } };
     } else d = await api("/api/nft/" + encodeURIComponent(q), true);
-    otroNft = { id: d.id, nombre: d.nombre || d.usuario, avatar: d.avatar, lista: nftDeListas(d.nft || {}) };
+    otroNft = { id: d.id, nombre: d.nombre || d.usuario, usuario: d.usuario || d.nombre || q.replace(/^@/, ""), avatar: d.avatar, lista: nftDeListas(d.nft || {}) };
     campo("nft-buscar").value = "";
     pintarNft();
   } catch (e) { msg.textContent = tr("idx_no"); }
@@ -3442,22 +3938,8 @@ function cambiarIdioma(v) {
 }
 aplicarIdioma();
 
-// el botón ✦ de Acciones: va pegado abajo (sticky, sin JS al scrollear, así no tiembla) y se frena solo en la línea del pie.
-// En pantallas anchas se acerca al contenido: queda justo al lado de donde empieza la sección
-(() => {
-  const acc = campo("acciones");
-  if (!acc) return;
-  let pedido = 0;
-  const medir = () => {
-    pedido = 0;
-    const v = [...document.querySelectorAll("main.vista")].find(m => m.offsetParent);
-    const borde = v ? v.getBoundingClientRect().left + parseFloat(getComputedStyle(v).paddingLeft) : 0;
-    acc.style.setProperty("--izq-acc", Math.max(12, Math.round(borde - 62 - 14)) + "px");
-  };
-  const pedir = () => { if (!pedido) pedido = requestAnimationFrame(medir); };
-  addEventListener("resize", pedir); addEventListener("hashchange", pedir);
-  medir();
-})();
+// el botón ✦ de Acciones: va pegado abajo (sticky, sin JS al scrollear) y se frena solo en la línea del pie.
+// Queda siempre en el mismo lugar en todas las páginas: al lado de donde empieza el contenido más ancho (Index/Inventario, 1680 px), así nunca tapa cartas
 </script>
 </body>
 </html>
